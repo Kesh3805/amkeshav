@@ -106,7 +106,8 @@ test.describe("reduced motion", () => {
 
   test("homepage is complete with motion off", async ({ page }) => {
     await page.goto("/", { waitUntil: "networkidle" });
-    await expect(page.locator("h1")).toContainText("backend engineer at C1X");
+    await expect(page.getByRole("heading", { name: "Keshav", level: 1 })).toBeVisible();
+    await expect(page.locator("section").first()).toContainText("backend engineer at C1X");
     for (const name of ["Work", "Writing"]) {
       await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
     }
@@ -120,7 +121,8 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
     await page.setViewportSize({ width, height });
     await page.goto("/", { waitUntil: "networkidle" });
     const hero = page.locator("section").first();
-    await expect(hero.locator("h1")).toContainText("research systems in Rust");
+    await expect(hero.getByRole("heading", { name: "Keshav", level: 1 })).toBeVisible();
+    await expect(hero).toContainText("research systems in Rust");
     await expect(hero).not.toContainText(/\d\s?ms\b/);
     const mail = hero.locator("a[href^='mailto:']");
     const bottom = await mail.evaluate((a) => a.getBoundingClientRect().bottom);

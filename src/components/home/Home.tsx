@@ -3,11 +3,7 @@ import { getWork, getWriting, type WorkEntry } from "@/lib/content";
 import { site } from "@/lib/site";
 import s from "./Home.module.css";
 
-/*
-  The homepage. The first screen is about the person: one sentence, set large, and how to reach him. The work
-  follows as a plain list, his own systems first and the projects he is part of at C1X after them, then the writing.
-  No metrics, no buttons, no motion.
-*/
+import { FoldArt } from "./FoldArt";
 
 const kind = (w: WorkEntry) => (w.kind === "open-source" ? "Open source" : w.kind === "research" ? "Research" : "Independent");
 
@@ -32,14 +28,18 @@ export function Home() {
   return (
     <>
       <section className={`wrap ${s.hero}`} aria-labelledby="home-title">
-        <h1 id="home-title" className={s.statement}>
-          I&apos;m a backend engineer at C1X. <span>On my own time I build research systems in Rust.</span>
-        </h1>
-        <p className={s.contact}>
-          <a href={`mailto:${site.email}`}>{site.email}</a>
-          <a href={site.github}>GitHub</a>
-          <a href={site.linkedin}>LinkedIn</a>
-        </p>
+        <div className={s.intro}>
+          <h1 id="home-title" className={s.name}>Keshav<span aria-hidden="true">.</span></h1>
+          <p className={s.statement}>
+            I&apos;m a backend engineer at C1X. On my own time I build research systems in Rust.
+          </p>
+          <div className={s.contact}>
+            <a href={`mailto:${site.email}`}>Email</a>
+            <a href={site.github}>GitHub</a>
+            <a href={site.linkedin}>LinkedIn</a>
+          </div>
+        </div>
+        <FoldArt />
       </section>
 
       <section id="work" className={`wrap ${s.section}`} aria-labelledby="work-title">
