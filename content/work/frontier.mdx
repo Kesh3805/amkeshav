@@ -5,9 +5,9 @@ slug: frontier
 kind: research
 org: Ostrium Labs
 role: Author — Rust control plane, Python verifier layer, experiment design
-summary: Does choosing which attempt runs next get more independently verified results out of a fixed compute budget? Ten experiments in; several said no.
+summary: Does choosing which attempt runs next get more independently verified results out of a fixed compute budget? Thirteen experiments run; several said no.
 status:
-  label: 10 experiments recorded · model-backed study not run
+  label: 13 experiments run, exp-013 frozen · model-backed study not run
   tone: partial
 plate: intervals
 order: 4
@@ -19,8 +19,8 @@ facts:
     label: measured saving — the model had said 92.9%
   - value: '~92%'
     label: of a verification's cost is fixed interpreter overhead
-  - value: '+4.44'
-    label: solves at budget 120 on dependency tasks
+  - value: '+2.47 / −0.93'
+    label: adaptive allocation against round-robin under measured cost, at a scarce and a moderate budget
 links:
   - label: Source on GitHub
     href: https://github.com/Kesh3805/frontier
@@ -51,7 +51,16 @@ A deterministic Rust control plane runs research attempts under a fixed compute 
 
 exp-008 showed that charging a failed verification only up to its first failing case recovered most of the yield a strong verifier cost — **in the charge model**. exp-009 timed it for real: **6.4% measured, against 92.9% modelled**. About 92% of a verification's cost is fixed interpreter overhead (≈120.5 ms + 0.05 ms per case). The verdicts were identical; the saving mostly wasn't there.
 
-That one result invalidates the earlier modelled savings until they're re-run under measured costs. It's on the page because that's the point of running it.
+That one result invalidated the earlier modelled savings until they were re-run under measured costs. It's on the page because that's the point of running it.
+
+## Re-run under measured cost
+
+exp-010 re-priced everything at the cost exp-009 measured: 7,500 audited campaigns. Two things moved.
+
+- **The strong verifier's yield cost was mostly a charge artefact:** −3.93 solves under per-case charges, −0.55 under measured ones. It still caught every false solve: 0 in 5,400 runs, against 70 in 2,100 with the weak suite.
+- **Adaptive allocation won where budget was scarce and lost where it wasn't.** Hinted Thompson sampling beat round-robin by **+2.47** solves at 330 CU and on dependency tasks at both budgets, but **lost by −0.93** at 1,320 CU and −0.66 at 2,640. Nobody predicted the loss.
+
+exp-011 and exp-012 replicated the loss on fresh seeds and tested two explanations: a biased cost estimate, and pricing each novel candidate. Neither removed it, and the evidence now points at the hint prior. exp-013, which tempers each tail of that prior separately, is frozen and not yet run.
 
 ## Tradeoffs
 
@@ -60,4 +69,4 @@ That one result invalidates the earlier modelled savings until they're re-run un
 
 ## Where it stands
 
-Simulation and deterministic-task pilots complete. No model-backed study has run: it needs a model, a provider and a spending cap. Next is re-running the allocation comparisons under the measured cost model.
+Simulation and deterministic-task pilots complete, the last three under measured cost. Every result so far comes from a non-LLM search worker on project-written tasks; no model-backed study has run, because it needs a model, a provider and a spending cap. Next is exp-013.

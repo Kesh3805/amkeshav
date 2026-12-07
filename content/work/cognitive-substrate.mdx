@@ -1,0 +1,61 @@
+---
+title: Cognitive Substrate
+short: Cognitive Substrate
+slug: cognitive-substrate
+kind: independent
+role: Sole author — Rust engine, HTTP and MCP service, inspector
+period: Nov 2026
+summary: A memory store for AI agents that keeps every belief's evidence and revision history, and saves each recall as a trace you can replay — exactly, or as of another date.
+status:
+  label: Built · predictions experimental · no real workload yet
+  tone: partial
+order: 2
+stack: [Rust, Tokio, Axum, PostgreSQL 17, pgvector, sqlx, MCP, OpenTelemetry, Docker Compose]
+facts:
+  - value: '60 / 60'
+    label: governance-bench scenarios, on both stores (the first run passed 58)
+  - value: '0 / 423'
+    label: wrong answers among answered questions in experiment 010, on synthetic data
+  - value: '1 command'
+    label: to watch a belief recorded, refuted, revised and replayed
+links:
+  - label: Source on GitHub
+    href: https://github.com/Kesh3805/cognitive-substrate
+  - label: The flagship demo, step by step
+    href: https://github.com/Kesh3805/cognitive-substrate/blob/main/docs/demo.md
+---
+
+## What it does
+
+An agent that remembers things also has to be able to say *why* it believed something when it acted, and what it would have done if it had known better. Cognitive Substrate stores memories and beliefs with their provenance, their evidence and a bitemporal revision history, and recalls them under explicit, deterministic policies. Every recall saves a trace. A trace can be replayed exactly, or counterfactually as of another time.
+
+It runs embedded as a Rust library, or as an HTTP and Model Context Protocol service on PostgreSQL with pgvector.
+
+## Watch one belief change
+
+```
+cargo run -p cs-inspect --example flagship
+```
+
+No Docker and no model are needed, just a Rust toolchain. The example tells one story, and asserts every claim it prints, so it exits non-zero if the behaviour regresses:
+
+1. A belief is recorded — "Friday afternoon deploys of payments-service are safe", confidence 0.85 — with two pieces of supporting evidence. A second belief depends on it.
+2. A recall drives a decision, **Deploy**, and saves its trace.
+3. A postmortem arrives as refuting evidence. The belief moves to revision 2, *disputed*, confidence 0.20, and the dependent belief is flagged for re-evaluation. It is retracted at revision 3.
+4. Replaying the original recall exactly gives the same answer: `identical: true, fidelity: exact`. Replaying it as of Monday **diverges**, and the decision becomes **Hold**.
+5. Reading the belief as of the decision time shows revision 1; reading it now shows revision 3.
+6. A sensitive memory is purged, and replay reports that the trace was `degraded_by_purge` rather than pretending nothing changed.
+
+It writes JSON and a self-contained HTML report. The same story runs under `cargo test` as `flagship_story_holds`.
+
+## How it's built
+
+A Cargo workspace: `cs-core` (identity, scope, provenance, bitemporal time, events), `cs-memory` (beliefs, evidence, recall contracts), `cs-policy` (deterministic recall scoring), `cs-storage` with an in-memory reference store, `cs-postgres`, `cs-engine` (the embeddable API), `cs-server`, `cs-mcp`, `cs-inspect`, `cs-outbox` (the event log as CloudEvents) and optional embedders. A conformance suite runs every scenario against both stores.
+
+## Experiments, including the ones that lost
+
+Changes to recall are preregistered and adopted only if they pass their gate, on seeded synthetic data. Lexical retrieval in a single round trip was adopted (nDCG@10 +0.35, p95 latency 1.08×). The same gain at 1.70× latency was not. HNSW was slower than exact search at every selectivity tested, so it was not adopted. Gap proposals were withdrawn after 54% of them turned out false.
+
+## Where it stands
+
+Milestones M0 to M6.2 are built. Counterfactual replay is built behind an experimental endpoint. Bounded predictions are implemented and experimental, and their redesign is deferred until there is a real workload to test against. Every number here comes from synthetic, seeded data, and none from a production deployment. It is a clean-room rewrite of my earlier Layered Memory Architecture; no code was carried over.

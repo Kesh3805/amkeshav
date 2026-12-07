@@ -120,7 +120,9 @@ export class ReturnStatusProjector {
 
 This is the property that satisfies requirements 3 and 4 at once.
 
-An event that carried a *delta* ("GSTR-3B moved from draft to filed") would have to be applied exactly once and in order; a duplicate would double-apply and a reordered pair would leave the older state on top. An event that only carries a *key* has no such hazard: whenever it is handled, the handler reads the sources as they are now. Two events for the same key, in any order, converge on the same row. Handling an event that was already handled is a no-op in effect.
+An event that carried a *delta* ("GSTR-3B moved from draft to filed") would have to be applied exactly once and in order; a duplicate would double-apply and a reordered pair would leave the older state on top. An event that only carries a *key* has no such hazard: whenever it is handled, the handler reads the sources as they are now. A stale or duplicate event can't carry old state into the row, and handling an event that was already handled is a no-op in effect.
+
+That makes the *payload* order-proof. It doesn't make the *writes* order-proof. Two handlers for the same key can overlap: the first reads the sources, a writer commits, the second reads the newer state and upserts it — and then the first, slower one finishes and upserts what it read earlier. The row is stale until the next event for that key. The simplified projector above does nothing to prevent this, and "converges" is only true once no handler for that key is still in flight. Closing it means one of: handling each key's events one at a time, taking a per-key lock across the read and the write, or guarding the upsert with a version read from the sources so an older read can never overwrite a newer one.
 
 The same code path is the rebuild. Recomputing the projection for a period is emitting (or directly calling the handler with) one key per `(account, GSTIN, period)` — no separate backfill logic to keep in sync with the live logic.
 

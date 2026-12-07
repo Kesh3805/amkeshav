@@ -139,7 +139,7 @@
       "result": "Zero false solves in 2,100 runs — and fewer true solves: round-robin loses 3.93 / 1.88 / 1.06 by budget. Hinted Thompson still leads round-robin by +3.41 at budget 60.",
       "effect": {
         "estimate": 3.41,
-        "low": 3.0,
+        "low": 3,
         "high": 3.84,
         "unit": "solves",
         "label": "Thompson vs round-robin, budget 60"
@@ -212,6 +212,83 @@
       "source": "results/exp-009/README.md"
     },
     {
+      "id": "exp-010",
+      "title": "Does the picture survive measured cost?",
+      "date": "2026-11-04",
+      "kind": "measured cost",
+      "hypothesis": "Re-priced at exp-009's measured cost (10.64 CU a call + 0.00456 CU a case), the strong suite stops costing yield and the scarce-budget allocation gain holds.",
+      "setup": "7,500 audited campaigns: 7 policies × 100 seeds × 3 budgets × 3 suite arms, plus dependency tasks (6 policies × 100 seeds × 2 budgets).",
+      "baseline": "Round-robin allocation",
+      "measurement": "Δ true solves",
+      "result": "6 of 6 predictions held. The strong suite's yield cost shrank from −3.93 to −0.55 solves: a charge artefact. Hinted Thompson beat round-robin at 330 CU (+2.47) and on dependency tasks, but lost at 1,320 CU (−0.93) and 2,640 CU (−0.66) — a loss nobody predicted. 0 false solves in 5,400 strong-suite runs, against 70 in 2,100 weak.",
+      "effect": {
+        "estimate": -0.93,
+        "low": -1.24,
+        "high": -0.61,
+        "unit": "solves",
+        "label": "hinted Thompson − round-robin, 1,320 CU"
+      },
+      "verdict": "mixed",
+      "limitations": "Pilot: a non-LLM DSL search worker on project-written tasks, a V1 verifier with no sandbox. Charges are deterministic, priced from one Windows host's measured cost. Linux's fixed cost is about 4.8× smaller.",
+      "source": "results/exp-010/README.md"
+    },
+    {
+      "id": "exp-011",
+      "title": "Is the moderate-budget loss a cost-index bias?",
+      "date": "2026-11-04",
+      "kind": "measured cost",
+      "hypothesis": "A flat cost estimate (thompson_flat) removes hinted Thompson's loss to round-robin at moderate budgets.",
+      "setup": "3,000 runs: 5 policies × 100 fresh seeds × 6 configurations, under measured and per-case charges.",
+      "baseline": "Round-robin and hinted Thompson",
+      "measurement": "Δ true solves",
+      "result": "4 of 7 predictions held. The loss replicated (−0.86 at 1,320 CU); flat cost did not remove it (−0.76 against round-robin). Under per-case charges hinted Thompson wins or ties, so the loss is specific to measured cost. Hinted Thompson reuses 72.9 rejections a run against round-robin's 14.9 — a lead, not a finding.",
+      "effect": {
+        "estimate": 0.1,
+        "low": -0.09,
+        "high": 0.3,
+        "unit": "solves",
+        "label": "flat − hinted Thompson, 1,320 CU"
+      },
+      "verdict": "inconclusive",
+      "limitations": "Pilot: a non-LLM DSL search worker on project-written tasks, a V1 verifier with no sandbox. Charges are deterministic, priced from one Windows host's measured cost. An aborted first launch was deleted and every configuration re-run.",
+      "source": "results/exp-011/README.md"
+    },
+    {
+      "id": "exp-012",
+      "title": "Pricing each novel candidate",
+      "date": "2026-11-04",
+      "kind": "measured cost",
+      "hypothesis": "Pricing a task per novel candidate, or ignoring reused rejections, closes hinted Thompson's gap to round-robin.",
+      "setup": "1,800 runs: 6 hinted policies × 100 seeds × 3 budgets, measured charge. Protocol amended once, before any data.",
+      "baseline": "Round-robin and hinted Thompson",
+      "measurement": "Δ true solves",
+      "result": "5 of 8 predictions held. Per-novel pricing did not beat hinted Thompson at 1,320 CU (+0.05) and still lost to round-robin (−0.65); it kept the scarce-budget gain (+2.48 at 330 CU). At 2,640 CU it narrowed the gap from −0.66 to −0.28, which needs its own test. The evidence points away from the cost index and towards the hint prior.",
+      "effect": {
+        "estimate": 0.05,
+        "low": -0.11,
+        "high": 0.22,
+        "unit": "solves",
+        "label": "per-novel − hinted Thompson, 1,320 CU"
+      },
+      "verdict": "inconclusive",
+      "limitations": "Pilot: a non-LLM DSL search worker on project-written tasks, a V1 verifier with no sandbox. Charges are deterministic, priced from one Windows host's measured cost.",
+      "source": "results/exp-012/README.md"
+    },
+    {
+      "id": "exp-013",
+      "title": "Which tail of the hint prior causes the loss?",
+      "date": "2026-11-04",
+      "kind": "measured cost",
+      "hypothesis": "Pulling extreme hints (≥ 0.9 or ≤ 0.1) half-way to 0.5 moves attempts off dead tasks and onto solvable ones, and raises solves without losing the scarce-budget gain.",
+      "setup": "A 2 × 2 of tempered Thompson (high tail, low tail), with round-robin, hinted and unhinted Thompson: 1,800 runs planned, Holm-corrected.",
+      "baseline": "Round-robin and hinted Thompson",
+      "measurement": "Δ true solves",
+      "result": "Not run. The protocol is frozen.",
+      "verdict": "not-run",
+      "limitations": "—",
+      "source": "research/preregistration/exp-013/protocol.md"
+    },
+    {
       "id": "stage-2",
       "title": "First model-backed study",
       "kind": "model-backed",
@@ -239,9 +316,13 @@
     }
   ],
   "next": [
-    "Re-run the allocation comparisons under the measured cost model (fixed overhead + per-case cost)",
+    "Run exp-013: find which tail of the hint prior causes the moderate-budget loss",
     "Measure a warm-interpreter verifier",
     "Stage 2 — the first model-backed study, once a provider, model and spending cap are chosen"
   ],
-  "reproduce": ["cargo test --workspace", "python -m pytest python -q", "bash scripts/qualify.sh"]
+  "reproduce": [
+    "cargo test --workspace",
+    "python -m pytest python -q",
+    "bash scripts/qualify.sh"
+  ]
 }

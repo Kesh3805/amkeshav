@@ -4,23 +4,33 @@ short: SonicMirror
 slug: sonicmirror
 kind: independent
 role: Author
-summary: Connect your Spotify and it roasts your music taste — with claims tied to what you actually play, so they're specific enough to be wrong.
+summary: A local-first desktop observatory for a music collection — it decodes your own audio files, measures them and maps them by how they sound. In development; not released.
 status:
-  label: Live
-  tone: built
+  label: In development · Sonic Atlas done, core release planned
+  tone: partial
 order: 13
-stack: [Next.js, React, TypeScript, Spotify Web API, Gemini]
+stack: [Rust, Tauri 2, Symphonia, RustFFT, SQLite, React 19, TypeScript, Vite]
 links:
   - label: Source on GitHub
     href: https://github.com/Kesh3805/SonicMirror
-  - label: Live
-    href: https://sonicmirror-frontend.onrender.com
+  - label: The roadmap and phase checklists
+    href: https://github.com/Kesh3805/SonicMirror/blob/main/docs/product/ROADMAP.md
+  - label: The earlier Spotify app, archived
+    href: https://github.com/Kesh3805/SonicMirror-legacy
 ---
 
 ## What it does
 
-OAuth PKCE with no stored credentials, top artists across three time windows, per-track audio features aggregated into a normalised fingerprint, then a three-stage Gemini chain — archetypes, tendencies, calibrated humour — streamed token by token.
+Most music apps organise songs by artist, album and genre: context, not sound. SonicMirror reads the files themselves. It decodes local audio, measures it — BS.1770 loudness, spectral centroid, rolloff, flatness, flux, MFCCs and an explicitly *estimated* tempo — and places every analysed track on a map by its acoustic features. Nearest neighbours are computed in the original feature space, not read off the picture.
 
-## The one decision
+## The one rule
 
-The prompts forbid the generic answer and force specific, falsifiable claims tied to the numbers. Getting a language model to be *specific* was the whole project.
+A measurement that can't be made is reported as unavailable, never as a fabricated zero. Every number has a definition, a unit and a version, and the analysis is deterministic. It runs offline, with no accounts, uploads or AI dependency.
+
+## Where it stands
+
+Built in phases, each closed on its exit criteria. Phase 04, Sonic Atlas — feature vectors, exact neighbours, a deterministic PCA map, filters, comparison and collections — is done. Phase 00 is mostly done and Phase 01, the single-recording vertical slice, is in progress. Library scale, hardening and the core release are planned. Nothing is released yet.
+
+## Before this
+
+The name first belonged to a web app that read your Spotify listening and had Gemini roast it with claims specific enough to be wrong. That version is archived as [SonicMirror-legacy](https://github.com/Kesh3805/SonicMirror-legacy) and is no longer hosted.

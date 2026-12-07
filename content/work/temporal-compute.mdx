@@ -56,4 +56,7 @@ Generation I is retired. Generation II asks a narrower question — given the in
 
 ## Where it stands
 
-TC-R1, the primary experiment, is preregistered and **not run**. A review projected 1,800–4,200 single-worker hours per pass. Next: a deterministic charged-ray cost, a persistent renderer worker, and an execution freeze before anything runs.
+Two generations, two statuses:
+
+- **Generation I — closed, negative.** −5.07% against EDF, 0 of 5 gates passed. Retired.
+- **Generation II — open, not run.** The controller code exists; TC-R1, the primary experiment, is preregistered and **not run**. It sits behind an [integration gate](https://github.com/Kesh3805/temporal-compute/blob/main/docs/tc-r1/integration-gate.md): the checkpoint rule is settled by amendment, all 30 scene assets parse, and the amended baselines are competent on synthetic fields. The dedicated CPU host is not selected, so host validation, the integrated dry-run and the execution freeze are all still ahead. A review projected 1,800–4,200 single-worker hours per pass.
