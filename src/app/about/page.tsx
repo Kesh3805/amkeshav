@@ -51,7 +51,11 @@ export default function AboutPage() {
             boundary between tenants.
           </p>
           <p>
-            On my own time, things one step further out: a{" "}
+            On my own time, things one step further out:{" "}
+            <Link href="/work/cognitive-substrate" className="link">
+              a memory store for agents that can replay its own decisions
+            </Link>
+            , a{" "}
             <Link href="/work/reviewgraph" className="link">
               pull-request reviewer built on a code graph
             </Link>

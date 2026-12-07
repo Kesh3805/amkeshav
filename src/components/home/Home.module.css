@@ -1,553 +1,534 @@
-/* The homepage as an engineering folio (docs/homepage/BRIEF.md). Tokens, type and the grid live in
-   globals.css, shared with every page. */
+/*
+  The homepage as an engineering publication. A 12-column grid; the stories alternate sides so each figure gets
+  the room its story needs; on phones everything falls into reading order — claim, context, figure, link.
+*/
 
 .home {
-  font-size: var(--t-body);
-  line-height: 1.6;
+  padding-bottom: 24px;
 }
 
 .mono {
   margin: 0;
   font-family: var(--mono);
   font-size: var(--t-mono);
-  line-height: 1.4;
+  line-height: 1.45;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--ink-3);
+  color: var(--muted);
 }
 
-/* ---------------------------------------------------------------- hero */
+.arrow {
+  display: inline-block;
+  transition: translate 200ms var(--ease-out);
+}
 
-.hero {
+/* ---------------------------------------------------------------- opening */
+
+.opening {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--gap);
-  align-items: end;
-  padding-top: 72px;
-  padding-bottom: 64px;
-  min-height: 570px;
-  box-sizing: border-box;
-  border-bottom: 1px solid var(--rule);
+  padding-top: 52px;
+  padding-bottom: 8px;
 }
 
 .statement {
-  grid-column: 1 / span 8;
+  grid-column: 1 / span 9;
   margin: 0;
-  font-size: 64px;
-  line-height: 1.08;
-  letter-spacing: -0.015em;
-  font-weight: 400;
-  align-self: center;
+  font-size: var(--t-hero);
+  line-height: 1.04;
+  letter-spacing: -0.022em;
+  font-weight: 500;
 }
-
+/* A deliberate four-line break on wide screens; a natural flow on phones. */
 .statement span {
   display: block;
 }
-
-/* The two halves are two related statements: a subtle weight change, not a colour. */
-.right {
-  font-weight: 500;
-}
-
-.wrong {
+.second {
   font-weight: 400;
+  color: var(--ink-2);
 }
 
-.modes {
+.deck {
   grid-column: 10 / span 3;
-  align-self: center;
-}
-
-.registers {
+  align-self: end;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  margin-top: 14px;
-  border-top: 1px solid var(--ink);
+  gap: 18px;
+  padding-bottom: 6px;
 }
-
-.register {
-  display: grid;
-  gap: 10px;
-  padding: 14px 14px 0 0;
-}
-
-.register + .register {
-  padding-left: 14px;
-  border-left: 1px solid var(--rule);
-}
-
-.modeWord {
-  font-size: 36px;
-  line-height: 1;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-}
-
-.register + .register .modeWord {
-  font-style: italic;
-  color: var(--ink-3);
+.deck p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink-2);
 }
 
 .index {
-  grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 40px;
-  margin-top: 56px;
+  gap: 6px 18px;
 }
-
 .index a {
   font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
+  font-size: var(--t-mono);
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   text-decoration: none;
-  padding-bottom: 4px;
+  padding: 4px 0;
   border-bottom: 1px solid var(--rule);
-  transition: border-color 160ms ease, color 160ms ease;
+  transition:
+    color 160ms ease,
+    border-color 160ms ease;
+}
+.index a:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
 }
 
-.index a:hover {
-  color: var(--signal);
-  border-bottom-color: var(--signal);
+.spread {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px 56px;
+  margin-top: 44px;
 }
 
 /* ---------------------------------------------------------------- sections */
 
 .section {
-  padding-top: 120px;
+  padding-top: 112px;
 }
 
 .sectionHead {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 16px;
-  padding-bottom: 20px;
-  margin-bottom: 40px;
-  border-bottom: 1px solid var(--ink);
+  gap: 8px 16px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--ink);
 }
 
 .sectionTitle {
   margin: 0;
-  font-size: 36px;
-  line-height: 1.15;
+  font-size: var(--t-section);
+  line-height: 1.12;
   font-weight: 500;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.012em;
 }
 
-.more {
-  margin: 28px 0 0;
-  font-size: 14px;
-}
+/* ---------------------------------------------------------------- stories */
 
-.more a {
-  text-decoration: none;
-  border-bottom: 1px solid var(--rule);
-  transition: border-color 160ms ease, color 160ms ease;
-}
-
-.more a:hover {
-  color: var(--signal);
-  border-bottom-color: var(--signal);
-}
-
-/* Reveal (HomeMotion): only sections below the fold at load ever start hidden. */
-.section[data-reveal="pending"] {
-  opacity: 0;
-  translate: 0 10px;
-}
-
-.section[data-reveal="in"] {
-  opacity: 1;
-  translate: 0 0;
-  transition: opacity 600ms ease, translate 600ms cubic-bezier(0.2, 0.6, 0.2, 1);
-}
-
-/* ---------------------------------------------------------------- selected work */
-
-.projects {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 64px var(--gap);
-}
-
-.projectLink {
-  display: grid;
-  gap: 10px;
-  text-decoration: none;
-}
-
-.projectTitle {
-  margin: 4px 0 0;
-  font-size: 27px;
-  line-height: 1.2;
-  font-weight: 500;
-  transition: color 160ms ease;
-}
-
-.projectSummary {
-  margin: 0;
-  max-width: 34em;
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--ink-3);
-}
-
-/* The drawing sits on the paper itself, inside one hairline: no card, no rounded corners. */
-.drawing {
-  margin-top: 14px;
-  aspect-ratio: 16 / 10;
-  border: 1px solid var(--rule);
-  overflow: hidden;
-  transition: translate 240ms ease, border-color 240ms ease;
-}
-
-.cta {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ink);
-}
-
-.arrow {
-  display: inline-block;
-  transition: translate 200ms ease;
-}
-
-/* Hover: the title takes the accent, the drawing shifts 2 px, the arrow moves. Nothing scales. */
-.projectLink:hover .projectTitle {
-  color: var(--signal);
-}
-
-.projectLink:hover .drawing {
-  translate: 0 -2px;
-  border-color: color-mix(in srgb, var(--signal) 45%, var(--rule));
-}
-
-.projectLink:hover .arrow,
-.essay:hover .arrow {
-  translate: 4px 0;
-}
-
-/* ---------------------------------------------------------------- research */
-
-.research {
+.story {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--gap);
+  row-gap: 32px;
+  padding: 48px 0 64px;
+  border-bottom: 1px solid var(--rule);
 }
 
-.featured {
+.storyText {
+  grid-row: 1;
+  display: grid;
+  align-content: start;
+  gap: 16px;
+}
+.storyFigure {
+  grid-row: 1;
+  min-width: 0;
+}
+
+.story[data-layout="figure-right"] .storyText {
+  grid-column: 1 / span 4;
+}
+.story[data-layout="figure-right"] .storyFigure {
+  grid-column: 6 / span 7;
+}
+.story[data-layout="figure-left"] .storyText {
+  grid-column: 9 / span 4;
+}
+.story[data-layout="figure-left"] .storyFigure {
   grid-column: 1 / span 7;
+}
+
+.storyTitle {
+  margin: 0;
+  font-size: var(--t-section);
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: -0.012em;
+}
+.storyTitle a {
+  text-decoration: none;
+}
+.storyTitle a:hover {
+  color: var(--accent);
+}
+
+.outcome {
+  margin: 0;
+  font-size: var(--t-lead);
+  line-height: 1.45;
+}
+
+.storyMeta {
+  margin: 0;
   display: grid;
   gap: 10px;
-  align-content: start;
-}
-
-.nomogram {
-  --obsidian: #141512;
-  --vellum: #eae2d4;
-  --vellum-deep: #ddd2bf;
-  --brass: #ac8960;
-  --brass-ink: #6f5434;
-  --abyss: #273b43;
-  --oxide: #874b43;
-  --ink-soft: color-mix(in srgb, var(--ink) 74%, transparent);
-  --serif: var(--font-newsreader), Georgia, serif;
-
-  margin-top: 14px;
-  padding: 24px 24px 18px;
-  border: 1px solid var(--rule);
-}
-
-/* The instrument's brass and abyss, lifted for the dark ground. */
-:global(:root[data-theme="dark"]) .nomogram {
-  --brass-ink: #c8a57a;
-  --abyss: #8fb3da;
-  --oxide: #d58a7f;
-}
-
-.caption {
-  margin: 16px 0 0;
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--ink-3);
-}
-
-.links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 24px;
-  margin: 8px 0 0;
-  padding: 0;
-  list-style: none;
-  font-size: 14px;
-}
-
-.links a {
-  text-decoration: none;
-  border-bottom: 1px solid var(--rule);
-}
-
-.links a:hover {
-  color: var(--signal);
-  border-bottom-color: var(--signal);
-}
-
-.log {
-  grid-column: 9 / span 4;
-  display: grid;
-  gap: 14px;
-  align-content: start;
-}
-
-.questions,
-.entries {
-  margin: 0 0 22px;
-  padding: 0;
-  list-style: none;
+  padding-top: 14px;
   border-top: 1px solid var(--rule);
 }
+.storyMeta div {
+  display: grid;
+  gap: 2px;
+}
+.storyMeta dd {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+}
 
-.questions li,
-.entries li {
+.storyLinks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.storyLinks a {
+  font-weight: 500;
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.storyLinks a:hover .arrow {
+  translate: 3px 0;
+}
+
+/* ---------------------------------------------------------------- the compact index */
+
+.more {
+  padding-top: 48px;
+}
+.moreTitle {
+  margin: 0 0 8px;
+  font-size: var(--t-lead);
+  font-weight: 500;
+}
+
+.projectIndex,
+.log,
+.essays,
+.programs,
+.contactLinks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.projectIndex {
+  border-top: 1px solid var(--ink);
+}
+.projectIndex li {
   border-bottom: 1px solid var(--rule);
 }
 
-.questionLink {
+.projectRow {
   display: grid;
-  gap: 6px;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 3fr) 20px;
+  gap: 8px var(--gap);
+  align-items: baseline;
   padding: 14px 0;
   text-decoration: none;
 }
-
-.question {
-  font-size: 16px;
-  line-height: 1.45;
+.projectName {
+  font-size: 18px;
+  font-weight: 500;
 }
-
-.questionLink:hover .question {
-  color: var(--signal);
+.projectSummary {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-2);
 }
-
-.entries li {
-  display: grid;
-  grid-template-columns: 6.6rem minmax(0, 1fr) auto;
-  gap: 12px;
+.projectState :global(*) {
+  white-space: normal;
+}
+.projectState > span {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 12.5px;
+  line-height: 1.35;
   align-items: baseline;
-  padding: 10px 0;
-  font-size: 14px;
-  line-height: 1.45;
+}
+.projectRow:hover .projectName {
+  color: var(--accent);
+}
+.projectRow:hover .arrow {
+  translate: 3px 0;
 }
 
-.entryText {
+.allLink {
+  margin: 20px 0 0;
+}
+.allLink a {
+  font-weight: 500;
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+/* ---------------------------------------------------------------- research log */
+
+.programs {
   display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
+  padding: 28px 0 40px;
+}
+.program {
+  display: grid;
+  gap: 6px;
+  text-decoration: none;
+}
+.programQ {
+  font-size: var(--t-lead);
+  line-height: 1.4;
+}
+.program:hover .programQ {
+  color: var(--accent);
 }
 
-.entryProgram {
-  font-size: 12px;
-  color: var(--ink-3);
+.logHead,
+.entry {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 5fr) 150px minmax(0, 5fr);
+  gap: 6px var(--gap);
 }
-
-/* Verdicts as the log records them, in words; refuted takes the accent. */
-.verdict {
+.logHead {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--ink);
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: var(--t-mono);
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--ink-3);
+  color: var(--muted);
 }
 
-.verdict[data-verdict="refuted"] {
-  color: var(--signal);
+.log li {
+  border-bottom: 1px solid var(--rule);
+}
+.entry {
+  align-items: baseline;
+  padding: 16px 0;
+  text-decoration: none;
+}
+.entryDate {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.entryQ {
+  display: grid;
+  gap: 3px;
+}
+.entryTitle {
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.entryResult {
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.entry:hover .entryTitle {
+  color: var(--accent);
 }
 
 /* ---------------------------------------------------------------- writing */
 
 .essays {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--rule);
+  margin-top: 8px;
 }
-
 .essays li {
   border-bottom: 1px solid var(--rule);
 }
-
 .essay {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--gap);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) 130px;
+  gap: 6px var(--gap);
   align-items: baseline;
-  padding: 22px 0;
+  padding: 20px 0;
   text-decoration: none;
 }
-
 .essayTitle {
-  grid-column: 1 / span 4;
-  font-size: 19px;
-  line-height: 1.35;
+  font-size: 20px;
+  line-height: 1.3;
   font-weight: 500;
-  transition: color 160ms ease;
 }
-
 .essayDesc {
-  grid-column: 5 / span 5;
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--ink-3);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink-2);
 }
-
-.essay time {
-  grid-column: 10 / span 2;
-  white-space: nowrap;
+.essayDate {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--muted);
+  text-align: right;
 }
-
-.essay .arrow {
-  grid-column: 12 / span 1;
-  justify-self: end;
-}
-
 .essay:hover .essayTitle {
-  color: var(--signal);
+  color: var(--accent);
 }
 
-/* ---------------------------------------------------------------- tablet: 8 columns */
+/* ---------------------------------------------------------------- contact */
+
+.contact {
+  padding-top: 112px;
+}
+.contactTitle {
+  margin: 0 0 20px;
+  font-size: var(--t-section);
+  font-weight: 500;
+}
+.contactLinks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 2px solid var(--ink);
+}
+.contactLinks li + li {
+  border-left: 1px solid var(--rule);
+}
+.contactLinks a {
+  display: grid;
+  gap: 6px;
+  padding: 18px 20px 18px 0;
+  text-decoration: none;
+}
+.contactLinks li + li a {
+  padding-left: 20px;
+}
+.contactValue {
+  font-size: 18px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.contactLinks a:hover .contactValue {
+  color: var(--accent);
+}
+
+/* ---------------------------------------------------------------- tablet */
 
 @media (max-width: 1100px) {
   .statement {
     grid-column: 1 / -1;
-    font-size: 52px;
   }
-
-  .modes {
-    grid-column: 1 / span 6;
+  .deck {
+    grid-column: 1 / span 9;
+    margin-top: 24px;
+  }
+  .spread {
+    grid-template-columns: 1fr;
+    gap: 40px;
     margin-top: 40px;
   }
-
-  .featured,
-  .log {
+  .story[data-layout] .storyText,
+  .story[data-layout] .storyFigure {
     grid-column: 1 / -1;
+    grid-row: auto;
   }
-
-  .log {
-    margin-top: 56px;
+  .storyText {
+    max-width: 40rem;
   }
-
-  .essayTitle {
-    grid-column: 1 / span 6;
-  }
-
-  .essayDesc {
-    grid-column: 7 / span 5;
-  }
-
-  .essay time {
-    grid-column: 1 / span 6;
-    grid-row: 2;
-    margin-top: 6px;
-  }
-
-  .essay .arrow {
-    grid-row: 1;
+  .logHead,
+  .entry {
+    grid-template-columns: 100px minmax(0, 5fr) 140px minmax(0, 4fr);
   }
 }
 
-/* ---------------------------------------------------------------- phone: 4 columns, designed on its own */
+/* ---------------------------------------------------------------- phone: reading order first */
 
 @media (max-width: 720px) {
-  .hero {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    min-height: 0;
-    padding-top: 64px;
-    padding-bottom: 48px;
+  .opening {
+    padding-top: 32px;
   }
-
   .statement {
-    font-size: 40px;
+    line-height: 1.08;
   }
-
-  /* Phones: the lines fall where the measure puts them; the weight still divides the two halves. */
   .statement span {
     display: inline;
   }
-
-  .modes {
+  .deck {
     grid-column: 1 / -1;
+    margin-top: 20px;
   }
-
-  .modeWord {
-    font-size: 30px;
-  }
-
-  .index {
-    flex-direction: column;
-    gap: 14px;
-    margin-top: 40px;
-  }
-
-  .index a {
-    align-self: flex-start;
-  }
-
-  .section {
+  .section,
+  .contact {
     padding-top: 80px;
   }
-
-  .sectionHead {
-    flex-wrap: wrap;
-    margin-bottom: 28px;
+  .story {
+    padding: 32px 0 44px;
+    row-gap: 24px;
   }
-
-  .sectionTitle {
-    font-size: 29px;
+  .projectRow {
+    grid-template-columns: minmax(0, 1fr) 20px;
   }
-
-  .projects {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 56px;
-  }
-
-  .projectTitle {
-    font-size: 23px;
-  }
-
-  .projectSummary {
-    font-size: 13px;
-  }
-
-  .nomogram {
-    padding: 14px 10px 12px;
-  }
-
-  .entries li {
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-
-  .entries time {
-    grid-column: 1 / -1;
-  }
-
-  .essay {
-    grid-template-columns: minmax(0, 1fr) auto;
-    row-gap: 6px;
-  }
-
-  .essayTitle,
-  .essayDesc,
-  .essay time {
+  .projectName {
     grid-column: 1;
   }
-
-  .essay time {
-    grid-row: auto;
-  }
-
-  .essay .arrow {
+  .projectRow .arrow {
     grid-column: 2;
     grid-row: 1;
+  }
+  .projectSummary,
+  .projectState {
+    grid-column: 1 / -1;
+  }
+  .programs {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .logHead {
+    display: none;
+  }
+  .log {
+    border-top: 1px solid var(--ink);
+  }
+  .entry {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 12px;
+  }
+  .entryDate {
+    grid-row: 1;
+    grid-column: 1;
+  }
+  .entryVerdict {
+    grid-row: 1;
+    grid-column: 2;
+  }
+  .entryQ,
+  .entryResult {
+    grid-column: 1 / -1;
+  }
+  .essay {
+    grid-template-columns: 1fr;
+  }
+  .essayDate {
+    text-align: left;
+  }
+  .contactLinks {
+    grid-template-columns: 1fr;
+  }
+  .contactLinks li + li {
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+  }
+  .contactLinks li + li a {
+    padding-left: 0;
   }
 }

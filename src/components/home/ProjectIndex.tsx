@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ToneMark } from "@/components/figures/Status";
 import type { WorkEntry } from "@/lib/content";
 import s from "./ProjectIndex.module.css";
 
@@ -36,7 +37,10 @@ export function ProjectIndex({ work }: { work: WorkEntry[] }) {
                       <span className={`label ${s.num}`}>{number.get(w.slug)}</span>
                       <span className={s.name}>{w.short}</span>
                       <span className={s.summary}>{w.summary}</span>
-                      <span className={`label ${s.role}`}>{w.role.split(" — ")[0]}</span>
+                      <span className={s.role}>
+                        <ToneMark tone={w.status.tone} label={w.status.label} />
+                        <span className="label">{w.role.split(" — ")[0]}</span>
+                      </span>
                       <span className={s.arrow} aria-hidden>
                         →
                       </span>

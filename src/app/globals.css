@@ -1,44 +1,66 @@
 @import "tailwindcss";
 
 /*
-  The engineering folio (docs/homepage/BRIEF.md), site-wide: technical paper, one ink, one signal colour used
-  only as a technical signal. IBM Plex Sans is the voice, JetBrains Mono the annotation. A 12/8/4-column grid
-  with 48/32/20 px margins and a 1,344 px measure. The projects' drawings carry the character.
+  An engineering publication (the redesign of 7 Dec 2026): warm paper, dark ink, one restrained signal blue. The
+  artwork is the evidence itself: before-and-after figures drawn from measured results. IBM Plex Sans carries the
+  voice and the reading copy; JetBrains Mono is for data, units and labels only.
+
+  Semantic tokens. Components should reach for these; the older names below are aliases kept so nothing breaks.
+    --surface / --surface-2   page ground, and a recessed ground for figures
+    --ink / --ink-2 / --muted text: primary, secondary, annotation
+    --rule                     hairlines
+    --accent / --accent-ink    the one signal colour, and text set on it
+    --status-pos / -neg / -open  verdict glyphs only; every status also has a word and a shape
 */
 
 :root {
-  --paper: #f3f3ee;
-  --paper-2: #e9e9e2;
-  --ink: #191d1b;
-  --ink-2: #555a55;
-  --ink-3: #676c66; /* the brief's #70756F is 4.3:1 on the paper; WCAG AA needs 4.5 */
-  --rule: #d5d7d0;
-  --signal: #315d8a;
-  --signal-ink: #ffffff;
-  /* Drawings sit on the paper itself, in the ink. */
-  --plate: var(--paper);
+  --surface: #f5f1e8;
+  --surface-2: #ece6d9;
+  --ink: #1c1b17;
+  --ink-2: #47443d;
+  --muted: #625e55;
+  --rule: #d6cfbf;
+  --accent: #2b5887;
+  --accent-ink: #ffffff;
+  --status-pos: #2f6a4c;
+  --status-neg: #993b2b;
+  --status-open: var(--muted);
+
+  /* Aliases for components written against the folio's names. */
+  --paper: var(--surface);
+  --paper-2: var(--surface-2);
+  --ink-3: var(--muted);
+  --signal: var(--accent);
+  --signal-ink: var(--accent-ink);
+  --plate: var(--surface);
   --plate-ink: var(--ink);
-  --plate-dim: var(--ink-3);
+  --plate-dim: var(--muted);
 
   --sans: var(--font-plex), "IBM Plex Sans", system-ui, sans-serif;
   --mono: var(--font-jetbrains), ui-monospace, monospace;
 
   --max: 1344px;
   --margin: 48px;
-  --gap: 20px;
+  --gap: 24px;
   --gutter: var(--margin);
-  --measure: 40rem;
+  --measure: 38rem;
   --header: 72px;
   --ease-out: cubic-bezier(0.2, 0.6, 0.2, 1);
   --ease-press: cubic-bezier(0.4, 0, 0.2, 1);
 
-  /* The brief's type scale (desktop / phone). */
-  --t-hero: 64px;
-  --t-section: 36px;
-  --t-title: 27px;
-  --t-body: 16px;
+  /* The one motion idea: a figure unfolds like a technical drawing. One duration, one easing, everywhere. */
+  --unfold: 760ms;
+  --unfold-ease: cubic-bezier(0.22, 0.7, 0.18, 1);
+  --unfold-step: 110ms;
+
+  /* Type scale (desktop; tablet and phone below). Reading copy is never under 16 px. */
+  --t-hero: 66px;
+  --t-section: 34px;
+  --t-title: 28px;
+  --t-lead: 20px;
+  --t-body: 17px;
   --t-small: 14px;
-  --t-mono: 11px;
+  --t-mono: 11.5px;
 
   /* Older step names, kept for components that size by them. */
   --step--2: var(--t-mono);
@@ -53,21 +75,23 @@
 }
 
 :root[data-theme="dark"] {
-  --paper: #141614;
-  --paper-2: #1e211e;
-  --ink: #e4e5df;
-  --ink-2: #b6bab3;
-  --ink-3: #9da19a;
-  --rule: #323632;
-  --signal: #8fb3da;
-  --signal-ink: #141614;
+  --surface: #161512;
+  --surface-2: #201e1a;
+  --ink: #ece7db;
+  --ink-2: #c6c0b2;
+  --muted: #a49e91;
+  --rule: #3a3630;
+  --accent: #94b8de;
+  --accent-ink: #161512;
+  --status-pos: #8fc4a6;
+  --status-neg: #e59c8a;
   color-scheme: dark;
 }
 
 @media (max-width: 1100px) {
   :root {
     --margin: 32px;
-    --gap: 16px;
+    --gap: 20px;
     --t-hero: 52px;
   }
 }
@@ -75,26 +99,30 @@
 @media (max-width: 720px) {
   :root {
     --margin: 20px;
-    --gap: 12px;
+    --gap: 14px;
     --header: 60px;
-    --t-hero: 40px;
-    --t-section: 29px;
+    --t-hero: 38px;
+    --t-section: 28px;
     --t-title: 23px;
-    --t-body: 15px;
-    --t-small: 13px;
-    --t-mono: 10px;
-    --step--1: 12px;
+    --t-lead: 18px;
+    --t-body: 16px;
+    --t-small: 13.5px;
+    --t-mono: 11px;
+    --step--1: 12.5px;
     --step-1: 17px;
   }
 }
 
 @theme inline {
-  --color-paper: var(--paper);
-  --color-paper-2: var(--paper-2);
+  --color-surface: var(--surface);
+  --color-paper: var(--surface);
+  --color-paper-2: var(--surface-2);
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);
-  --color-ink-3: var(--ink-3);
-  --color-signal: var(--signal);
+  --color-ink-3: var(--muted);
+  --color-muted: var(--muted);
+  --color-signal: var(--accent);
+  --color-accent: var(--accent);
   --color-rule: var(--rule);
   --font-sans: var(--sans);
   --font-mono: var(--mono);
@@ -235,6 +263,37 @@ pre {
   .section-head {
     margin-bottom: 28px;
   }
+}
+
+/* ---------------------------------------------------------------- the unfolding figure
+
+  A figure marked data-unfold opens like a technical drawing as it arrives: comparison lines extend from their
+  origin ([data-extend]) and labels settle into place ([data-settle]). Text is never hidden and the final values
+  are in the markup from the first render. Figures already on screen at load, reduced motion and no-JS all get
+  the finished drawing at once. Driven by src/components/figures/Unfold.tsx. */
+
+[data-unfold="pending"] [data-extend] {
+  transform: scaleX(0.04);
+}
+[data-unfold="pending"] [data-extend="y"] {
+  transform: scaleY(0.04);
+}
+[data-unfold="pending"] [data-settle] {
+  translate: 0 6px;
+}
+[data-unfold] [data-extend] {
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+}
+[data-unfold] [data-extend="y"] {
+  transform-origin: 50% 0;
+}
+[data-unfold="in"] [data-extend],
+[data-unfold="in"] [data-settle] {
+  transition:
+    transform var(--unfold) var(--unfold-ease),
+    translate var(--unfold) var(--unfold-ease);
+  transition-delay: calc(var(--i, 0) * var(--unfold-step));
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -28,20 +28,33 @@
   gap: 6px;
 }
 
-/* State marks carry the tone by shape, not colour. */
-.tone {
-  display: inline-block;
-  width: 9px;
-  height: 9px;
-  margin-right: 6px;
-  background: var(--ink);
-  border: 1px solid var(--ink);
+/* Evidence figures: one figure across, or a compact figure beside its diagram. */
+.evidence {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+  row-gap: 48px;
+  align-items: start;
 }
-.tone[data-tone="partial"] {
-  background: linear-gradient(90deg, var(--ink) 50%, transparent 50%);
+.evidence > * {
+  grid-column: 1 / span 9;
+  min-width: 0;
 }
-.tone[data-tone="negative"] {
-  background: repeating-linear-gradient(135deg, var(--ink) 0 1px, transparent 1px 3px);
+.evidence[data-count="2"] > :first-child {
+  grid-column: 1 / span 4;
+}
+.evidence[data-count="2"] > :last-child {
+  grid-column: 6 / span 7;
+}
+
+.plateFigure {
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+.plateCap {
+  font-size: 13.5px;
+  color: var(--muted);
 }
 
 /* The drawing sits on the paper inside one hairline, as on the homepage. */
@@ -197,6 +210,11 @@
 }
 
 @media (max-width: 1100px) {
+  .evidence > *,
+  .evidence[data-count="2"] > :first-child,
+  .evidence[data-count="2"] > :last-child {
+    grid-column: 1 / -1;
+  }
   .facts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

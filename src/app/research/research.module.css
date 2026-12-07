@@ -54,92 +54,59 @@
   font-size: var(--t-small);
 }
 
+/* Each experiment as one ruled entry: its id, verdict and date in the margin, the record beside them. */
 .ledger {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
-  border-top: 1px solid var(--ink);
-  border-left: 1px solid var(--rule);
+  border-top: 2px solid var(--ink);
 }
 
 .exp {
   min-width: 0;
   overflow-wrap: anywhere;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 20px;
-  border-right: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+  row-gap: 12px;
+  padding: 28px 0;
   border-bottom: 1px solid var(--rule);
 }
+.exp > * {
+  grid-column: 4 / span 8;
+}
+.exp:target {
+  box-shadow: inset 3px 0 0 var(--accent);
+  padding-left: 16px;
+}
 
-.exp[data-verdict="not-run"] {
-  background: repeating-linear-gradient(135deg, transparent 0 9px, color-mix(in oklab, var(--ink) 5%, transparent) 9px 10px);
+.exp[data-verdict="not-run"] .expTitle {
+  color: var(--ink-2);
 }
 
 .expHead {
-  display: flex;
-  align-items: center;
-  gap: 14px;
+  grid-column: 1 / span 3;
+  grid-row: 1 / span 5;
+  align-self: start;
+  display: grid;
+  justify-items: start;
+  gap: 8px;
   font-family: var(--mono);
-  font-size: 12px;
+  font-size: 12.5px;
 }
 
 .expId {
+  font-size: 15px;
   font-weight: 600;
 }
 
-.verdict {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  font-size: var(--t-mono);
-}
-
-/* Shape, not colour, carries the verdict; refuted alone takes the signal colour, as on the homepage. */
-.vMark {
-  width: 10px;
-  height: 10px;
-  border: 1px solid var(--ink);
-}
-.verdict[data-verdict="refuted"] {
-  color: var(--signal);
-}
-.verdict[data-verdict="pass"] .vMark,
-.verdict[data-verdict="supported"] .vMark {
-  background: var(--ink);
-}
-.verdict[data-verdict="fail"] .vMark,
-.verdict[data-verdict="refuted"] .vMark {
-  border-color: currentColor;
-  background:
-    linear-gradient(45deg, transparent 44%, currentColor 44% 56%, transparent 56%),
-    linear-gradient(-45deg, transparent 44%, currentColor 44% 56%, transparent 56%);
-}
-.verdict[data-verdict="mixed"] .vMark,
-.verdict[data-verdict="inconclusive"] .vMark {
-  background: linear-gradient(90deg, var(--ink) 50%, transparent 50%);
-}
-.verdict[data-verdict="superseded"] .vMark {
-  border-style: dotted;
-}
-.verdict[data-verdict="not-run"] .vMark {
-  border-style: dashed;
-  border-radius: 50%;
-}
-
 .date {
-  margin-left: auto;
-  color: var(--ink-3);
+  color: var(--muted);
 }
 
 .expTitle {
   margin: 0;
-  font-size: 18px;
+  font-size: 21px;
   font-weight: 500;
   line-height: 1.3;
 }
@@ -149,8 +116,9 @@
   display: grid;
   grid-template-columns: 5.6rem 1fr;
   gap: 6px 12px;
-  font-size: var(--t-small);
-  line-height: 1.5;
+  font-size: 15.5px;
+  line-height: 1.55;
+  max-width: 46rem;
 }
 
 .fields dt {
@@ -173,7 +141,7 @@
 .interval {
   display: grid;
   gap: 6px;
-  margin-top: auto;
+  max-width: 30rem;
 }
 
 .axis {
@@ -267,6 +235,27 @@
   .after > div:first-child,
   .after > div:last-child {
     grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 860px) {
+  .exp > *,
+  .expHead {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+  .expHead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+  }
+  .fields {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .fields dd + dt {
+    margin-top: 8px;
   }
 }
 

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHead } from "@/components/chrome/PageHead";
-import { getPrograms } from "@/lib/content";
+import { VerdictMark, verdictWord } from "@/components/figures/Status";
+import { experimentAnchor, getPrograms } from "@/lib/content";
 import type { Experiment, Verdict } from "@/lib/schema";
 import s from "./research.module.css";
 
@@ -10,16 +11,6 @@ export const metadata: Metadata = {
   description: "FRONTIER and Temporal Compute: every registered experiment, with its verdict — including the ones that failed or never ran.",
 };
 
-const verdictWord: Record<Verdict, string> = {
-  pass: "Pass",
-  fail: "Fail",
-  mixed: "Mixed",
-  supported: "Supported",
-  refuted: "Refuted",
-  inconclusive: "Inconclusive",
-  superseded: "Superseded",
-  "not-run": "Not run",
-};
 
 function Interval({ e }: { e: Experiment }) {
   if (!e.effect) return null;
@@ -92,18 +83,15 @@ export default function ResearchPage() {
 
           <ol className={s.ledger}>
             {p.experiments.map((e) => (
-              <li key={e.id} className={s.exp} data-verdict={e.verdict}>
+              <li key={e.id} id={experimentAnchor(p.slug, e.id)} className={s.exp} data-verdict={e.verdict}>
                 <div className={s.expHead}>
                   <span className={s.expId}>{e.id}</span>
-                  <span className={s.verdict} data-verdict={e.verdict}>
-                    <span className={s.vMark} aria-hidden />
-                    {verdictWord[e.verdict]}
-                  </span>
+                  <VerdictMark verdict={e.verdict} />
                   {e.date && <span className={s.date}>{e.date}</span>}
                 </div>
                 <h3 className={s.expTitle}>{e.title}</h3>
                 <dl className={s.fields}>
-                  <dt>Called first</dt>
+                  <dt>Question</dt>
                   <dd>{e.hypothesis}</dd>
                   <dt>Setup</dt>
                   <dd>{e.setup}</dd>

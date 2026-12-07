@@ -111,23 +111,56 @@ test.describe("reduced motion", () => {
     for (const name of ["Selected work", "Research", "Writing"]) {
       await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
     }
-    await expect(page.locator("[data-reveal='pending']")).toHaveCount(0);
+    await expect(page.locator("[data-unfold='pending']")).toHaveCount(0);
     await expect(page.locator("a[href^='mailto:']").first()).toBeVisible();
   });
 });
 
-test("selected work shows four equal previews, each linked to its case study", async ({ page }) => {
+// The five-second test (redesign, 7 Dec 2026): one concrete result and where to click, in the first screen.
+for (const [width, height] of [[1440, 900], [390, 844]]) {
+  test(`the opening shows its evidence and links at ${width}×${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto("/", { waitUntil: "networkidle" });
+    const first = page.locator("figure").first();
+    await expect(first).toContainText("3,000+ ms");
+    await expect(first).toContainText("<15 ms");
+    await expect(page.locator('a[href="/writing/gst-returns-read-model/"]').first()).toBeVisible();
+    await expect(page.locator('a[href="/research/#frontier-exp-009"]').first()).toBeAttached();
+    if (width === 1440) {
+      const bottom = await page.locator('a[href="/research/#frontier-exp-009"]').first().evaluate((a) => a.getBoundingClientRect().bottom);
+      expect(bottom).toBeLessThanOrEqual(height);
+    }
+  });
+}
+
+test("selected work tells three stories, each linked to its case study, then indexes the rest", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });
-  for (const slug of ["gst-platform", "loams", "reviewgraph", "temporal-compute"]) {
-    await expect(page.locator(`#work a[href$="/work/${slug}/"]`)).toBeAttached();
+  for (const slug of ["gst-platform", "cognitive-substrate", "frontier"]) {
+    await expect(page.locator(`#work article a[href$="/work/${slug}/"]`).first()).toBeAttached();
   }
-  const heights = await page.locator("#work [data-drawing]").evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().height)));
-  expect(new Set(heights).size, `drawing heights ${heights}`).toBe(1);
+  for (const slug of ["loams", "reviewgraph", "temporal-compute"]) {
+    await expect(page.locator(`#work ol a[href$="/work/${slug}/"]`)).toBeAttached();
+  }
+});
+
+test("the exp-009 instrument works from the keyboard", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  const slider = page.getByRole("slider", { name: /Cases run before the first failure/ }).first();
+  await slider.focus();
+  await page.keyboard.press("Home");
+  await expect(slider).toHaveAttribute("aria-valuetext", /k = 1 of 199/);
+  await page.keyboard.press("End");
+  await expect(slider).toHaveAttribute("aria-valuetext", /k = 199 of 199: the model promised 0\.0%/);
+});
+
+test("experiment anchors resolve on the research page", async ({ page }) => {
+  await page.goto("/research/#frontier-exp-009", { waitUntil: "networkidle" });
+  await expect(page.locator("#frontier-exp-009")).toContainText("Is the modelled saving real?");
 });
 
 test("the on-page index reaches every section, and the work index lists every project", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });
-  for (const id of ["work", "research", "writing"]) {
+  for (const id of ["work", "research", "writing", "contact"]) {
     await expect(page.locator(`nav[aria-label="On this page"] a[href="#${id}"]`)).toBeAttached();
     await expect(page.locator(`#${id}`)).toBeAttached();
   }

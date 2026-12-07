@@ -68,6 +68,10 @@ export const getPrograms = cache((): Program[] =>
     .sort((a, b) => a.order - b.order),
 );
 
+/** The research page's anchor for one experiment, e.g. /research/#frontier-exp-009. */
+export const experimentAnchor = (programSlug: string, id: string) =>
+  `${programSlug}-${id.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
+
 export const getExperiment = (programSlug: string, id: string) =>
   getPrograms()
     .find((p) => p.slug === programSlug)

@@ -4,8 +4,11 @@ import { notFound } from "next/navigation";
 import { PageHead } from "@/components/chrome/PageHead";
 import { Maturity } from "@/components/mdx/Maturity";
 import { Mdx } from "@/components/mdx/Mdx";
+import { CostModel } from "@/components/figures/CostModel";
+import { BeliefTrace, Exp009Figure, GstReadFigure, ReadPathDiagram } from "@/components/figures/Evidence";
+import { ToneMark } from "@/components/figures/Status";
 import { plates } from "@/components/plates/Plates";
-import { getWork, getWorkBySlug } from "@/lib/content";
+import { getExp009Nomogram, getWork, getWorkBySlug } from "@/lib/content";
 import s from "./case.module.css";
 
 export const dynamicParams = false;
@@ -29,6 +32,16 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
   const i = all.findIndex((x) => x.slug === slug);
   const next = all[(i + 1) % all.length];
   const Plate = w.plate ? plates[w.plate] : null;
+  const exp009 = getExp009Nomogram();
+  // The three featured stories get the homepage's evidence figures; every other project keeps its drawing.
+  const evidence = {
+    "gst-platform": [<GstReadFigure key="a" />, <ReadPathDiagram key="b" />],
+    "cognitive-substrate": [<BeliefTrace key="a" />],
+    frontier: [
+      <Exp009Figure key="a" modelled={exp009.savingModelled} measured={exp009.savingMeasured} ci={exp009.savingMeasuredCi} />,
+      <CostModel key="b" fit={exp009.fit} measured={exp009.savingMeasured} />,
+    ],
+  }[slug];
 
   return (
     <article>
@@ -42,7 +55,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
           <div>
             <dt className="label">State</dt>
             <dd>
-              <span className={s.tone} data-tone={w.status.tone} aria-hidden /> {w.status.label}
+              <ToneMark tone={w.status.tone} label={w.status.label} />
             </dd>
           </div>
           {w.links.length > 0 && (
@@ -73,12 +86,21 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
         </dl>
       </PageHead>
 
-      {Plate && (
-        <div className="wrap">
-          <div className={s.plate}>
-            <Plate />
-          </div>
+      {evidence ? (
+        <div className={`wrap ${s.evidence}`} data-count={evidence.length}>
+          {evidence}
         </div>
+      ) : (
+        Plate && (
+          <div className="wrap">
+            <figure className={s.plateFigure}>
+              <div className={s.plate}>
+                <Plate />
+              </div>
+              <figcaption className={s.plateCap}>Drawn from the figures this project publishes; no screenshots.</figcaption>
+            </figure>
+          </div>
+        )
       )}
 
       {w.facts.length > 0 && (

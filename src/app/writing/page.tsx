@@ -9,7 +9,10 @@ export const metadata: Metadata = {
 };
 
 export default function WritingPage() {
-  const posts = getWriting();
+  // The two incident write-ups that show the most of the work lead; the rest follow by date.
+  const lead = ["gst-returns-read-model", "redis-bullmq-namespace-bug"];
+  const all = getWriting();
+  const posts = [...lead.map((slug) => all.find((p) => p.slug === slug)).filter((p) => !!p), ...all.filter((p) => !lead.includes(p.slug))];
   return (
     <>
       <PageHead label="Writing" aside={`${posts.length} essays`} title="Writing">

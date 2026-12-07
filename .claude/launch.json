@@ -1,6 +1,7 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "amkeshav", "runtimeExecutable": "pnpm", "runtimeArgs": ["dev", "--port", "3300"], "port": 3300 }
+    { "name": "amkeshav", "runtimeExecutable": "pnpm", "runtimeArgs": ["dev", "--port", "3300"], "port": 3300 },
+    { "name": "amkeshav-e2e", "runtimeExecutable": "pnpm", "runtimeArgs": ["dev", "--port", "4310"], "port": 4310 }
   ]
 }
