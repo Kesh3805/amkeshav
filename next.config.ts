@@ -7,6 +7,8 @@ const nextConfig: NextConfig = {
   basePath: process.env.BASE_PATH || undefined,
   trailingSlash: true,
   images: { unoptimized: true },
+  // Upgrade reminders and `next upgrade --agent` follow security releases only.
+  experimental: { agentUpgrade: "security" },
   turbopack: {
     rules: {
       "globals.css": {
