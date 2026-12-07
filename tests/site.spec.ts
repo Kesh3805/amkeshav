@@ -104,53 +104,49 @@ test("unknown routes get the 404 page", async ({ page }) => {
 test.describe("reduced motion", () => {
   test.use({ reducedMotion: "reduce" });
 
-  // The engineering folio must read as finished with every animation off (docs/homepage/BRIEF.md §H).
   test("homepage is complete with motion off", async ({ page }) => {
     await page.goto("/", { waitUntil: "networkidle" });
-    await expect(page.locator("h1")).toContainText("I build backends that have to be right");
-    for (const name of ["Selected work", "Research log", "Writing"]) {
+    await expect(page.locator("h1")).toContainText("backend engineer at C1X");
+    for (const name of ["Work", "Writing"]) {
       await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
     }
-    await expect(page.locator("[data-unfold='pending']")).toHaveCount(0);
     await expect(page.locator("a[href^='mailto:']").first()).toBeVisible();
   });
 });
 
-// The five-second test (redesign, 7 Dec 2026): one concrete result and where to click, in the first screen.
+// The first screen is about the person: the statement and how to reach him, with no metrics in it.
 for (const [width, height] of [[1440, 900], [390, 844]]) {
-  test(`the opening shows its evidence and links at ${width}×${height}`, async ({ page }) => {
+  test(`the first screen is the statement and contact links at ${width}×${height}`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.goto("/", { waitUntil: "networkidle" });
-    const first = page.locator("figure").first();
-    await expect(first).toContainText("3,000+ ms");
-    await expect(first).toContainText("<15 ms");
-    await expect(page.locator('a[href="/writing/gst-returns-read-model/"]').first()).toBeVisible();
-    await expect(page.locator('a[href="/research/#frontier-exp-009"]').first()).toBeAttached();
-    if (width === 1440) {
-      const bottom = await page.locator('a[href="/research/#frontier-exp-009"]').first().evaluate((a) => a.getBoundingClientRect().bottom);
-      expect(bottom).toBeLessThanOrEqual(height);
-    }
+    const hero = page.locator("section").first();
+    await expect(hero.locator("h1")).toContainText("research systems in Rust");
+    await expect(hero).not.toContainText(/\d\s?ms\b/);
+    const mail = hero.locator("a[href^='mailto:']");
+    const bottom = await mail.evaluate((a) => a.getBoundingClientRect().bottom);
+    expect(bottom).toBeLessThanOrEqual(height);
   });
 }
 
-test("selected work tells three stories, each linked to its case study, then indexes the rest", async ({ page }) => {
+test("the homepage lists every project, own work first and C1X work in its own group", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });
-  for (const slug of ["gst-platform", "cognitive-substrate", "frontier"]) {
-    await expect(page.locator(`#work article a[href$="/work/${slug}/"]`).first()).toBeAttached();
+  for (const route of slugs("work")) {
+    await expect(page.locator(`#work a[href$="${route}"]`).first(), route).toBeAttached();
   }
-  for (const slug of ["loams", "reviewgraph", "temporal-compute"]) {
-    await expect(page.locator(`#work ol a[href$="/work/${slug}/"]`)).toBeAttached();
-  }
+  const c1x = page.getByRole("list", { name: "At C1X" });
+  await expect(c1x.locator('a[href$="/work/gst-platform/"]')).toBeAttached();
+  await expect(c1x.locator('a[href$="/work/cognitive-substrate/"]')).toHaveCount(0);
+  await expect(page.locator("#writing a[href^='/writing/']").first()).toBeAttached();
 });
 
 test("the exp-009 instrument works from the keyboard", async ({ page }) => {
-  await page.goto("/", { waitUntil: "networkidle" });
+  await page.goto("/work/frontier/", { waitUntil: "networkidle" });
   const slider = page.getByRole("slider", { name: /Cases run before the first failure/ }).first();
   await slider.focus();
   await page.keyboard.press("Home");
   await expect(slider).toHaveAttribute("aria-valuetext", /k = 1 of 199/);
   await page.keyboard.press("End");
-  await expect(slider).toHaveAttribute("aria-valuetext", /k = 199 of 199: the model promised 0\.0%/);
+  await expect(slider).toHaveAttribute("aria-valuetext", /k = 199 of 199: the model promised 0.0%/);
 });
 
 test("experiment anchors resolve on the research page", async ({ page }) => {
@@ -158,12 +154,7 @@ test("experiment anchors resolve on the research page", async ({ page }) => {
   await expect(page.locator("#frontier-exp-009")).toContainText("Is the modelled saving real?");
 });
 
-test("the on-page index reaches every section, and the work index lists every project", async ({ page }) => {
-  await page.goto("/", { waitUntil: "networkidle" });
-  for (const id of ["work", "research", "writing", "contact"]) {
-    await expect(page.locator(`nav[aria-label="On this page"] a[href="#${id}"]`)).toBeAttached();
-    await expect(page.locator(`#${id}`)).toBeAttached();
-  }
+test("the work index lists every project", async ({ page }) => {
   await page.goto("/work/", { waitUntil: "networkidle" });
   for (const route of slugs("work")) {
     await expect(page.locator(`a[href$="${route}"]`).first(), route).toBeAttached();
