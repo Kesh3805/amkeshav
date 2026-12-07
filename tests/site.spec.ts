@@ -108,7 +108,7 @@ test.describe("reduced motion", () => {
   test("homepage is complete with motion off", async ({ page }) => {
     await page.goto("/", { waitUntil: "networkidle" });
     await expect(page.locator("h1")).toContainText("I build backends that have to be right");
-    for (const name of ["Selected work", "Research", "Writing"]) {
+    for (const name of ["Selected work", "Research log", "Writing"]) {
       await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
     }
     await expect(page.locator("[data-unfold='pending']")).toHaveCount(0);
