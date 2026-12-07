@@ -1,43 +1,65 @@
+/* ---------- Hero: the name over a live contour map ---------- */
+
 .hero {
-  --cover-accent: light-dark(#2549ce, #9aaeff);
-  display: grid;
-  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(20px, 4vw, 72px);
-  padding-block: clamp(28px, 6vh, 76px);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-height: calc(100svh - var(--header));
+  overflow: hidden;
+}
+
+.field {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  /* The map is strongest top right and thins out under the type. */
+  mask-image: radial-gradient(130% 110% at 92% 4%, #000 34%, rgb(0 0 0 / 0.35) 62%, rgb(0 0 0 / 0.12) 100%);
 }
 
 .intro {
-  min-width: 0;
+  padding-bottom: clamp(32px, 7vh, 88px);
 }
 
 .name {
-  margin: 0 0 clamp(22px, 3.4vw, 54px) -0.06em;
-  font-size: clamp(72px, 10vw, 154px);
+  margin: 0 0 clamp(20px, 3vw, 44px) -0.055em;
+  font-size: clamp(92px, 17vw, 268px);
   font-weight: 600;
-  line-height: 0.88;
-  letter-spacing: -0.085em;
+  line-height: 0.82;
+  letter-spacing: -0.075em;
 }
 
-.name span {
-  color: var(--cover-accent);
+.name > span {
+  display: inline-block;
+}
+
+.dot {
+  color: var(--accent);
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 22px 48px;
 }
 
 .statement {
   margin: 0;
-  max-width: 23ch;
+  max-width: 24ch;
   color: var(--ink-2);
-  font-size: clamp(23px, 2.45vw, 37px);
-  font-weight: 400;
-  line-height: 1.16;
-  letter-spacing: -0.035em;
+  font-size: clamp(22px, 2.3vw, 34px);
+  line-height: 1.18;
+  letter-spacing: -0.03em;
 }
 
 .contact {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 22px;
-  margin-top: clamp(23px, 3.4vw, 45px);
+  gap: 8px 26px;
   font-size: 15px;
 }
 
@@ -47,123 +69,194 @@
   text-decoration: underline;
   text-decoration-color: var(--rule);
   text-underline-offset: 5px;
+  transition: text-decoration-color 160ms;
 }
 
 .contact a:hover {
-  text-decoration-color: currentColor;
+  text-decoration-color: var(--accent);
 }
 
-.art {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  aspect-ratio: 1.06;
-  background: #1832a6;
-}
-
-.art img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.art .dither {
-  mask-image: linear-gradient(142deg, transparent 43%, #000 79%);
-}
-
-@media (prefers-reduced-motion: no-preference) and (any-hover: hover) {
-  .art[data-lens="active"] .dither {
-    mask-image: radial-gradient(
-      circle at var(--lens-x, 55%) var(--lens-y, 50%),
-      #000 8%,
-      #000 13%,
-      transparent 31%
-    );
+@media (prefers-reduced-motion: no-preference) {
+  .name > span {
+    animation: rise 900ms var(--unfold-ease) both;
+    animation-delay: calc(120ms + var(--i, 6) * 55ms);
+  }
+  .foot {
+    animation: fade 900ms var(--ease-out) 620ms both;
   }
 }
 
-.section {
-  padding-top: clamp(56px, 7vw, 112px);
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.32em);
+  }
 }
+
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* ---------- The index: numbered rows ---------- */
+
+.section {
+  padding-top: clamp(72px, 9vw, 140px);
+}
+
 .section:last-child {
   padding-bottom: 128px;
 }
+
 .section h2 {
-  margin: 0 0 28px;
-  font-size: clamp(38px, 5vw, 72px);
+  margin: 0 0 32px;
+  font-size: clamp(40px, 5.4vw, 80px);
   font-weight: 600;
   line-height: 1;
-  letter-spacing: -0.07em;
+  letter-spacing: -0.065em;
 }
+
 .sub {
-  margin: 48px 0 12px;
+  margin: 56px 0 14px;
   font-size: 15px;
   font-weight: 400;
   color: var(--muted);
 }
+
 .list {
   margin: 0;
   padding: 0;
   list-style: none;
   border-bottom: 1px solid var(--rule);
 }
-.list a {
+
+.row a {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(10em, 1fr) minmax(0, 2.4fr) 9em;
+  grid-template-columns: 3.2em minmax(9em, 1.1fr) minmax(0, 2.2fr) 9em;
   align-items: baseline;
   gap: 24px;
-  padding: 18px 0;
+  padding: 22px 0;
   border-top: 1px solid var(--rule);
   text-decoration: none;
 }
-.list b {
-  font-size: 19px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
+
+/* An accent hairline sweeps over the row's rule on hover. */
+.row a::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 520ms var(--unfold-ease);
 }
+
+.row a:hover::before,
+.row a:focus-visible::before {
+  transform: scaleX(1);
+}
+
+.num {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.row b {
+  font-size: clamp(19px, 1.7vw, 24px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.word {
+  white-space: nowrap;
+}
+
+.letter {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  line-height: 1.15;
+}
+
+.letter > span {
+  display: inline-block;
+  text-shadow: 0 1.15em var(--accent);
+  transition: transform 420ms var(--unfold-ease);
+  transition-delay: calc(var(--i) * 14ms);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .row a:hover .letter > span,
+  .row a:focus-visible .letter > span {
+    transform: translateY(-1.15em);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row a:hover b {
+    color: var(--accent);
+  }
+}
+
 .line {
   font-size: 15px;
   line-height: 1.45;
   color: var(--muted);
 }
+
 .tag {
   justify-self: end;
   font-size: 14px;
   color: var(--muted);
+  text-align: right;
 }
-.list a:hover b {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+
+/* Rows slide up into place as they scroll in. Transform only, so text is never faded. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .row {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: translateY(28px);
+  }
 }
 
 @media (max-width: 800px) {
   .hero {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 30px;
-    padding-top: 42px;
-    padding-bottom: 0;
+    min-height: calc(100svh - var(--header) - 40px);
+  }
+  .field {
+    mask-image: linear-gradient(180deg, #000 30%, rgb(0 0 0 / 0.18) 80%);
   }
   .name {
-    font-size: clamp(68px, 16vw, 120px);
-    margin-bottom: 22px;
+    font-size: clamp(84px, 26vw, 150px);
   }
-  .statement {
-    max-width: 26ch;
+  .foot {
+    gap: 18px;
   }
-  .art {
-    aspect-ratio: 1.12;
-  }
-  .list a {
-    grid-template-columns: 1fr auto;
-    gap: 4px 16px;
+  .row a {
+    grid-template-columns: 2.4em 1fr auto;
+    gap: 6px 12px;
+    padding: 18px 0;
   }
   .line {
-    grid-column: 1 / -1;
+    grid-column: 2 / -1;
     grid-row: 2;
-  }
-  .section {
-    padding-top: 64px;
   }
 }

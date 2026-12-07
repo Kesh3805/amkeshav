@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
   output: "export",
   // Set when the export is served from a subpath, e.g. a GitHub Pages project preview.
   basePath: process.env.BASE_PATH || undefined,
+  // Client code builds asset URLs from this, so public/ files resolve under the same subpath.
+  env: { NEXT_PUBLIC_BASE_PATH: process.env.BASE_PATH ?? "" },
   trailingSlash: true,
   images: { unoptimized: true },
   // Upgrade reminders and `next upgrade --agent` follow security releases only.
