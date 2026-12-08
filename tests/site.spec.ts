@@ -172,3 +172,48 @@ test("theme toggle switches and persists", async ({ page }) => {
   await page.reload();
   expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe(after);
 });
+
+// Figure 1 is drawn from the Cognitive Substrate trace, and its numbers are the trace's.
+test("Figure 1 replays the flagship trace, and both replays decide what the trace says", async ({ page }) => {
+  const trace = JSON.parse(fs.readFileSync("content/research/data/cs-flagship-trace.json", "utf8"));
+  await page.goto("/", { waitUntil: "networkidle" });
+  const fig = page.locator("figure", { has: page.locator("#fig1-caption") });
+  await expect(fig.getByRole("heading", { name: /One belief, recorded, refuted and replayed/ })).toBeVisible();
+  await expect(fig.getByRole("img", { name: new RegExp(`belief ${trace.beliefs[0].id}`) })).toBeAttached();
+  const log = fig.locator("ol").filter({ hasText: "Recorded at" });
+  await expect(log).toContainText(`Recorded at ${trace.revisions[0].confidence.toFixed(2)}`);
+  await expect(log).toContainText(`Revision 2, disputed, ${trace.revisions[1].confidence.toFixed(2)}`);
+  const decisions = fig.locator("table tfoot tr");
+  await expect(decisions).toContainText(trace.replays.exact.decision);
+  await expect(decisions).toContainText(trace.replays.counterfactual.decision);
+  await expect(fig.locator("#fig1-caption")).toContainText(trace.traceId.slice(0, 8));
+});
+
+test("the trace can be scrubbed from the keyboard", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/", { waitUntil: "networkidle" });
+  const scrub = page.getByRole("slider", { name: "Time in the trace" });
+  await scrub.focus();
+  await page.keyboard.press("Home");
+  await expect(scrub).toHaveAttribute("aria-valuetext", /Mon 1 Jun/);
+  await page.keyboard.press("End");
+  await expect(scrub).toHaveAttribute("aria-valuetext", /retracted/i);
+});
+
+test("every registered experiment is on the homepage", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  await expect(page.locator("#research a[href^='/research/#']")).toHaveCount(25);
+});
+
+test.describe("without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("the homepage is complete: the name, Figure 1, the work and the writing", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByRole("heading", { name: "Keshav", level: 1 })).toBeVisible();
+    await expect(page.locator("#fig1-caption")).toBeVisible();
+    await expect(page.getByRole("button", { name: /Replay|Play|Pause/ })).toBeHidden();
+    await expect(page.locator("#work a[href^='/work/']").first()).toBeVisible();
+    await expect(page.locator("#writing a[href^='/writing/']").first()).toBeVisible();
+  });
+});

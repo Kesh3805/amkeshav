@@ -23,6 +23,12 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
 }
 
 const kind = { professional: "Production", independent: "Independent", "open-source": "Open source", research: "Research" } as const;
+const kindPhrase = {
+  professional: "Production work",
+  independent: "An independent project",
+  "open-source": "Open source",
+  research: "A research program",
+} as const;
 
 export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
   const { slug } = await params;
@@ -45,7 +51,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
 
   return (
     <article>
-      <PageHead label={`Work · ${kind[w.kind]}${w.org ? ` · ${w.org}` : ""}`} aside={w.period} title={w.short}>
+      <PageHead title={w.short} note={`${kindPhrase[w.kind]}${w.org ? ` at ${w.org}` : ""}${w.period ? `, ${w.period}` : ""}`}>
         <p>{w.summary}</p>
         <dl className={s.meta}>
           <div>
@@ -69,7 +75,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
                     </Link>
                   ) : (
                     <a key={l.href} href={l.href} className="link">
-                      {l.label} ↗
+                      {l.label}
                     </a>
                   ),
                 )}
@@ -132,7 +138,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
             <aside className={s.deepDive} aria-label="Experimental deep-dive">
               <span className="label">Deep-dive</span>
               <Link href={w.deepDive.href} className={s.deepDiveLink}>
-                {w.deepDive.label} <span aria-hidden>→</span>
+                {w.deepDive.label}
               </Link>
               <p className={s.deepDiveNote}>{w.deepDive.note}</p>
             </aside>
@@ -142,9 +148,9 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
 
       <nav className={`wrap ${s.next}`} aria-label="Next case study">
         <Link href={`/work/${next.slug}/`} className={s.nextLink}>
-          <span className="label">Next case study · {kind[next.kind]}</span>
+          <span className="label">Next: {kind[next.kind].toLowerCase()} work</span>
           <span className={s.nextTitle}>
-            {next.short} <span className={s.arrow} aria-hidden>→</span>
+            {next.short}
           </span>
           <span className={s.nextSummary}>{next.summary}</span>
         </Link>

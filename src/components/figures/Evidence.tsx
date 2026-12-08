@@ -59,9 +59,9 @@ function FigureFrame({
   return (
     <figure className={s.evidence} data-unfold>
       <figcaption className={s.evHead}>
-        <span className={s.evNo}>
-          {no} · {kind}
-        </span>
+        <span className={s.evNo} data-kind={kind}>
+          {no}.
+        </span>{" "}
         <span className={s.evTitle}>{title}</span>
       </figcaption>
       <div className={s.chart} role="img" aria-label={label}>
@@ -71,14 +71,14 @@ function FigureFrame({
         <span className={s.basis}>{basis}</span> {note}
       </p>
       <Link href={link.href} className={s.evLink}>
-        {link.text} <span className={s.arrow} aria-hidden>→</span>
+        {link.text}
       </Link>
     </figure>
   );
 }
 
 /** GST: the returns-status read, before and after, on one linear millisecond scale. */
-export function GstReadFigure({ no = "Fig. 1" }: { no?: string }) {
+export function GstReadFigure({ no = "Figure 1" }: { no?: string }) {
   return (
     <FigureFrame
       no={no}
@@ -109,12 +109,12 @@ export function GstReadFigure({ no = "Fig. 1" }: { no?: string }) {
 }
 
 /** FRONTIER exp-009: the saving the cost model promised against the one the clock measured. */
-export function Exp009Figure({ no = "Fig. 2", modelled, measured, ci }: { no?: string; modelled: number; measured: number; ci: [number, number] }) {
+export function Exp009Figure({ no = "Figure 2", modelled, measured, ci }: { no?: string; modelled: number; measured: number; ci: [number, number] }) {
   const p = (v: number) => (v * 100).toFixed(1);
   return (
     <FigureFrame
       no={no}
-      kind="Research · FRONTIER exp-009"
+      kind="Research, FRONTIER exp-009"
       title="Wall time saved by stopping verification at the first failure"
       basis="Modelled vs. measured."
       label={`Bar chart, 0 to 100 percent. Modelled saving: ${p(modelled)} percent, drawn hatched. Measured saving: ${p(measured)} percent, 95% interval ${p(ci[0])} to ${p(ci[1])} percent.`}
@@ -233,14 +233,14 @@ export function BeliefTrace() {
           <li className={s.event2} data-settle style={step(0)}>
             <span className={s.when}>Mon 1 Jun 09:00</span>
             <span className={s.what}>
-              <b>rev 1</b> active · confidence 0.85
+              <b>rev 1</b> active, confidence 0.85
             </span>
             <span className={s.why}>recorded with two pieces of supporting evidence</span>
           </li>
           <li className={s.event2} data-settle style={step(1)}>
             <span className={s.when}>Fri 5 Jun 16:30</span>
             <span className={s.what}>
-              <b>rev 2</b> disputed · confidence 0.20
+              <b>rev 2</b> disputed, confidence 0.20
             </span>
             <span className={s.why}>INC-0420 postmortem refutes it; a dependent belief is flagged</span>
           </li>
@@ -254,23 +254,23 @@ export function BeliefTrace() {
         </ol>
         <ol className={s.lane} aria-label="Recall trace and replays">
           <li className={s.event2} data-settle style={step(1)}>
-            <span className={s.when}>Fri 5 Jun 14:00 · recall</span>
+            <span className={s.when}>Fri 5 Jun 14:00, recall</span>
             <span className={s.what}>
               Decision <b className={s.decision}>Deploy</b>
             </span>
             <span className={s.why}>belief rev 1 is active with confidence 0.85; trace saved</span>
           </li>
           <li className={s.event2} data-settle style={step(2)}>
-            <span className={s.when}>Replay · exact</span>
+            <span className={s.when}>Exact replay</span>
             <span className={s.what}>
-              <b className={s.decision}>Deploy</b> · <code>identical: true</code>
+              <b className={s.decision}>Deploy</b>, <code>identical: true</code>
             </span>
             <span className={s.why}>same memories, same beliefs, same answer</span>
           </li>
           <li className={`${s.event2} ${s.eventAccent}`} data-settle style={step(3)}>
-            <span className={s.when}>Replay · as of Mon 8 Jun</span>
+            <span className={s.when}>Replayed as of Mon 8 Jun</span>
             <span className={s.what}>
-              <b className={s.decision}>Hold</b> · <code>diverged</code>
+              <b className={s.decision}>Hold</b>, <code>diverged</code>
             </span>
             <span className={s.why}>a change freeze was recalled; the retracted belief no longer counts</span>
           </li>

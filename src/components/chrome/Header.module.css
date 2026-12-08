@@ -2,8 +2,8 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  background: color-mix(in srgb, var(--paper) 94%, transparent);
-  backdrop-filter: blur(8px);
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--rule);
 }
 
@@ -16,9 +16,10 @@
 }
 
 .mark {
-  font-weight: 600;
-  font-size: 17px;
-  letter-spacing: 0.01em;
+  font-family: var(--display);
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: -0.02em;
   text-decoration: none;
 }
 
@@ -38,9 +39,9 @@
 
 .link {
   position: relative;
-  font-size: 14px;
+  font-size: 14.5px;
+  color: var(--ink-2);
   text-decoration: none;
-  color: var(--ink-3);
   transition: color 160ms ease;
 }
 
@@ -50,7 +51,6 @@
   color: var(--ink);
 }
 
-/* Navigation state: a small accent mark under the current page, or the homepage section in view. */
 .link[aria-current="page"]::after,
 .link[data-current]::after {
   content: "";
@@ -59,21 +59,18 @@
   right: 0;
   bottom: -6px;
   height: 2px;
-  background: var(--signal);
+  background: var(--accent);
 }
 
 .toggle {
-  padding: 4px 0;
+  padding: 4px 0 4px 20px;
   border: 0;
   border-left: 1px solid var(--rule);
-  padding-left: 20px;
   background: none;
-  color: var(--ink-3);
+  color: var(--muted);
   cursor: pointer;
   font-family: var(--mono);
-  font-size: var(--t-mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 12.5px;
   transition: color 160ms ease;
 }
 
@@ -83,34 +80,34 @@
 
 @media (max-width: 720px) {
   .mark {
-    font-size: 16px;
+    font-size: 21px;
   }
   .nav,
   .links {
     gap: 14px;
   }
   .link {
-    font-size: 13px;
+    font-size: 13.5px;
   }
   .toggle {
     padding-left: 12px;
+    font-size: 12px;
   }
 }
 
-/* The narrowest phones: the mark, four sections and the theme still fit on one line. */
 @media (max-width: 360px) {
   .mark {
-    font-size: 15px;
+    font-size: 19px;
   }
   .nav,
   .links {
-    gap: 9px;
+    gap: 7px;
   }
   .link {
     font-size: 12px;
   }
   .toggle {
-    padding-left: 9px;
-    letter-spacing: 0.02em;
+    padding-left: 7px;
+    font-size: 11px;
   }
 }

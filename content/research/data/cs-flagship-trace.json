@@ -1,0 +1,51 @@
+{
+  "source": {
+    "repo": "https://github.com/Kesh3805/cognitive-substrate",
+    "commit": "6cfe85c",
+    "command": "cargo run -p cs-inspect --example flagship",
+    "files": ["flagship-out/trace.json", "flagship-out/belief-safety.json", "flagship-out/replay-exact.json", "flagship-out/replay-counterfactual.json"],
+    "note": "A seeded demo scenario, not production data. The example asserts every claim it prints. Scores are rounded to three places; IDs are shortened to their last eight characters, as the example prints them."
+  },
+  "traceId": "01a25466-268e-733f-b6b4-2f6d8c0e9257",
+  "query": "is it safe to deploy payments-service on Friday afternoon",
+  "asOf": "Friday 14:00 UTC",
+  "decidedAt": "2026-06-05T14:00:00Z",
+  "memories": [
+    { "id": "ec9f1847fc65", "label": "deploy policy", "rank": 1, "score": 0.839, "dense": 0.733, "lexical": 1.0, "recency": 0.907, "selected": true },
+    { "id": "a68738e5004e", "label": "CI streak", "rank": 2, "score": 0.607, "dense": 0.682, "lexical": 0.321, "recency": 0.907, "selected": true },
+    { "id": "a68a1dfbea48", "label": "sensitive note", "rank": 3, "score": 0.562, "dense": 0.636, "lexical": 0.255, "recency": 0.907, "selected": false, "reason": "max_results_reached" }
+  ],
+  "beliefs": [
+    { "id": "6fa00346", "label": "Friday afternoon deploys of payments-service are safe", "rank": 1, "relevance": 0.922, "selected": true },
+    { "id": "3acb2502", "label": "Hotfix PAY-212 can ship to payments-service this Friday", "rank": 2, "relevance": 0.604, "selected": true, "requires": "6fa00346" }
+  ],
+  "evidence": [
+    { "id": "223464cb", "short": "CI runs", "summary": "30 consecutive green CI runs on payments-service", "direction": "supports", "strength": 0.7 },
+    { "id": "f0aa1691", "short": "change review", "summary": "Q1 change review: no incidents from Friday deploys", "direction": "supports", "strength": 0.8 },
+    { "id": "cf8e3a24", "short": "INC-0420", "summary": "INC-0420: Friday 14:10 payments-service deploy caused a 38-minute checkout outage", "direction": "refutes", "strength": 0.95, "at": "Friday 16:30 UTC" }
+  ],
+  "revisions": [
+    { "rev": 1, "from": "2026-06-01T09:00:00Z", "status": "active", "confidence": 0.85, "reason": "CI streak and a clean Q1 change review" },
+    { "rev": 2, "from": "2026-06-05T16:30:00Z", "status": "disputed", "confidence": 0.2, "reason": "INC-0420 refutes it", "flagged": "3acb2502" },
+    { "rev": 3, "from": "2026-06-08T09:00:00Z", "status": "retracted", "confidence": 0.2, "reason": "superseded by the post-INC-0420 change freeze" }
+  ],
+  "decision": "Deploy",
+  "replays": {
+    "exact": { "identical": true, "fidelity": "exact", "decision": "Deploy" },
+    "counterfactual": {
+      "asOf": "Monday 09:00 UTC",
+      "identical": false,
+      "fidelity": "diverged",
+      "added": ["change freeze"],
+      "removed": ["CI streak"],
+      "beliefs": [2, 1],
+      "memories": [
+        { "label": "change freeze", "rank": 1, "score": 0.85, "selected": true },
+        { "label": "deploy policy", "rank": 2, "score": 0.717, "selected": true },
+        { "label": "CI streak", "rank": 3, "score": 0.589, "selected": false },
+        { "label": "sensitive note", "rank": 4, "score": 0.546, "selected": false }
+      ],
+      "decision": "Hold"
+    }
+  }
+}

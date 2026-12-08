@@ -13,12 +13,13 @@
 }
 
 .title {
-  max-width: 22em;
+  max-width: 16em;
   margin: 28px 0 0;
-  font-size: 48px;
-  line-height: 1.12;
-  font-weight: 500;
-  letter-spacing: -0.015em;
+  font-family: var(--display);
+  font-size: clamp(44px, 6vw, 92px);
+  line-height: 0.98;
+  font-weight: 400;
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
@@ -104,13 +105,10 @@
 }
 
 .footLink:hover {
-  color: var(--signal);
+  color: var(--accent);
 }
 
 @media (max-width: 1100px) {
-  .title {
-    font-size: 40px;
-  }
   .aside {
     grid-column: 1 / -1;
     position: static;
@@ -131,7 +129,7 @@
     padding-top: 48px;
   }
   .title {
-    font-size: 30px;
+    font-size: 40px;
   }
   .dek {
     font-size: 17px;

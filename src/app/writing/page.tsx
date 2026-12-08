@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PageHead } from "@/components/chrome/PageHead";
-import { WritingIndex } from "@/components/home/WritingIndex";
+import { EssayIndex } from "@/components/home/Index";
 import { getWriting } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -15,11 +15,13 @@ export default function WritingPage() {
   const posts = [...lead.map((slug) => all.find((p) => p.slug === slug)).filter((p) => !!p), ...all.filter((p) => !lead.includes(p.slug))];
   return (
     <>
-      <PageHead label="Writing" aside={`${posts.length} essays`} title="Writing">
+      <PageHead title="Writing" note={`${posts.length} essays`}>
         <p>Incident write-ups and design notes, mostly about things that looked fine and weren&apos;t.</p>
         <p>Code in these posts is written for the post and simplified. None of it is an employer&apos;s source.</p>
       </PageHead>
-      <WritingIndex posts={posts} />
+      <div className="wrap">
+        <EssayIndex posts={posts} ruled />
+      </div>
     </>
   );
 }

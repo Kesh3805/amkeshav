@@ -29,10 +29,10 @@ export default async function Post({ params }: PageProps<"/writing/[slug]">) {
     <article className={`wrap ${s.post}`}>
       <header className={s.head}>
         <div className={s.top}>
-          <Link href="/writing/" className="label link">
-            ← Writing
+          <Link href="/writing/" className="link">
+            Writing
           </Link>
-          <span className="label">{post.tags.join(" · ")}</span>
+          <span className="label">{post.tags.join(", ")}</span>
         </div>
         <h1 className={s.title}>{post.title}</h1>
         <p className={s.dek}>{post.description}</p>
@@ -70,7 +70,7 @@ export default async function Post({ params }: PageProps<"/writing/[slug]">) {
             <span className="label">From the work</span>
             {related.map((w) => (
               <Link key={w.slug} href={`/work/${w.slug}/`} className={s.footLink}>
-                {w.title} <span aria-hidden>→</span>
+                {w.title}
               </Link>
             ))}
           </div>

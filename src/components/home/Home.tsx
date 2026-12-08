@@ -1,119 +1,133 @@
 import Link from "next/link";
-import type { CSSProperties } from "react";
-import { getWork, getWriting, type WorkEntry } from "@/lib/content";
+import { Glyph, verdictWord } from "@/components/figures/Status";
+import { experimentAnchor, getPrograms, getWork, getWriting } from "@/lib/content";
+import type { Verdict } from "@/lib/schema";
 import { site } from "@/lib/site";
-import { Contour } from "./Contour";
+import { BeliefFigure } from "./BeliefFigure";
+import { DitherType } from "./DitherType";
+import { EssayIndex, subClass, WorkIndex } from "./Index";
 import s from "./Home.module.css";
 
-const kind = (w: WorkEntry) => (w.kind === "open-source" ? "Open source" : w.kind === "research" ? "Research" : "Independent");
+/*
+  The homepage: the name at full width, drawn as a phosphor screen that breaks up as you scroll away from it, then
+  Figure 1 (a working replay of a real Cognitive Substrate trace), the work as a large index, every registered
+  experiment as a verdict grid, and the writing by title. The big type is the one effect; everything else is quiet.
+*/
 
-/**
- * A name whose letters roll over on hover, one after another. Each letter carries its own
- * replacement as a text shadow one line below, so there is one copy of the text and it wraps by word.
- */
-function Roll({ text }: { text: string }) {
-  let i = 0;
-  return text.split(" ").map((word, w) => (
-    <span key={w}>
-      {w > 0 && " "}
-      <span className={s.word}>
-        {[...word].map((c) => (
-          <span key={i} className={s.letter} style={{ "--i": i++ } as CSSProperties}>
-            <span>{c}</span>
-          </span>
-        ))}
-      </span>
-    </span>
-  ));
-}
-
-function Row({ n, href, name, line, tag }: { n: number; href: string; name: string; line: string; tag: string }) {
-  return (
-    <li className={s.row}>
-      <Link href={href}>
-        <span className={s.num} aria-hidden="true">
-          {String(n).padStart(2, "0")}
-        </span>
-        <b>
-          <Roll text={name} />
-        </b>
-        <span className={s.line}>{line}</span>
-        <span className={s.tag}>{tag}</span>
-      </Link>
-    </li>
-  );
-}
+const shape: Record<Verdict, "pos" | "neg" | "half" | "open" | "struck"> = {
+  pass: "pos",
+  supported: "pos",
+  fail: "neg",
+  refuted: "neg",
+  mixed: "half",
+  inconclusive: "half",
+  "not-run": "open",
+  superseded: "struck",
+};
 
 export function Home() {
-  const work = [...getWork()].sort((a, b) => a.order - b.order);
+  const work = getWork();
   const own = work.filter((w) => w.kind !== "professional");
   const atWork = work.filter((w) => w.kind === "professional");
   const essays = getWriting();
+  const programs = getPrograms();
+  const all = programs.flatMap((p) => p.experiments);
+  const count = (...v: Verdict[]) => all.filter((e) => v.includes(e.verdict)).length;
 
   return (
     <>
-      <section className={s.hero} aria-labelledby="home-title">
-        <Contour />
-        <div className={`wrap ${s.intro}`}>
-          <h1 id="home-title" className={s.name}>
-            {[..."Keshav"].map((c, i) => (
-              <span key={i} style={{ "--i": i } as CSSProperties}>
-                {c}
-              </span>
-            ))}
-            <span className={s.dot} aria-hidden="true">
-              .
-            </span>
-          </h1>
-          <div className={s.foot}>
-            <p className={s.statement}>
-              I&apos;m a backend engineer at C1X. On my own time I build research systems in Rust.
+      <section className={`wrap ${s.hero}`} aria-labelledby="home-title">
+        <DitherType as="h1" id="home-title" className={s.name} text="Keshav" mode="leave" />
+
+        <div className={s.foot}>
+          <p className={s.statement}>
+            I&apos;m a backend engineer at C1X. On my own time I build research systems in Rust, and I keep the
+            experiments that failed on the page.
+          </p>
+          <div className={s.actions}>
+            <a href="#figure-1" className={s.cta}>
+              Watch a belief change
+            </a>
+            <p className={s.contact}>
+              <a href={`mailto:${site.email}`} className="link">
+                Email
+              </a>
+              <a href={site.github} className="link">
+                GitHub
+              </a>
+              <a href={site.linkedin} className="link">
+                LinkedIn
+              </a>
             </p>
-            <div className={s.contact}>
-              <a href={`mailto:${site.email}`}>Email</a>
-              <a href={site.github}>GitHub</a>
-              <a href={site.linkedin}>LinkedIn</a>
-            </div>
           </div>
         </div>
       </section>
 
+      <section id="figure-1" className={s.band} aria-label="Figure 1">
+        <div className="wrap">
+          <BeliefFigure />
+        </div>
+      </section>
+
       <section id="work" className={`wrap ${s.section}`} aria-labelledby="work-title">
-        <h2 id="work-title">Work</h2>
-        <ul className={s.list}>
-          {own.map((w, i) => (
-            <Row key={w.slug} n={i + 1} href={`/work/${w.slug}/`} name={w.short} line={w.summary} tag={kind(w)} />
-          ))}
-        </ul>
-        <h3 className={s.sub}>At C1X</h3>
-        <ul className={s.list} aria-label="At C1X">
-          {atWork.map((w, i) => (
-            <Row
-              key={w.slug}
-              n={own.length + i + 1}
-              href={`/work/${w.slug}/`}
-              name={w.short}
-              line={w.summary}
-              tag={w.role.split(" — ")[0]}
-            />
-          ))}
-        </ul>
+        <header className={s.sectionHead}>
+          <DitherType id="work-title" className={s.heading} text="Work" />
+          <p className={s.sectionNote}>
+            {own.length} projects of my own and in open source, {atWork.length} in production at C1X. Each opens to what
+            I did, and what I didn&apos;t.
+          </p>
+        </header>
+        <WorkIndex rows={own} label="My own work and open source" />
+        <h3 className={subClass}>At C1X</h3>
+        <WorkIndex rows={atWork} label="At C1X" />
+      </section>
+
+      <section id="research" className={`wrap ${s.section}`} aria-labelledby="research-title">
+        <header className={s.sectionHead}>
+          <DitherType id="research-title" className={s.heading} text="Research" />
+          <p className={s.sectionNote}>
+            I write down what an experiment should show before it runs. Its result stays on the{" "}
+            <Link href="/research/" className="link">
+              research page
+            </Link>{" "}
+            whichever way it goes.
+          </p>
+        </header>
+        <p className={s.tally}>
+          {all.length} experiments registered. <span>{count("refuted", "fail")} failed or were refuted.</span>{" "}
+          {count("supported", "pass")} held.
+        </p>
+        {programs.map((p) => (
+          <div key={p.slug} className={s.program}>
+            <h3 className={s.programName}>
+              <Link href={`/work/${p.slug}/`} className="link">
+                {p.title}
+              </Link>
+            </h3>
+            <ol className={s.cells}>
+              {p.experiments.map((e) => (
+                <li key={e.id}>
+                  <Link href={`/research/#${experimentAnchor(p.slug, e.id)}`} className={s.cell} data-shape={shape[e.verdict]}>
+                    <span className={s.cellTop}>
+                      <Glyph shape={shape[e.verdict]} />
+                      <span className={s.cellId}>{e.id}</span>
+                    </span>
+                    <span className={s.cellTitle}>{e.title}</span>
+                    <span className="sr-only">, {verdictWord[e.verdict]}</span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))}
       </section>
 
       <section id="writing" className={`wrap ${s.section}`} aria-labelledby="writing-title">
-        <h2 id="writing-title">Writing</h2>
-        <ul className={s.list}>
-          {essays.map((w, i) => (
-            <Row
-              key={w.slug}
-              n={i + 1}
-              href={`/writing/${w.slug}/`}
-              name={w.title}
-              line={w.description}
-              tag={`${w.minutes} min`}
-            />
-          ))}
-        </ul>
+        <header className={s.sectionHead}>
+          <DitherType id="writing-title" className={s.heading} text="Writing" />
+          <p className={s.sectionNote}>Incident write-ups and design notes, mostly about things that looked fine and weren&apos;t.</p>
+        </header>
+        <EssayIndex posts={essays} brief />
       </section>
     </>
   );
