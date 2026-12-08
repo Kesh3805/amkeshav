@@ -6,7 +6,7 @@ import { Unfold } from "@/components/figures/Unfold";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-// Newsreader survives only inside the exp-009 nomogram and the archived chamber's folio.
+// The field report's type: Newsreader at display sizes, IBM Plex Sans for reading, JetBrains Mono for metadata.
 const newsreader = Newsreader({
   variable: "--font-newsreader",
   subsets: ["latin"],
@@ -15,7 +15,6 @@ const newsreader = Newsreader({
   display: "swap",
 });
 
-// The engineering folio's type (docs/homepage/BRIEF.md): Plex Sans for the voice, JetBrains Mono for annotation.
 const plex = IBM_Plex_Sans({
   variable: "--font-plex",
   subsets: ["latin"],
@@ -41,19 +40,19 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f5f1e8" },
-    { media: "(prefers-color-scheme: dark)", color: "#161512" },
+    { media: "(prefers-color-scheme: light)", color: "#f3f2ee" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f0f0e" },
   ],
 };
 
-// Runs before first paint so the stored theme never flashes.
-const themeScript = `(function(){document.documentElement.classList.add('js');try{var s=localStorage.getItem('theme');var t=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light'}})()`;
+// Runs before first paint so the stored theme never flashes. The report is dark unless the reader chose light.
+const themeScript = `(function(){document.documentElement.classList.add('js');try{var s=localStorage.getItem('theme');var t=s||'dark';document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='dark'}})()`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      data-theme="light"
+      data-theme="dark"
       suppressHydrationWarning
       className={`${newsreader.variable} ${plex.variable} ${jetbrains.variable}`}
     >

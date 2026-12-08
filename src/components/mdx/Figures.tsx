@@ -55,7 +55,7 @@ export function ReadModel() {
     <Fig caption="Before, every read rebuilt status from both filings. After, writers announce a key and one row is recomputed.">
       <div className={s.twoUp}>
         <div>
-          <span className="label">Before · read side does the work</span>
+          <span className="label">Before: the read side does the work</span>
           <ol className={s.steps}>
             <li>request</li>
             <li>read GSTR-1 state</li>
@@ -65,7 +65,7 @@ export function ReadModel() {
           </ol>
         </div>
         <div>
-          <span className="label">After · write side keeps it current</span>
+          <span className="label">After: the write side keeps it current</span>
           <ol className={s.steps}>
             <li>writer commits a filing change</li>
             <li>emit source-changed(account, gstin, period)</li>
@@ -85,14 +85,14 @@ export function QueueIdentity() {
     <Fig caption="A BullMQ queue is prefix + name. The two sides agreed on the name and nothing else.">
       <div className={s.twoUp}>
         <div>
-          <span className="label">Extraction worker · producer</span>
+          <span className="label">Extraction worker, the producer</span>
           <code className={s.key}>bull:extraction:wait</code>
-          <span className={s.note}>prefix never set → default “bull” · list keeps growing</span>
+          <span className={s.note}>prefix never set, so the default “bull”; the list keeps growing</span>
         </div>
         <div>
-          <span className="label">Core service · consumer</span>
+          <span className="label">Core service, the consumer</span>
           <code className={s.key}>bull:&lt;env&gt;:extraction:wait</code>
-          <span className={s.note}>environment-namespaced · always empty</span>
+          <span className={s.note}>environment-namespaced, always empty</span>
         </div>
       </div>
       <p className={s.fix}>

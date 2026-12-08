@@ -28,7 +28,7 @@ function Interval({ e }: { e: Experiment }) {
       </div>
       <span className={s.intervalText}>
         {estimate > 0 ? "+" : ""}
-        {estimate} {unit} [{low}, {high}] · {label}
+        {estimate} {unit} [{low}, {high}], {label}
       </span>
     </div>
   );
@@ -41,15 +41,15 @@ export default function ResearchPage() {
 
   return (
     <>
-      <PageHead label="Research" aside={`${all.length} registered entries`} title="Research">
+      <PageHead title="Research" note={`${all.length} registered experiments in two programs`}>
         <p>
           Two programs. I write down what an experiment is supposed to show before it runs, and the result stays here
           whichever way it goes.
         </p>
-        <p className="mono">
+        <p>
           {Object.entries(tally)
             .map(([k, n]) => `${n} ${verdictWord[k as Verdict].toLowerCase()}`)
-            .join(" · ")}
+            .join(", ")}
         </p>
       </PageHead>
 
@@ -60,7 +60,7 @@ export default function ResearchPage() {
               {p.title}
             </h2>
             <p className="label">
-              {p.program} · {p.experiments.length} entries
+              {p.program}, {p.experiments.length} entries
             </p>
           </header>
           <div className={s.programHead}>
@@ -72,7 +72,7 @@ export default function ResearchPage() {
               </p>
               <p className={s.links}>
                 <a href={p.repository} className="link">
-                  Source on GitHub ↗
+                  Source on GitHub
                 </a>
                 <Link href={`/work/${p.slug}/`} className="link">
                   Case study

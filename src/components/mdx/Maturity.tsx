@@ -17,7 +17,7 @@ export function Maturity({ stages }: { stages: Work["maturity"] }) {
           {(["built", "partial", "design", "planned"] as const)
             .filter((k) => counts[k])
             .map((k) => `${counts[k]} ${words[k].toLowerCase()}`)
-            .join(" · ")}
+            .join(", ")}
         </p>
       </div>
       <ol className={s.list}>

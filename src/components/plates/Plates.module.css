@@ -33,16 +33,15 @@
 
 .mono {
   font-family: var(--mono);
-  font-size: 19px;
-  letter-spacing: 0.06em;
+  font-size: 20px;
   fill: currentColor;
 }
 
 .big {
-  font-family: var(--sans);
-  font-weight: 500;
-  font-size: 72px;
-  letter-spacing: -0.01em;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 88px;
+  letter-spacing: -0.02em;
   fill: currentColor;
 }
 
@@ -50,5 +49,4 @@
   font-family: var(--sans);
   font-weight: 400;
   font-size: 300px;
-  letter-spacing: -0.03em;
 }

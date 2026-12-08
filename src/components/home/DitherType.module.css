@@ -1,0 +1,29 @@
+.host {
+  position: relative;
+}
+
+.screen {
+  position: absolute;
+  top: 0;
+  pointer-events: none;
+  image-rendering: pixelated;
+  /* A dot mask over the cells: the screen reads as phosphor dots, not pixels. */
+  -webkit-mask: radial-gradient(circle at center, #000 66%, transparent 72%) 0 0 / var(--cell, 4px) var(--cell, 4px);
+  mask: radial-gradient(circle at center, #000 66%, transparent 72%) 0 0 / var(--cell, 4px) var(--cell, 4px);
+  filter: drop-shadow(0 0 calc(var(--cell, 4px) * 1.6) rgba(var(--ink-rgb), 0.35));
+  opacity: 0;
+  transition: opacity 500ms ease;
+}
+
+/* Once the screen is drawing, the words underneath go transparent but stay selectable and readable to assistive tech. */
+.host[data-ready] .text {
+  color: transparent;
+}
+
+.host[data-ready] .screen {
+  opacity: 1;
+}
+
+:global([data-theme="light"]) .screen {
+  filter: none;
+}

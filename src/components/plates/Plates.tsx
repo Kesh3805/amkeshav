@@ -45,14 +45,14 @@ export function ReadModelPlate() {
         </text>
       ))}
       <text x={x0} y={500} className={s.mono} opacity={0.75}>
-        BEFORE — STATUS DERIVED FROM GSTR-1 AND GSTR-3B ON EVERY READ · 3,000MS+ AT PEAK
+        Before: status derived from GSTR-1 and GSTR-3B on every read; 3,000 ms+ at peak
       </text>
       <rect x={x0} y={545} width={Math.max(fast, 7)} height={95} className={s.signal} />
       <text x={x0 + 40} y={582} className={s.mono} opacity={0.75}>
-        AFTER — ONE INDEXED SELECT ON A PROJECTION · UNDER 15MS
+        After: one indexed select on a projection; under 15 ms
       </text>
       <text x={x0 + 40} y={618} className={s.mono} opacity={0.45}>
-        WRITERS EMIT SOURCE-CHANGED(ACCOUNT, GSTIN, PERIOD) → UPSERT ONE ROW
+        Writers emit source-changed(account, gstin, period) → upsert one row
       </text>
     </Frame>
   );
@@ -60,8 +60,8 @@ export function ReadModelPlate() {
 
 /** Loams: four wire protocols, one bucket you own. */
 export function CratesPlate() {
-  const protocols = ["QDRANT", "ELASTICSEARCH", "POSTGRES", "MYSQL"];
-  const bx = 1180;
+  const protocols = ["Qdrant", "Elasticsearch", "Postgres", "MySQL"];
+  const bx = 1060;
   const by = 380;
   return (
     <Frame label="Four wire protocols — Qdrant, Elasticsearch, Postgres and MySQL — converging on a single storage bucket owned by the user.">
@@ -73,7 +73,7 @@ export function CratesPlate() {
               {p}
             </text>
             <path
-              d={`M ${p.length * 47 + 140} ${y - 34} C ${bx - 260} ${y - 34}, ${bx - 260} ${by}, ${bx - 40} ${by}`}
+              d={`M ${p.length * 40 + 150} ${y - 34} C ${bx - 260} ${y - 34}, ${bx - 260} ${by}, ${bx - 40} ${by}`}
               fill="none"
               className={s.ink}
               strokeWidth={1.5}
@@ -84,10 +84,13 @@ export function CratesPlate() {
       })}
       <rect x={bx - 40} y={by - 100} width={200} height={200} className={s.signal} />
       <text x={bx - 40} y={by + 140} className={s.mono} opacity={0.8}>
-        YOUR BUCKET · OPEN FORMATS
+        Your bucket, in open formats
       </text>
-      <text x={bx - 40} y={by + 172} className={s.mono} opacity={0.45}>
-        APACHE-2.0 · NO OPEN CORE · ~80 CRATES
+      <text x={bx - 40} y={by + 176} className={s.mono} opacity={0.55}>
+        Apache-2.0, no open core
+      </text>
+      <text x={bx - 40} y={by + 212} className={s.mono} opacity={0.55}>
+        About 80 crates
       </text>
     </Frame>
   );
@@ -98,9 +101,9 @@ export function ImpactPlate() {
   const cx = 1000;
   const cy = 400;
   const nodes = [
-    { label: "caller · d1 · touches users", x: 830, y: 290, end: true },
-    { label: "caller · d2", x: 700, y: 175, end: true },
-    { label: "PUT /users/:id · d3 · no guards", x: 1130, y: 150 },
+    { label: "caller at d1, touches users", x: 830, y: 290, end: true },
+    { label: "caller at d2", x: 700, y: 175, end: true },
+    { label: "PUT /users/:id at d3, no guards", x: 1130, y: 150 },
     { label: "overridden interface method", x: 1190, y: 400 },
     { label: "covering test", x: 1110, y: 560 },
     { label: "permissionService.check — removed (base graph)", x: 830, y: 540, end: true, removed: true },
@@ -133,7 +136,7 @@ export function ImpactPlate() {
         0.993
       </text>
       <text x={110} y={338} className={s.mono} opacity={0.55}>
-        RISK · CRITICAL · 3 RULES
+        Risk critical, from 3 rules
       </text>
       {["ReportService", "format.ts#authorizeHeader"].map((d, i) => (
         <text key={d} x={110} y={440 + i * 34} className={s.mono} opacity={0.38}>
@@ -157,7 +160,7 @@ export function IntervalsPlate() {
     <Frame label="Forest plot of FRONTIER experiments: point estimates with 95% intervals against a zero line. Several sit at or below zero.">
       <line x1={x(0)} x2={x(0)} y1={140} y2={630} className={s.ink} opacity={0.6} />
       <text x={x(0) + 10} y={170} className={s.mono} opacity={0.6}>
-        0 — NO DIFFERENCE
+        0: no difference
       </text>
       {rows.map((e, i) => {
         const y = y0 + i * step;
@@ -168,7 +171,7 @@ export function IntervalsPlate() {
               {e.id}
             </text>
             <text x={240} y={y + 6} className={s.mono} opacity={0.45}>
-              {e.verdict.toUpperCase()}
+              {e.verdict[0].toUpperCase() + e.verdict.slice(1)}
             </text>
             <line x1={x(e.effect!.low)} x2={x(e.effect!.high)} y1={y} y2={y} className={s.ink} strokeWidth={3} opacity={0.8} />
             <rect x={x(e.effect!.estimate) - 9} y={y - 9} width={18} height={18} className={bad ? s.signal : s.fill} />
@@ -180,7 +183,7 @@ export function IntervalsPlate() {
         );
       })}
       <text x={110} y={660} className={s.mono} opacity={0.45}>
-        95% BOOTSTRAP INTERVALS · Δ VERIFIED SOLVES AGAINST ROUND-ROBIN · BLUE = REFUTED
+        95% bootstrap intervals; Δ verified solves against round-robin; red = refuted
       </text>
     </Frame>
   );
@@ -208,16 +211,16 @@ export function TallyPlate() {
         />
       ))}
       <text x={ox} y={oy - 40} className={s.mono} opacity={0.7}>
-        ■ WIN 15 &#160; □ TIE 15 &#160; ■ LOSS 170 — AGAINST EDF, 200 SCENARIOS
+        ■ win 15 &#160; □ tie 15 &#160; ■ loss 170: against EDF, 200 scenarios
       </text>
       <text x={110} y={330} className={s.big} opacity={0.65}>
         −5.07%
       </text>
       <text x={110} y={372} className={s.mono} opacity={0.55}>
-        TOTAL UTILITY · 0 OF 5 GATES PASSED
+        Total utility: 0 of 5 gates passed
       </text>
       <text x={110} y={408} className={s.mono} opacity={0.4}>
-        1,203 JOBS EXPIRED UNSTARTED · EDF: 37
+        1,203 jobs expired unstarted; EDF: 37
       </text>
     </Frame>
   );
@@ -251,14 +254,14 @@ export function GatesPlate() {
       })}
       <rect x={x} y={base - die} width={die} height={die} fill="none" className={s.signalStroke} strokeWidth={4} />
       <text x={x} y={base - die - 18} className={s.mono}>
-        DIE BUDGET ~24,000
+        Die budget ~24,000
       </text>
       <rect x={x} y={base - die - 70} width={9} height={9} className={s.fill} />
       <text x={x + 20} y={base - die - 61} className={s.mono} opacity={0.7}>
         crc3 · 52
       </text>
       <text x={110} y={120} className={s.mono} opacity={0.5}>
-        YOSYS GENERIC GATES — NOT AN AREA FIGURE · SQUARES BY √GATES
+        Yosys generic gates: not an area figure; squares by √gates
       </text>
     </Frame>
   );

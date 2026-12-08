@@ -28,7 +28,7 @@ const stack = [
 export default function AboutPage() {
   return (
     <>
-      <PageHead label="About" aside="Keshav" title="About">
+      <PageHead title="About">
         <p>
           I&apos;m Keshav. I build production backends at jpteam / C1X Inc., and on my own time I build and test things
           whose answers I don&apos;t know yet.
@@ -160,13 +160,13 @@ export default function AboutPage() {
           </p>
           <p className={s.elsewhere}>
             <a href={site.github} className="link">
-              GitHub ↗
+              GitHub
             </a>
             <a href={site.linkedin} className="link">
-              LinkedIn ↗
+              LinkedIn
             </a>
             <a href={site.ostrium} className="link">
-              Ostrium Labs ↗
+              Ostrium Labs
             </a>
           </p>
         </section>
