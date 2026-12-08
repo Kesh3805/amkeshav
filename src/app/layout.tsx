@@ -3,6 +3,7 @@ import { IBM_Plex_Sans, JetBrains_Mono, Newsreader } from "next/font/google";
 import { Footer } from "@/components/chrome/Footer";
 import { Header } from "@/components/chrome/Header";
 import { Unfold } from "@/components/figures/Unfold";
+import { PhosphorField } from "@/components/field/PhosphorField";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -67,6 +68,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="main">{children}</main>
         <Footer />
         <Unfold />
+        <PhosphorField />
       </body>
     </html>
   );

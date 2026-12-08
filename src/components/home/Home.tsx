@@ -37,7 +37,9 @@ export function Home() {
   return (
     <>
       <section className={`wrap ${s.hero}`} aria-labelledby="home-title">
-        <DitherType as="h1" id="home-title" className={s.name} text="Keshav" mode="leave" />
+        <h1 id="home-title" className={s.name} data-field="name">
+          Keshav
+        </h1>
 
         <div className={s.foot}>
           <p className={s.statement}>
@@ -97,6 +99,11 @@ export function Home() {
           {all.length} experiments registered. <span>{count("refuted", "fail")} failed or were refuted.</span>{" "}
           {count("supported", "pass")} held.
         </p>
+        <div className={s.wall} data-field="wall" aria-hidden="true">
+          {all.map((e) => (
+            <span key={e.id} data-v={shape[e.verdict]} />
+          ))}
+        </div>
         {programs.map((p) => (
           <div key={p.slug} className={s.program}>
             <h3 className={s.programName}>
