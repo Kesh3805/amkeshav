@@ -6,7 +6,9 @@ export function PageHead({ title, note, children }: { title: string; note?: stri
   return (
     <header className={`wrap ${s.head}`}>
       {note && <p className={s.note}>{note}</p>}
-      <h1 className={s.title}>{title}</h1>
+      <h1 className={s.title} data-field="name">
+        {title}
+      </h1>
       {children && <div className={s.intro}>{children}</div>}
     </header>
   );

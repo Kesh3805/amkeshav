@@ -144,6 +144,33 @@
   margin-top: 56px;
 }
 
+/* One block per experiment. The phosphor field lights them by verdict; without it they are plain squares. */
+.wall {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 40px;
+}
+
+.wall > span {
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--rule);
+}
+
+.wall > [data-v="pos"] {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.wall > [data-v="half"] {
+  background: linear-gradient(135deg, var(--ink) 50%, transparent 50%);
+}
+
+.wall > [data-v="neg"] {
+  border-color: var(--accent);
+}
+
 .programName {
   margin: 0 0 14px;
   font-family: var(--mono);
@@ -240,6 +267,10 @@
   }
   .actions {
     justify-content: flex-start;
+  }
+  .wall > span {
+    width: 32px;
+    height: 32px;
   }
   .cells {
     grid-template-columns: repeat(2, minmax(0, 1fr));

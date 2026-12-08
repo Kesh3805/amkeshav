@@ -333,3 +333,14 @@ figcaption {
     scroll-behavior: auto !important;
   }
 }
+
+/* The phosphor field draws marked text itself once it is running; the DOM copy stays for reading and search. */
+:root[data-field="on"] [data-field-text],
+:root[data-field="on"] [data-field="name"],
+:root[data-field="on"] [data-field="mark"] {
+  color: transparent;
+}
+:root[data-field="on"] [data-field="wall"] > * {
+  background: transparent;
+  border-color: transparent;
+}

@@ -147,7 +147,7 @@ export function TraceInstrument() {
   const line = `M${x(REV[0])} ${y(r1.confidence)} H${x(REV[1])} V${y(r2.confidence)} H${x(REV[2])}`;
 
   return (
-    <div className={s.instrument} ref={root}>
+    <div className={s.instrument} ref={root} data-progress={(step / END).toFixed(4)} data-refuted-at={(REV[1] / END).toFixed(4)}>
       <div className={s.plotCol}>
         <svg className={s.plot} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Confidence in belief ${belief.id} at ${valueText}.`}>
           <defs>
@@ -180,7 +180,7 @@ export function TraceInstrument() {
             </text>
           </g>
 
-          <path d={line} className={s.ghost} />
+          <path d={line} className={s.ghost} data-field="graph" />
           <path d={line} className={s.line} clipPath="url(#trace-clip)" />
 
           {support.map((e, i) => (
