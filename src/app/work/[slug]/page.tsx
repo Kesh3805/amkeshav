@@ -8,6 +8,7 @@ import { CostModel } from "@/components/figures/CostModel";
 import { BeliefTrace, Exp009Figure, GstReadFigure, ReadPathDiagram } from "@/components/figures/Evidence";
 import { ToneMark } from "@/components/figures/Status";
 import { plates } from "@/components/plates/Plates";
+import { artFor } from "@/lib/art";
 import { getExp009Nomogram, getWork, getWorkBySlug } from "@/lib/content";
 import s from "./case.module.css";
 
@@ -39,6 +40,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
   const next = all[(i + 1) % all.length];
   const Plate = w.plate ? plates[w.plate] : null;
   const exp009 = getExp009Nomogram();
+  const art = artFor(slug);
   // The three featured stories get the homepage's evidence figures; every other project keeps its drawing.
   const evidence = {
     "gst-platform": [<GstReadFigure key="a" />, <ReadPathDiagram key="b" />],
@@ -91,6 +93,16 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
           )}
         </dl>
       </PageHead>
+
+      {art && (
+        // The project's plate. The phosphor field draws it in dots first, then it resolves into the etching.
+        <div className={`wrap ${s.art}`}>
+          <div className={s.artScene} data-field="scene" data-src={art} aria-hidden="true">
+            {/* eslint-disable-next-line @next/next/no-img-element -- static export, decorative */}
+            <img src={art} alt="" decoding="async" />
+          </div>
+        </div>
+      )}
 
       {evidence ? (
         <div className={`wrap ${s.evidence}`} data-count={evidence.length}>

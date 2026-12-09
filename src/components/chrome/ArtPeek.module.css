@@ -1,0 +1,35 @@
+.peek {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 45;
+  width: clamp(240px, 22vw, 360px);
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  pointer-events: none;
+  opacity: 0;
+  clip-path: inset(50% 0 50% 0);
+  transition:
+    opacity 200ms ease,
+    clip-path 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  border: 1px solid var(--rule);
+}
+
+.peek[data-shown] {
+  opacity: 1;
+  clip-path: inset(0 0 0 0);
+}
+
+.peek:not([src]) {
+  display: none;
+}
+
+:global(:root[data-theme="light"]) .peek {
+  filter: invert(1);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .peek {
+    display: none;
+  }
+}
