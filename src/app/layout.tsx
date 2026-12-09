@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Sans, JetBrains_Mono, Newsreader } from "next/font/google";
 import { Footer } from "@/components/chrome/Footer";
-import { ArtPeek } from "@/components/chrome/ArtPeek";
 import { Header } from "@/components/chrome/Header";
 import { Unfold } from "@/components/figures/Unfold";
 import { PhosphorField } from "@/components/field/PhosphorField";
@@ -70,7 +69,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Footer />
         <Unfold />
         <PhosphorField />
-        <ArtPeek />
       </body>
     </html>
   );
