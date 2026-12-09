@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ToneMark } from "@/components/figures/Status";
+import { artFor } from "@/lib/art";
 import type { WorkEntry, WritingEntry } from "@/lib/content";
 import s from "./Index.module.css";
 
@@ -16,7 +17,7 @@ export function WorkIndex({ rows, label }: { rows: WorkEntry[]; label: string })
     <ul className={s.index} aria-label={label}>
       {rows.map((w) => (
         <li key={w.slug} className={s.row}>
-          <Link href={`/work/${w.slug}/`} className={s.rowLink}>
+          <Link href={`/work/${w.slug}/`} className={s.rowLink} data-art={artFor(w.slug) ?? undefined}>
             <span className={s.rowName}>{w.short}</span>
             <span className={s.rowSummary}>{w.summary}</span>
             <span className={s.rowMeta}>

@@ -28,6 +28,30 @@
   gap: 6px;
 }
 
+/* The project's plate, across the page under the opener. */
+.art {
+  margin-bottom: clamp(56px, 7vw, 96px);
+}
+
+.artScene {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #000;
+}
+
+.artScene img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+:global(:root[data-theme="light"]) .artScene {
+  background: transparent;
+}
+
 /* Evidence figures: one figure across, or a compact figure beside its diagram. */
 .evidence {
   display: grid;

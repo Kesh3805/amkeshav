@@ -34,6 +34,9 @@ type Shape = {
   c: Float32Array;
   size: number;
   u: Float32Array;
+  /** Where the element sat (page coordinates) when it was sampled; the dots follow it from there. */
+  ox: number;
+  oy: number;
 };
 
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + 0.5) / 16);
@@ -263,6 +266,8 @@ function sampleScene(el: HTMLElement, onLoad: () => void): { pts: Sample[]; gap:
         if (near) continue;
       }
       // Lift the shadows: the picture is mostly dark, and the dither needs midtones to work with.
+      // A dot stands for a lit line of the plate. (In the light theme the plate prints inverted, as ink, so the
+      // same cells are its dark lines.)
       const l = Math.pow(Math.min(1, Math.max(0, (lum[at] / 255 - 0.03) / 0.5)), 0.7);
       if (l <= bayer) continue;
       pts.push({ x: ox + i * gap + gap / 2, y: oy + j * gap + gap / 2, b: 0.22 + 0.5 * l, c: 0, u: i / cols });
@@ -460,9 +465,12 @@ export function PhosphorField() {
       }
       // When a shape has more cells than there are dots, its brightest cells (a scene's lettering) go first.
       if (pts.length > N) pts.sort((a, b) => (b.b >= 1 ? 1 : 0) - (a.b >= 1 ? 1 : 0));
+      const box = el.getBoundingClientRect();
       const sh: Shape = {
         el,
         kind,
+        ox: box.left + scrollX,
+        oy: box.top + scrollY,
         x: new Float32Array(N),
         y: new Float32Array(N),
         b: new Float32Array(N).fill(-1),
@@ -482,6 +490,11 @@ export function PhosphorField() {
     };
 
     let cur: Shape | null = null;
+    let lastShape: Shape | null = null;
+    let lastShift = 0;
+    let held = 0;
+    let resolve = 0;
+    let resolvedEl: Element | null = null;
     let w = 0;
     let burst = 0;
     const rescan = (withBurst: boolean) => {
@@ -529,7 +542,8 @@ export function PhosphorField() {
       const dt = Math.min(3, ms / 16.67);
       t0 = now;
       if (document.visibilityState === "visible" && frames++ > 20) {
-        slow = ms > 45 ? slow + 1 : Math.max(0, slow - 1);
+        // Frames far apart are a throttled or backgrounded tab, not a slow machine.
+        if (ms < 250) slow = ms > 45 ? slow + 1 : Math.max(0, slow - 1);
         if (slow > 40) {
           stop();
           return;
@@ -565,6 +579,35 @@ export function PhosphorField() {
       const tick = Math.floor(now / 90);
       const bandH = 6 + (hash(tick, 7) * 40) | 0;
 
+      // Follow the element itself, not the scroll: a sticky footer holds still while the page moves.
+      let shiftX = 0;
+      let shiftY = 0;
+      let dTop = 0;
+      if (cur) {
+        const box = cur.el.getBoundingClientRect();
+        shiftX = box.left - cur.ox;
+        shiftY = box.top - cur.oy;
+        dTop = cur === lastShape ? shiftY - lastShift : 0;
+        lastShift = shiftY;
+      }
+      lastShape = cur;
+
+      // A scene, once it has fully formed and held for a moment, resolves into its picture: the image dots fade as the
+      // element's --resolve rises and CSS fades the real image in underneath.
+      if (cur?.kind === "scene" && w > 0.97) held += dt;
+      else held = 0;
+      const resolveGoal = held > 40 ? 1 : 0;
+      resolve += (resolveGoal - resolve) * Math.min(1, (resolveGoal ? 0.025 : 0.2) * dt);
+      if (resolvedEl && resolvedEl !== cur?.el) {
+        (resolvedEl as HTMLElement).style.removeProperty("--resolve");
+        resolvedEl = null;
+        resolve = 0;
+      }
+      if (cur?.kind === "scene") {
+        (cur.el as HTMLElement).style.setProperty("--resolve", resolve.toFixed(3));
+        resolvedEl = cur.el;
+      }
+
       // The replay's progress, if the shape is Figure 1's trace.
       let progress = 1;
       if (cur?.kind === "graph") {
@@ -593,14 +636,15 @@ export function PhosphorField() {
         if (cur && sb >= 0) {
           ww = Math.min(1, Math.max(0, w * 1.7 - dl[i] * 0.7));
           ww = ww * ww * (3 - 2 * ww);
-          const sx = cur.x[i] - scrollX;
-          const syy = cur.y[i] - sy;
-          // Dots in a shape ride the scroll rigidly; the springs only handle changes of shape.
-          py[i] -= dScroll * ww;
+          const sx = cur.x[i] + shiftX;
+          const syy = cur.y[i] + shiftY;
+          // Dots in a shape move rigidly with it; the springs only handle changes of shape.
+          py[i] += dTop * ww;
           tx = ddx + (sx - ddx) * ww;
           ty = ddy + (syy - ddy) * ww;
           let b = sb;
           if (cur.kind === "graph" && cur.u[i] > progress) b *= 0.1;
+          if (resolve > 0 && b < 1) b *= 1 - resolve;
           tb = tb + (b - tb) * ww;
           tc = cur.c[i] * ww;
           ts = 2 + (csize - 2) * ww;
@@ -676,7 +720,10 @@ export function PhosphorField() {
       later();
     };
     const ro = new ResizeObserver(later);
-    const mo = new MutationObserver(readColors);
+    const mo = new MutationObserver(() => {
+      readColors();
+      later();
+    });
 
     let cancelled = false;
     const stop = () => {

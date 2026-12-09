@@ -344,3 +344,20 @@ figcaption {
   background: transparent;
   border-color: transparent;
 }
+
+/* A scene (a project's plate, the footer's archive) is a picture the field first draws in dots. Without the field
+   it shows as it is; with it, it fades in sharp as the field's --resolve rises. Light theme prints plates as ink. */
+[data-field="scene"] img {
+  transition: filter 600ms ease;
+}
+:root[data-field="on"] [data-field="scene"] img {
+  opacity: var(--resolve, 0);
+  filter: blur(calc((1 - var(--resolve, 0)) * 10px));
+}
+:root[data-theme="light"] [data-field="scene"] img {
+  filter: invert(1);
+  mix-blend-mode: multiply;
+}
+:root[data-theme="light"][data-field="on"] [data-field="scene"] img {
+  filter: invert(1) blur(calc((1 - var(--resolve, 0)) * 10px));
+}
