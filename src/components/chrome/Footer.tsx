@@ -5,8 +5,7 @@ import s from "./Footer.module.css";
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const archive = `${base}/field/archive.jpg`;
 
-/* The sign-off: the address set large, because writing to me is the one thing this site asks for. On a tall enough
-   screen the footer waits behind the page, and the page lifts off it like a curtain. */
+/* The sign-off: the address set large, because writing to me is the one thing this site asks for. */
 export function Footer() {
   return (
     <footer id="site-footer" className={s.footer}>

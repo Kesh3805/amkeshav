@@ -1,31 +1,12 @@
 .footer {
+  margin-top: 160px;
   padding-top: 64px;
   padding-bottom: 32px;
+  border-top: 1px solid var(--rule);
 }
 
 .inner {
   container-type: inline-size;
-}
-
-/* The curtain: the page is a sheet over the footer, which stays put at the bottom of the screen until the page has
-   lifted off it. Only where the whole footer fits on screen. */
-@media (min-width: 900px) and (min-height: 760px) {
-  .footer {
-    position: sticky;
-    bottom: 0;
-    z-index: 0;
-  }
-  :global(#main) {
-    position: relative;
-    z-index: 1;
-    padding-bottom: 160px;
-    background: var(--paper);
-    border-bottom: 1px solid var(--rule);
-  }
-  .scene {
-    height: min(calc(100cqi * 9 / 21), 56svh);
-    aspect-ratio: auto;
-  }
 }
 
 .ask {
@@ -104,13 +85,6 @@
   white-space: nowrap;
   color: var(--ink);
   user-select: none;
-}
-
-@media (max-width: 899px), (max-height: 759px) {
-  .footer {
-    margin-top: 160px;
-    border-top: 1px solid var(--rule);
-  }
 }
 
 @media (max-width: 720px) {
