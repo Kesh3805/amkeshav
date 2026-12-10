@@ -23,13 +23,6 @@ facts:
     label: tenant filters consolidated into one scoping service
   - value: '26 → 1'
     label: Testcontainer boots per E2E run
-links:
-  - label: Write-up — the returns read model
-    href: /writing/gst-returns-read-model
-  - label: Write-up — the Redis namespace bug
-    href: /writing/redis-bullmq-namespace-bug
-  - label: Write-up — when HTTP 200 means failure
-    href: /writing/http-200-integration-failure
 ---
 
 ## What it does
@@ -64,7 +57,7 @@ Return status isn't stored anywhere — it summarises GSTR-1 and GSTR-3B, each w
 
 A TTL cache and a scheduled materialised view were both rejected: each stays stale right after a filing, which is the moment a CA checks. Instead the work was inverted. Writers emit a *source-changed* event naming the account, GSTIN and period; a projection updater re-reads both sources and upserts one row. The event carries a key, not a delta, so duplicates and reordering converge on the same row. The read is now one indexed SELECT: **under 15ms at peak**.
 
-The cost is a contract. Every writer that changes return state must emit the event, and freshness is a short bounded window rather than a guarantee. → [The full write-up](/writing/gst-returns-read-model)
+The cost is a contract. Every writer that changes return state must emit the event, and freshness is a short bounded window rather than a guarantee.
 
 ## Tradeoffs and limits
 

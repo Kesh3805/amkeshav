@@ -3,9 +3,11 @@ import path from "node:path";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-/** Every case study and essay, straight from content/, so a new one is tested without editing this list. */
+/** Every case study (and essay, once there are any), straight from content/, so a new one is tested without editing this list. */
 const slugs = (dir: string) =>
-  fs
+  !fs.existsSync(path.join("content", dir))
+    ? []
+    : fs
     .readdirSync(path.join("content", dir))
     .filter((f) => /\.mdx?$/.test(f))
     .map((f) => `/${dir}/${f.replace(/\.mdx?$/, "")}/`);
@@ -46,7 +48,7 @@ test("every page shares the header and the exit wall", async ({ page }) => {
     await page.goto(route, { waitUntil: "networkidle" });
     await expect(page.locator("header[data-header]"), route).toBeVisible();
     await expect(page.locator('header[data-header] nav[aria-label="Primary"] a'), route).toHaveCount(4);
-    await expect(page.locator("body > footer a[href^='mailto:']"), route).toBeVisible();
+    await expect(page.locator("body > footer a[href^='mailto:']").first(), route).toBeVisible();
   }
   await page.goto("/research/", { waitUntil: "networkidle" });
   await expect(page.locator('header[data-header] a[aria-current="page"]')).toHaveText("Research");
@@ -97,7 +99,7 @@ test.describe("reduced motion", () => {
     await page.goto("/", { waitUntil: "networkidle" });
     await expect(page.getByRole("heading", { name: showTitle, level: 1 })).toBeVisible();
     await expect(page.locator("#entrance")).toContainText("by Keshav");
-    for (const name of ["Production", "Open source", "Research", "Independent", "Writing"]) {
+    for (const name of ["Production", "Open source", "Research", "Independent"]) {
       await expect(page.getByRole("heading", { name, exact: true, level: 2 })).toBeVisible();
     }
     await expect(page.locator("a[href^='mailto:']").first()).toBeVisible();
@@ -133,7 +135,32 @@ test("the floor plan's rooms lead to the rooms, and every project hangs in its r
   const production = page.locator("section#production");
   await expect(production.locator('a[href$="/work/gst-platform/"]').first()).toBeAttached();
   await expect(production.locator('a[href$="/work/cognitive-substrate/"]')).toHaveCount(0);
-  await expect(page.locator("#writing a[href^='/writing/']").first()).toBeAttached();
+  // The exit wall repeats the plan as a directory.
+  const directory = page.locator("body > footer").getByRole("navigation", { name: "Directory" });
+  for (const id of ["production", "open-source", "research", "independent"]) {
+    await expect(directory.locator(`a[href="/#${id}"]`)).toHaveCount(1);
+  }
+});
+
+test("the writing room says it is empty and points to the research log", async ({ page }) => {
+  await page.goto("/writing/", { waitUntil: "networkidle" });
+  await expect(page.locator("main")).toContainText("Nothing published yet");
+  await expect(page.locator("main a[href='/research/']")).toBeVisible();
+  await expect(page.locator("a[href^='/writing/']:not([href='/writing/'])")).toHaveCount(0);
+});
+
+test("the exit wall copies the address", async ({ page, context, browserName }) => {
+  test.skip(browserName !== "chromium", "clipboard permissions are Chromium-only in Playwright");
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/about/", { waitUntil: "networkidle" });
+  const copy = page.locator("body > footer button");
+  await expect(copy).toHaveText("Copy address");
+  // Click again until the page has hydrated and the button answers.
+  await expect(async () => {
+    await copy.click();
+    await expect(copy).toHaveText("Copied", { timeout: 1000 });
+  }).toPass();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(/@/);
 });
 
 test("the header lights the room in view", async ({ page }) => {
@@ -178,12 +205,14 @@ test("every registered experiment is on the homepage", async ({ page }) => {
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
 
-  test("the homepage is complete: the entrance, every room, the writing", async ({ page }) => {
+  test("the homepage is complete: the entrance, every room, the exit wall", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByRole("heading", { name: showTitle, level: 1 })).toBeVisible();
     for (const id of ["production", "open-source", "research", "independent"]) {
       await expect(page.locator(`section#${id} a[href^='/work/']`).first(), id).toBeVisible();
     }
-    await expect(page.locator("#writing a[href^='/writing/']").first()).toBeVisible();
+    await expect(page.locator("body > footer a[href^='mailto:']").first()).toBeVisible();
+    // The copy button needs script, so without it the wall shows only the address.
+    await expect(page.locator("body > footer button")).toBeHidden();
   });
 });

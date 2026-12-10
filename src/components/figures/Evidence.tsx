@@ -54,7 +54,7 @@ function FigureFrame({
   label: string;
   children: ReactNode;
   note: ReactNode;
-  link: { href: string; text: string };
+  link?: { href: string; text: string };
 }) {
   return (
     <figure className={s.evidence} data-unfold>
@@ -70,9 +70,11 @@ function FigureFrame({
       <p className={s.evNote}>
         <span className={s.basis}>{basis}</span> {note}
       </p>
-      <Link href={link.href} className={s.evLink}>
-        {link.text}
-      </Link>
+      {link && (
+        <Link href={link.href} className={s.evLink}>
+          {link.text}
+        </Link>
+      )}
     </figure>
   );
 }
@@ -87,7 +89,6 @@ export function GstReadFigure({ no = "Figure 1" }: { no?: string }) {
       basis="Measured in production."
       label="Bar chart on one millisecond scale. Before: more than 3,000 milliseconds. After: under 15 milliseconds, a sliver at the start of the scale."
       note="The dashboard had derived each status from the GSTR-1 and GSTR-3B sources on every read. Now the writers keep one row per client and period fresh."
-      link={{ href: "/writing/gst-returns-read-model/", text: "How the read model works" }}
     >
       <div className={s.row}>
         <span className={s.key}>Before</span>

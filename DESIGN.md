@@ -287,7 +287,10 @@ Every registered experiment as a small square block in rows per program, in auto
 The /work page is the exhibition checklist: one table per room, headed by the room's green numeral and wide name, columns No., Work, Lender and date, Medium, State. A 2px black rule under the head, hairlines between rows, the whole row answering the title link and tinting to Recessed Plaster on hover. Under 900px each row stacks.
 
 ### Exit Wall
-The footer: a Gallery Green wall with "Write to Keshav" in wide plaster lettering at clamp(44px, 7vw, 104px) (10.62:1), its underline appearing on hover, the address line in plaster, and a row of plaster links under a 2px plaster rule with the colophon.
+The footer: a Gallery Green wall in three bands. The ask: "Write to Keshav" in wide plaster lettering at clamp(44px, 7vw, 104px) (10.62:1), its underline appearing on hover, the reason beside it, and the address set as a 1px plaster-outlined block (inverting on hover) next to a brass "Copy address" button that reads "Copied" for two seconds (hidden without JS). The directory, under a 2px plaster rule: the four rooms as the floor plan numbers them (wide numeral, semi-wide name, count of works, each linking to its room on the homepage), then Pages and Elsewhere (GitHub, LinkedIn, Ostrium Labs). The base line, under a plaster hairline at 28%: the colophon and "Back to the entrance".
+
+### Empty Room
+A section with nothing in it (Writing, for now) says so in its PageHead note ("Nothing published yet"), then shows a bare plinth block with one sentence and a black block link to the record that does exist (the research log). No placeholder posts, no "coming soon".
 
 ## Do's and Don'ts
 

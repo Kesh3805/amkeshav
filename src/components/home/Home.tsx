@@ -4,7 +4,7 @@ import { FloorPlan, type Room } from "@/components/exhibition/FloorPlan";
 import { Lights } from "@/components/exhibition/Lights";
 import { Specimens, tallyOf } from "@/components/exhibition/Specimens";
 import { plates } from "@/components/plates/Plates";
-import { getPrograms, getWork, getWriting, type WorkEntry } from "@/lib/content";
+import { getPrograms, getWork, type WorkEntry } from "@/lib/content";
 import { roomsOf } from "@/lib/rooms";
 import { site } from "@/lib/site";
 import s from "./Home.module.css";
@@ -19,7 +19,6 @@ import s from "./Home.module.css";
 
 export function Home() {
   const work = getWork();
-  const essays = getWriting();
   const programs = getPrograms();
   const tally = tallyOf(programs);
   const byRoom = roomsOf(work);
@@ -122,33 +121,6 @@ export function Home() {
           </section>
         );
       })}
-
-      <section id="writing" className={s.catalogue} aria-labelledby="writing-title">
-        <div className="wrap">
-          <header className={s.roomHead}>
-            <h2 id="writing-title" className={s.roomName}>
-              Writing
-            </h2>
-            <p className={s.roomText}>
-              Essays that go with the objects: incident write-ups and design notes, mostly about things that looked fine
-              and were not.
-            </p>
-          </header>
-          <ol className={s.essays}>
-            {essays.map((e) => (
-              <li key={e.slug}>
-                <Link href={`/writing/${e.slug}/`} className={s.essay}>
-                  <span className={s.essayTitle}>{e.title}</span>
-                  <span className={s.essayMeta}>
-                    {e.publishedAt.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })},{" "}
-                    {e.minutes} min
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
     </>
   );
 }

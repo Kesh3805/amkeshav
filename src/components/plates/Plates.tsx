@@ -60,20 +60,29 @@ export function ReadModelPlate() {
 
 /** Loams: four wire protocols, one bucket you own. */
 export function CratesPlate() {
-  const protocols = ["Qdrant", "Elasticsearch", "Postgres", "MySQL"];
-  const bx = 1060;
-  const by = 380;
+  // Measured advance of each word at the plate's 88px wide 800 (Archivo, wdth 125), so every line leaves from
+  // just past the end of its word.
+  const protocols = [
+    { p: "Qdrant", w: 366 },
+    { p: "Elasticsearch", w: 726 },
+    { p: "Postgres", w: 476 },
+    { p: "MySQL", w: 386 },
+  ];
+  const x0 = 110;
+  const bx = 1180;
+  const by = 430;
   return (
     <Frame label="Four wire protocols — Qdrant, Elasticsearch, Postgres and MySQL — converging on a single storage bucket owned by the user.">
-      {protocols.map((p, i) => {
-        const y = 210 + i * 120;
+      {protocols.map(({ p, w }, i) => {
+        const y = 280 + i * 125;
+        const mid = y - 31;
         return (
           <g key={p}>
-            <text x={110} y={y} className={s.big} opacity={0.62}>
+            <text x={x0} y={y} className={s.big} opacity={0.62}>
               {p}
             </text>
             <path
-              d={`M ${p.length * 40 + 150} ${y - 34} C ${bx - 260} ${y - 34}, ${bx - 260} ${by}, ${bx - 40} ${by}`}
+              d={`M ${x0 + w + 28} ${mid} C ${bx - 240} ${mid}, ${bx - 240} ${by}, ${bx} ${by}`}
               fill="none"
               className={s.ink}
               strokeWidth={1.5}
@@ -82,14 +91,14 @@ export function CratesPlate() {
           </g>
         );
       })}
-      <rect x={bx - 40} y={by - 100} width={200} height={200} className={s.signal} />
-      <text x={bx - 40} y={by + 140} className={s.mono}>
+      <rect x={bx} y={by - 100} width={200} height={200} className={s.signal} />
+      <text x={bx} y={by + 140} className={s.mono}>
         Your bucket, in open formats
       </text>
-      <text x={bx - 40} y={by + 176} className={s.monoDim}>
+      <text x={bx} y={by + 176} className={s.monoDim}>
         Apache-2.0, no open core
       </text>
-      <text x={bx - 40} y={by + 212} className={s.monoDim}>
+      <text x={bx} y={by + 212} className={s.monoDim}>
         About 80 crates
       </text>
     </Frame>
