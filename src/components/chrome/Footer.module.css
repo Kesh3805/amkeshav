@@ -5,29 +5,17 @@
 }
 
 .inner {
-  padding-top: clamp(64px, 8vw, 112px);
-  padding-bottom: 24px;
+  padding-top: clamp(56px, 7vw, 96px);
+  padding-bottom: 20px;
 }
 
-.footer a:focus-visible,
-.footer button:focus-visible {
+.footer a:focus-visible {
   outline-color: var(--accent-ink);
 }
 
-/* ------------------------------------------------------------ the ask */
-
-.ask {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--gap);
-  row-gap: 20px;
-  align-items: end;
-}
-
-/* The ask, in the same wide vinyl as the show title on the entrance wall. */
+/* The ask, in the same wide lettering as the show title on the entrance wall. */
 .write {
-  grid-column: 1 / -1;
-  justify-self: start;
+  display: inline-block;
   color: var(--accent-ink);
   font-family: var(--display);
   font-size: clamp(44px, 7vw, 104px);
@@ -47,144 +35,43 @@
   text-decoration-color: currentColor;
 }
 
-.why {
-  grid-column: 1 / span 6;
-  max-width: 38ch;
-  margin: 0;
+.address {
+  max-width: 62ch;
+  margin: 18px 0 0;
   font-size: clamp(17px, 1.4vw, 19px);
   line-height: 1.45;
 }
 
-/* The address to take away: the address itself, and a button that copies it. */
-.address {
-  grid-column: 7 / -1;
-  justify-self: end;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
 .mail {
-  display: inline-flex;
-  align-items: center;
-  min-height: 48px;
-  padding: 0 18px;
-  box-shadow: inset 0 0 0 1px var(--accent-ink);
-  color: var(--accent-ink);
-  font-size: 17px;
-  font-weight: 600;
-  text-decoration: none;
-  overflow-wrap: anywhere;
-  transition:
-    background-color 160ms ease,
-    color 160ms ease;
-}
-
-.mail:hover {
-  background: var(--accent-ink);
-  color: var(--accent);
-}
-
-.copy {
-  display: inline-flex;
-  align-items: center;
-  min-height: 48px;
-  padding: 0 18px;
-  border: 0;
-  border-radius: 0;
-  background: var(--brass);
-  color: var(--brass-ink);
-  font: inherit;
-  font-size: 16px;
-  font-weight: 700;
-  font-variation-settings: var(--semi);
-  cursor: pointer;
-  transition: background-color 160ms ease;
-}
-
-.copy:hover {
-  background: var(--accent-ink);
-}
-
-:global(html:not(.js)) .copy {
-  display: none;
-}
-
-/* ------------------------------------------------------------ the directory */
-
-.directory {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 40px var(--gap);
-  margin-top: clamp(56px, 7vw, 96px);
-  padding-top: 24px;
-  border-top: 2px solid var(--accent-ink);
-}
-
-.col:nth-child(1) {
-  grid-column: 1 / span 6;
-}
-.col:nth-child(2) {
-  grid-column: 7 / span 3;
-}
-.col:nth-child(3) {
-  grid-column: 10 / span 3;
-}
-
-.colHead {
-  margin: 0 0 10px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--on-accent-2);
-}
-
-.rooms,
-.list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.rooms li + li {
-  border-top: 1px solid rgba(242, 238, 228, 0.28);
-}
-
-/* One room per line: its numeral as the floor plan paints it, its name, how many works hang there. */
-.room {
-  display: grid;
-  grid-template-columns: 2.2em minmax(0, 1fr) auto;
-  align-items: baseline;
-  gap: 12px;
-  min-height: 48px;
-  padding: 10px 0;
   color: inherit;
-  text-decoration: none;
-}
-
-.roomNo {
-  font-size: 22px;
-  font-weight: 800;
-  font-variation-settings: var(--wide);
-  font-variant-numeric: tabular-nums;
-}
-
-.roomName {
-  font-size: clamp(20px, 1.9vw, 26px);
-  font-weight: 700;
-  font-variation-settings: var(--semi);
-  letter-spacing: -0.01em;
-}
-
-.room:hover .roomName {
+  font-weight: 600;
   text-decoration: underline;
-  text-decoration-thickness: 2px;
+  text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 }
 
-.roomCount {
-  font-size: 15px;
-  font-variant-numeric: tabular-nums;
+.mail:hover {
+  text-decoration-thickness: 2px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 32px;
+  margin-top: clamp(48px, 6vw, 80px);
+  padding-top: 12px;
+  border-top: 2px solid var(--accent-ink);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .link {
@@ -192,7 +79,7 @@
   align-items: center;
   min-height: 44px;
   color: inherit;
-  font-size: 17px;
+  font-size: 15px;
   font-weight: 600;
   text-decoration: none;
 }
@@ -202,43 +89,8 @@
   text-underline-offset: 0.25em;
 }
 
-/* ------------------------------------------------------------ the base line */
-
-.base {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 32px;
-  margin-top: clamp(48px, 6vw, 80px);
-  padding-top: 16px;
-  border-top: 1px solid rgba(242, 238, 228, 0.28);
-}
-
 .colophon {
   margin: 0;
-  max-width: 70ch;
   font-size: 14px;
   color: var(--on-accent-2);
-}
-
-.base .link {
-  font-size: 15px;
-}
-
-@media (max-width: 900px) {
-  .why,
-  .address {
-    grid-column: 1 / -1;
-    justify-self: start;
-  }
-  .col:nth-child(1) {
-    grid-column: 1 / -1;
-  }
-  .col:nth-child(2) {
-    grid-column: 1 / span 6;
-  }
-  .col:nth-child(3) {
-    grid-column: 7 / span 6;
-  }
 }
