@@ -2,7 +2,7 @@ import Link from "next/link";
 import { nav, site } from "@/lib/site";
 import s from "./Footer.module.css";
 
-/* The exit wall: blue again, like the entrance, with the one thing this site asks for set large. */
+/* The exit wall: painted green again, like the entrance, with the one thing this site asks for set large. */
 export function Footer() {
   return (
     <footer id="site-footer" className={s.footer}>

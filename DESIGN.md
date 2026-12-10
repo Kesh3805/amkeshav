@@ -1,17 +1,21 @@
 ---
 name: Keshav
-description: An exhibition of working systems on plaster walls, lettered in black vinyl, entered and left through one blue wall.
+description: An exhibition of working systems on warm plaster walls, lettered in black vinyl, entered and left through one painted gallery-green wall, with muted brass for the one action.
 colors:
-  exhibition-blue: "#3a52ee"
-  plaster: "#eeefec"
-  plaster-recess: "#e3e4e0"
-  plinth: "#d4d5d0"
-  vinyl: "#000000"
-  ink-secondary: "#2a2b29"
-  label-grey: "#5c5e59"
-  hairline: "#c6c7c2"
+  gallery-green: "#1e3a32"
+  plaster-lettering: "#f2eee4"
+  brass: "#b8893a"
+  brass-ink: "#121212"
+  plaster: "#efece4"
+  plaster-recess: "#e5e1d6"
+  plinth: "#dcd7cb"
+  vinyl: "#121212"
+  ink-secondary: "#2c2a26"
+  label-grey: "#5e5a52"
+  hairline: "#cfc9bb"
   held-green: "#1f6b37"
   failed-red: "#b3261e"
+  plot-support: "#2e5eaa"
   plot-refute: "#c8321c"
   plot-pass: "#1f7a3d"
   plot-mixed: "#a86400"
@@ -85,26 +89,26 @@ spacing:
   max: "1360px"
 components:
   entrance-wall:
-    backgroundColor: "{colors.exhibition-blue}"
-    textColor: "{colors.vinyl}"
+    backgroundColor: "{colors.gallery-green}"
+    textColor: "{colors.plaster-lettering}"
   plaque-button:
-    backgroundColor: "{colors.vinyl}"
-    textColor: "{colors.plaster}"
+    backgroundColor: "{colors.brass}"
+    textColor: "{colors.brass-ink}"
     rounded: "{rounded.none}"
     padding: "0 28px"
     height: "56px"
   plaque-button-hover:
-    backgroundColor: "{colors.plaster}"
-    textColor: "{colors.vinyl}"
+    backgroundColor: "{colors.plaster-lettering}"
+    textColor: "{colors.gallery-green}"
   header-write:
-    backgroundColor: "{colors.exhibition-blue}"
-    textColor: "{colors.plaster}"
+    backgroundColor: "{colors.brass}"
+    textColor: "{colors.brass-ink}"
     rounded: "{rounded.none}"
     padding: "0 16px"
     height: "40px"
   header-write-hover:
-    backgroundColor: "{colors.vinyl}"
-    textColor: "{colors.plaster}"
+    backgroundColor: "{colors.gallery-green}"
+    textColor: "{colors.plaster-lettering}"
   nav-link:
     textColor: "{colors.ink-secondary}"
     padding: "0 14px"
@@ -130,18 +134,18 @@ components:
     textColor: "{colors.vinyl}"
     padding: "14px 14px 16px"
   specimen-hover:
-    backgroundColor: "{colors.exhibition-blue}"
-    textColor: "{colors.plaster}"
+    backgroundColor: "{colors.gallery-green}"
+    textColor: "{colors.plaster-lettering}"
   jump-link:
     backgroundColor: "{colors.plinth}"
     textColor: "{colors.vinyl}"
     padding: "16px 20px"
   jump-link-hover:
-    backgroundColor: "{colors.exhibition-blue}"
-    textColor: "{colors.plaster}"
+    backgroundColor: "{colors.gallery-green}"
+    textColor: "{colors.plaster-lettering}"
   exit-wall:
-    backgroundColor: "{colors.exhibition-blue}"
-    textColor: "{colors.plaster}"
+    backgroundColor: "{colors.gallery-green}"
+    textColor: "{colors.plaster-lettering}"
 ---
 
 # Design System: Keshav
@@ -150,14 +154,15 @@ components:
 
 **Creative North Star: "The Exhibition of Working Systems"**
 
-The site is a white-cube show. Every project is an object on a grey plinth with a museum wall label beside it; the four kinds of work are four rooms (Production, Open source, Research, Independent), walked in the order a floor plan draws them. The visitor enters through a wall drenched in exhibition blue, walks plaster rooms lettered in black vinyl, and leaves through a second blue wall that asks them to write. Nothing is decoration: the drawings on the plinths are made from published figures, and the one number that matters on each label sits in the same place every time so objects can be compared across rooms.
+The site is a painted national-gallery room: calm and heavy, not a cool white cube. Every project is an object on a warm grey plinth with a museum wall label beside it; the four kinds of work are four rooms (Production, Open source, Research, Independent), walked in the order a floor plan draws them. The visitor enters through a wall painted deep gallery green and lettered in plaster, walks warm plaster rooms lettered in black vinyl, and leaves through a second green wall that asks them to write. The one action, writing to Keshav, is a muted brass plaque. Nothing is decoration: the drawings on the plinths are made from published figures, and the one number that matters on each label sits in the same place every time so objects can be compared across rooms.
 
 Density is gallery density: generous wall space between objects (64 to 112px), labels held to about 34 characters, one object at a time in full light. The world is light only, flat, square-cornered and typographic. Depth comes from the plinth's grey block and from light, never from shadow. Motion is light: an exhibit's plinth comes up from shadow when it reaches the middle of the view or is hovered, and nothing slides in.
 
-This world replaced the dark phosphor "field report" (dot field, Newsreader, Plex, JetBrains labels), which was rejected along with a light type-led homepage, a cinematic index, an illustrated field guide and a LaTeX report look. The developer-portfolio arrangement (hero, featured-card grid, dark terminal chrome) is the explicit anti-reference.
+This world replaced the dark phosphor "field report" (dot field, Newsreader, Plex, JetBrains labels), which was rejected along with a light type-led homepage, a cinematic index, an illustrated field guide and a LaTeX report look. The developer-portfolio arrangement (hero, featured-card grid, dark terminal chrome) is the explicit anti-reference. Its first palette, a cool white cube with an exhibition blue (#3a52ee), was replaced by this painted gallery green with brass.
 
 **Key Characteristics:**
-- One exhibition blue, used as whole walls at entrance and exit and as small affordances in between.
+- One gallery green, painted as whole walls at entrance and exit and used as small affordances in between; everything lettered on it is plaster.
+- One muted brass for actions, always with black lettering.
 - One family, Archivo, whose width axis carries the hierarchy: wide cut for vinyl titles, semi-wide for object titles, normal for labels and reading.
 - The wall label is the component language: number, title, lender and date, medium, role, text, figure, always in that order.
 - Grey plinth blocks instead of cards; square corners everywhere; no shadows.
@@ -166,28 +171,34 @@ This world replaced the dark phosphor "field report" (dot field, Newsreader, Ple
 
 ## Colors
 
-A cool, nearly colourless gallery (plaster, plinth grey, black vinyl) with one saturated ultramarine that belongs to the walls you enter and leave by.
+A warm, quiet gallery (plaster, plinth grey, black vinyl) with one deep painted green that belongs to the walls you enter and leave by, and one muted brass for the action. The mood is a painted national-gallery room, calm and heavy.
 
 ### Primary
-- **Exhibition Blue** (`exhibition-blue`): drenches the entrance wall (the homepage's first screen) and the exit wall (the footer). Between them it appears only as small affordances: the header's "Write to me" button, room numbers, hover on specimens and jump links, link hover, the lit room in the "You are here" plan, the focus ring, text selection, the caret and form accent colour, and the first plot series in figures. Shipped value differs from the direction contract's #2B3FE0 on purpose: black lettering on #2B3FE0 measured 2.9:1, below the 3:1 large-text floor; on this blue black reaches 3.6:1 and plaster 5.0:1.
+- **Gallery Green** (`gallery-green`, `--accent`): deep green paint on the entrance wall (the homepage's first screen) and the exit wall (the footer). Between them it marks only small affordances: room numbers, link hover, hover on specimens and jump links, the lit room in the "You are here" plan, the header button's hover, the focus ring, text selection, the caret and form accent colour. Green on plaster measures 10.42:1.
+- **Plaster Lettering** (`plaster-lettering`, `--accent-ink`): everything lettered on the green walls, at every size, from the show title and the exit wall's "Write to Keshav" to the floor plan, credits, notes, links and the 2px rules. Plaster on green measures 10.62:1.
+
+### Action
+- **Brass** (`brass`, `--brass`) with **Brass Ink** (`brass-ink`, `--brass-ink`): the one colour for actions, always with black lettering (5.96:1). The entrance plaque button and the header's "Write to me" button.
 
 ### Neutral
-- **Plaster** (`plaster`): the wall. Page background, header background, and the lettering colour on blue (`--accent-ink`).
+- **Plaster** (`plaster`): the warm wall. Page background and header background.
 - **Recessed Plaster** (`plaster-recess`): a panel set into the wall. Table-row hover, the targeted experiment record, the reproduce-command panel.
-- **Plinth Grey** (`plinth`): the block an object stands on. Behind every drawing, every hung-label figure block, every held specimen and every research jump link. Drawings are printed straight onto it (plates read `--plate` as plinth).
-- **Black Vinyl** (`vinyl`): primary lettering, the 2px rules that head labels, tables and plaques, the plaque button, failed specimens.
-- **Secondary Ink** (`ink-secondary`): label text, medium lines, summaries, inactive nav links.
-- **Label Grey** (`label-grey`): catalogue numbers, figure captions, dates, table heads. Metadata only, never running text.
+- **Plinth Grey** (`plinth`): the warm block an object stands on. Behind every drawing, every hung-label figure block, every held specimen and every research jump link. Drawings are printed straight onto it (plates read `--plate` as plinth).
+- **Black Vinyl** (`vinyl`, `--ink`): primary lettering on plaster, the 2px rules that head labels and tables, failed specimens. A soft black (#121212), not pure black.
+- **Secondary Ink** (`ink-secondary`): label text, medium lines, summaries, inactive nav links (9.97:1 on plinth).
+- **Label Grey** (`label-grey`): catalogue numbers, figure captions, dates, table heads. Metadata only, never running text (5.81:1 on plaster, 4.78:1 on plinth).
 - **Hairline** (`hairline`): 1px dividers between rooms, table rows and records.
 
 ### Status and plot
 - **Held Green** (`held-green`) and **Failed Red** (`failed-red`): the colour of the held and failed status shapes. Open takes Label Grey. Colour is never the only carrier: every state has its word and its shape.
-- **Plot colours** (`plot-refute`, `plot-pass`, `plot-mixed`, `plot-grey`, with Exhibition Blue as the supporting series): series inside figures only.
+- **Plot colours** (`plot-support`, a muted blue used only inside figures, 4.44:1 on plinth; `plot-refute`, `plot-pass`, `plot-mixed`, `plot-grey`): series inside figures only.
 
 ### Named Rules
-**The Two Walls Rule.** Exhibition Blue fills a whole surface only twice per page: the entrance wall and the exit wall. Everywhere else it is an affordance no larger than a button, a numeral or a hover state.
+**The Two Walls Rule.** Gallery Green fills a whole surface only twice per page: the entrance wall and the exit wall. Everywhere else it is an affordance no larger than a button hover, a numeral or a hover state.
 
-**The Vinyl Size Rule.** Black lettering on blue is allowed only at display sizes (the show title, the exit wall's "Write to Keshav", 44px and up at weight 800). Everything smaller on blue, including the floor plan, credits, notes and links, is set in plaster.
+**The Plaster on Green Rule.** Everything lettered on the green walls is plaster, at every size: the show title, the exit wall's "Write to Keshav", the floor plan, credits, notes, links and the 2px rules. Black never letters the green; black letters plaster and brass.
+
+**The Brass Action Rule.** Brass is for actions only and always carries black lettering. It never fills a wall, a section or a status.
 
 **The Word Beside the Colour Rule.** A status is a word plus a drawn shape (filled circle held, cross failed, dashed ring open); its colour only reinforces them.
 
@@ -201,7 +212,7 @@ A cool, nearly colourless gallery (plaster, plinth grey, black vinyl) with one s
 
 ### Hierarchy
 - **Display** (800, wdth 125, clamp(44px, 6.4vw, 96px), 0.98): the show title on the entrance wall, page titles (PageHead, clamp(34px, 7.5vw, 96px)), the exit wall's ask, the next-case title.
-- **Room number** (800, wdth 125, clamp(88px, 11vw, 168px), 0.8, Exhibition Blue): each room's numeral, as painted on the floor plan.
+- **Room number** (800, wdth 125, clamp(88px, 11vw, 168px), 0.8, Gallery Green): each room's numeral, as painted on the floor plan.
 - **Headline** (800, wdth 125, 56px / 44px / 34px by breakpoint, 0.95): room names and section titles.
 - **Title** (700, wdth 112, 28px / 23px, 1.08): an object's title on its wall label; checklist room names at the same size in the wide cut.
 - **Figure** (700, wdth 112, 26px, tabular lining numerals): the one number at the foot of a wall label. Larger on hung blocks (800, wdth 125, clamp(30px, 3vw, 44px)) and case-page facts (800, wdth 112, 40px).
@@ -239,16 +250,16 @@ The system is flat. There are no drop shadows anywhere. Depth is conveyed by two
 
 ## Shapes
 
-Square corners throughout (0px). Every block is a rectangle of a single flat tone: plinth, hung block, specimen, jump link, plaque button, header button. Structure is drawn with rules: a 2px black rule heads a wall label's figure, a table, an experiment ledger, the plaque and the exit wall's link row; 1px hairlines divide rows, rooms and records; 1px black rules head case-page margins and "next" links. The floor plan is drawn with thick square-capped walls with open door gaps. Status shapes are small drawn SVG marks (filled circle, cross, dashed ring) at 0.95em.
+Square corners throughout (0px). Every block is a rectangle of a single flat tone: plinth, hung block, specimen, jump link, plaque button, header button. Structure is drawn with rules: a 2px black rule heads a wall label's figure, a table and an experiment ledger; on the green walls the plaque and the exit wall's link row are headed by a 2px plaster rule; 1px hairlines divide rows, rooms and records; 1px black rules head case-page margins and "next" links. The floor plan is drawn with thick square-capped walls with open door gaps. Status shapes are small drawn SVG marks (filled circle, cross, dashed ring) at 0.95em.
 
 ## Components
 
 ### Buttons
 The site asks for one thing, writing to Keshav, and its buttons are the ask set as a plaque.
 - **Shape:** square (0px), flat tone, no border.
-- **Plaque (primary, on the entrance wall):** Black Vinyl block with plaster lettering, 19px weight 700 at wdth 112, 56px tall, 28px side padding, under a 2px black rule with its note beneath. Full width on phones.
-- **Hover / Focus:** the plaque inverts to plaster with black lettering (180ms); on blue the focus ring turns plaster. The header's "Write to me" button is Exhibition Blue with plaster lettering, 40px tall, and turns black on hover.
-- **Text links:** inherit colour with a 1px underline at 40% of the text colour; on hover the text and underline take Exhibition Blue. On blue walls links stay plaster and thicken their underline to 2px.
+- **Plaque (primary, on the entrance wall):** Brass block with black lettering (5.96:1), 19px weight 700 at wdth 112, 56px tall, 28px side padding, under a 2px plaster rule with its plaster note beneath. Full width on phones.
+- **Hover / Focus:** the plaque turns plaster with Gallery Green lettering (180ms); on green the focus ring turns plaster. The header's "Write to me" button is Brass with black lettering, 40px tall, and turns Gallery Green with plaster lettering on hover.
+- **Text links:** inherit colour with a 1px underline at 40% of the text colour; on hover the text and underline take Gallery Green. On the green walls links stay plaster and thicken their underline to 2px.
 
 ### Cards / Containers
 There are no cards. The container is the plinth.
@@ -265,28 +276,29 @@ The label beside every object, always in one order: title (Title style, linked, 
 For work whose object cannot be shown (private code, unreleased): a short 16:7 plinth block carrying the work's one figure in wide vinyl, or its state, with the wall label hung beneath without a second figure.
 
 ### Specimens
-Every registered experiment as a small square block in rows per program, in auto-fill columns of at least 188px with 6px gaps. Held: plinth. Failed: black with plaster lettering. Open: transparent with a 1px inset black line. Hover and focus: Exhibition Blue with plaster lettering. Each carries its shape, its id at 13px weight 700, its title, and a screen-reader word for the state. A key above the rows names the three states.
+Every registered experiment as a small square block in rows per program, in auto-fill columns of at least 188px with 6px gaps. Held: plinth. Failed: black with plaster lettering. Open: transparent with a 1px inset black line. Hover and focus: Gallery Green with plaster lettering. Each carries its shape, its id at 13px weight 700, its title, and a screen-reader word for the state. A key above the rows names the three states.
 
 ### Navigation
 - **Floor plan:** an SVG plan of the four rooms with door gaps and an entrance arrow, each room a link with its number (wide 800), name (semi-wide 700) and count of works. On the entrance wall it is drawn in plaster; a room floor tints to 14% on hover and gains a dashed outline on focus. A plain caption explains it.
-- **You Are Here:** on the homepage, once the visitor is past the entrance, a 52px miniature of the plan appears beside the name in the header with the room in view filled Exhibition Blue and its name beside it.
+- **You Are Here:** on the homepage, once the visitor is past the entrance, a 52px miniature of the plan appears beside the name in the header with the room in view filled Gallery Green and its name beside it.
 - **Header links:** 15px weight 500 Secondary Ink, 44px targets; hover goes to Black Vinyl; the current section is set weight 700 at wdth 112 with a 2px underline offset 6px. The name "Keshav" is wide 800 at 22px.
 
 ### Checklist
-The /work page is the exhibition checklist: one table per room, headed by the room's blue numeral and wide name, columns No., Work, Lender and date, Medium, State. A 2px black rule under the head, hairlines between rows, the whole row answering the title link and tinting to Recessed Plaster on hover. Under 900px each row stacks.
+The /work page is the exhibition checklist: one table per room, headed by the room's green numeral and wide name, columns No., Work, Lender and date, Medium, State. A 2px black rule under the head, hairlines between rows, the whole row answering the title link and tinting to Recessed Plaster on hover. Under 900px each row stacks.
 
 ### Exit Wall
-The footer: an Exhibition Blue wall with "Write to Keshav" in wide black vinyl at clamp(44px, 7vw, 104px), its underline appearing on hover, the address line in plaster, and a row of plaster links under a 2px black rule with the colophon.
+The footer: a Gallery Green wall with "Write to Keshav" in wide plaster lettering at clamp(44px, 7vw, 104px) (10.62:1), its underline appearing on hover, the address line in plaster, and a row of plaster links under a 2px plaster rule with the colophon.
 
 ## Do's and Don'ts
 
 ### Do:
 - **Do** set every surface on Plaster and stand every object on a Plinth Grey block with square corners.
-- **Do** keep Exhibition Blue to the entrance and exit walls plus button-sized affordances (the Two Walls Rule).
-- **Do** letter in black on blue only at display size and weight; set everything smaller on blue in plaster (the Vinyl Size Rule).
+- **Do** keep Gallery Green to the entrance and exit walls plus button-sized affordances (the Two Walls Rule).
+- **Do** letter everything on the green walls in plaster, at every size (the Plaster on Green Rule).
+- **Do** set actions in Brass with black lettering, and only actions (the Brass Action Rule).
 - **Do** carry hierarchy with Archivo's width axis: wdth 125 for vinyl titles, 112 for object titles and figures, normal for reading.
 - **Do** give every object a wall label in the fixed order, with its catalogue number from the room order and its one figure in the fixed place at the foot.
-- **Do** head labels, tables, ledgers and plaques with a 2px black rule and divide rows with 1px hairlines.
+- **Do** head labels, tables and ledgers with a 2px black rule (2px plaster on the green walls) and divide rows with 1px hairlines.
 - **Do** express arrival as light on the plinth and keep every exhibit lit under reduced motion or without JavaScript.
 - **Do** pair every status with its word and its drawn shape: held, failed, open.
 
@@ -298,4 +310,5 @@ The footer: an Exhibition Blue wall with "Write to Keshav" in wide black vinyl a
 - **Don't** build featured-card grids, a hero-plus-cards homepage or terminal chrome.
 - **Don't** slide, scale or fade exhibits and labels into place.
 - **Don't** hang raster imagery as an exhibit; the objects are drawings made from published figures.
-- **Don't** flood a room's plaster with blue or use blue as a section background between the two walls.
+- **Don't** flood a room's plaster with green or use green as a section background between the two walls.
+- **Don't** letter the green walls in black, put green lettering on brass, or bring back the exhibition blue; blue survives only as `plot-support` inside figures.

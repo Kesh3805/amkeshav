@@ -10,7 +10,7 @@ import { site } from "@/lib/site";
 import s from "./Home.module.css";
 
 /*
-  The homepage is the exhibition. A blue entrance wall carries the show's title and its floor plan, which is the
+  The homepage is the exhibition. A green entrance wall carries the show's title and its floor plan, which is the
   navigation. Four rooms follow in the order the plan draws them: production work, open source, research,
   independent work. Every project is an object with a wall label; the ones whose evidence can be drawn stand on
   a plinth with that drawing. The research room ends with every registered experiment as a specimen. The footer

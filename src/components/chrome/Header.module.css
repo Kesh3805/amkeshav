@@ -73,8 +73,8 @@
   align-items: center;
   min-height: 40px;
   padding: 0 16px;
-  background: var(--accent);
-  color: var(--accent-ink);
+  background: var(--brass);
+  color: var(--brass-ink);
   font-size: 15px;
   font-weight: 600;
   white-space: nowrap;
@@ -83,7 +83,8 @@
 }
 
 .write:hover {
-  background: var(--ink);
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 
 @media (max-width: 720px) {
