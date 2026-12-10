@@ -3,7 +3,7 @@ export const site = {
   url: "https://amkeshav.me",
   title: "Keshav — software engineer",
   description:
-    "Keshav builds production backends, developer infrastructure, and experiments that don't always go as planned. Work, research, and writing.",
+    "Keshav builds production backends, developer infrastructure, and experiments that don't always go as planned. Work and research.",
   email: "amkeshav382005@gmail.com",
   github: "https://github.com/Kesh3805",
   linkedin: "https://www.linkedin.com/in/keshav-ashokkumar/",

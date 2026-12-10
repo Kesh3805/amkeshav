@@ -1,0 +1,38 @@
+/* The empty room: a bare stretch of plinth with one line and the way on. */
+.empty {
+  display: grid;
+  gap: 28px;
+  justify-items: start;
+  padding: clamp(32px, 6vw, 72px) clamp(20px, 4vw, 48px);
+  margin-bottom: clamp(64px, 10vw, 128px);
+  background: var(--plinth);
+}
+
+.text {
+  max-width: 52ch;
+  margin: 0;
+  font-size: clamp(18px, 1.6vw, 21px);
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.go {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 22px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 16px;
+  font-weight: 700;
+  font-variation-settings: var(--semi);
+  text-decoration: none;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.go:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
+}

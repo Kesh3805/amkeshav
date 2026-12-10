@@ -17,6 +17,8 @@ import {
 const root = path.join(process.cwd(), "content");
 
 function readDir(dir: string) {
+  // A section with nothing published has no folder in git: read it as empty.
+  if (!fs.existsSync(path.join(root, dir))) return [];
   return fs
     .readdirSync(path.join(root, dir))
     .filter((f) => /\.mdx?$/.test(f))

@@ -1,26 +1,28 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PageHead } from "@/components/chrome/PageHead";
-import { EssayIndex } from "@/components/home/Index";
-import { getWriting } from "@/lib/content";
+import s from "./writing.module.css";
 
 export const metadata: Metadata = {
   title: "Writing",
-  description: "Incident write-ups and design notes on read models, queues, durable streams, integrations and retrieval.",
+  description: "Nothing published yet. The research log is the written record of the work for now.",
 };
 
+/* An empty room, said plainly, with the way to the record that does exist. */
 export default function WritingPage() {
-  // The two incident write-ups that show the most of the work lead; the rest follow by date.
-  const lead = ["gst-returns-read-model", "redis-bullmq-namespace-bug"];
-  const all = getWriting();
-  const posts = [...lead.map((slug) => all.find((p) => p.slug === slug)).filter((p) => !!p), ...all.filter((p) => !lead.includes(p.slug))];
   return (
     <>
-      <PageHead title="Writing" note={`${posts.length} essays`}>
-        <p>Incident write-ups and design notes, mostly about things that looked fine and weren&apos;t.</p>
-        <p>Code in these posts is written for the post and simplified. None of it is an employer&apos;s source.</p>
-      </PageHead>
+      <PageHead title="Writing" note="Nothing published yet" />
       <div className="wrap">
-        <EssayIndex posts={posts} ruled />
+        <div className={s.empty}>
+          <p className={s.text}>
+            This room is empty for now. Until something here is worth reading, the written record of the work is the
+            research log: every experiment, registered before it ran, with what happened.
+          </p>
+          <Link href="/research/" className={s.go}>
+            Read the research log
+          </Link>
+        </div>
       </div>
     </>
   );
