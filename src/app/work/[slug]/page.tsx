@@ -11,6 +11,7 @@ import { ToneMark } from "@/components/figures/Status";
 import { plates } from "@/components/plates/Plates";
 import { getExp009Nomogram, getWork, getWorkBySlug } from "@/lib/content";
 import { walkingOrder } from "@/lib/rooms";
+import { plainStack } from "@/lib/tools";
 import s from "./case.module.css";
 
 export const dynamicParams = false;
@@ -121,7 +122,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
         <aside className={s.aside}>
           <span className="label">Stack</span>
           <ul>
-            {w.stack.map((t) => (
+            {plainStack(w.stack).map((t) => (
               <li key={t}>{t}</li>
             ))}
           </ul>

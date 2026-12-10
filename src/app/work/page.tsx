@@ -5,6 +5,7 @@ import { lenderOf } from "@/components/exhibition/Exhibit";
 import { ToneMark } from "@/components/figures/Status";
 import { getWork } from "@/lib/content";
 import { roomsOf } from "@/lib/rooms";
+import { plainStack } from "@/lib/tools";
 import s from "./checklist.module.css";
 
 export const metadata: Metadata = {
@@ -55,7 +56,7 @@ export default function WorkPage() {
                       {lenderOf(w)}
                       {w.period ? `, ${w.period}` : ""}
                     </td>
-                    <td className={s.medium}>{w.stack.slice(0, 4).join(", ")}</td>
+                    <td className={s.medium}>{plainStack(w.stack).slice(0, 4).join(", ")}</td>
                     <td>
                       <ToneMark tone={w.status.tone} label={w.status.label} />
                     </td>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { WorkEntry } from "@/lib/content";
+import { plainStack } from "@/lib/tools";
 import s from "./Exhibit.module.css";
 
 /*
@@ -35,7 +36,7 @@ export function WallLabel({ w, no, figure: showFigure = true }: { w: WorkEntry; 
         {lenderOf(w)}
         {w.period ? `, ${w.period}` : ""}
       </p>
-      <p className={s.medium}>{w.stack.slice(0, 4).join(", ")}</p>
+      <p className={s.medium}>{plainStack(w.stack).slice(0, 4).join(", ")}</p>
       <p className={s.role}>{w.role}</p>
       <p className={s.text}>{w.summary}</p>
       {!showFigure ? null : figure ? (

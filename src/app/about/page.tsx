@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHead } from "@/components/chrome/PageHead";
+import { Materials } from "@/components/exhibition/Materials";
 import { site } from "@/lib/site";
 import s from "./about.module.css";
 
@@ -14,16 +15,6 @@ const timeline = [
   { when: "Aug 2025 — Apr 2026", what: "Software Engineering Intern, C1X Inc. (jpteam)", note: "Internship" },
 ];
 
-const stack = [
-  ["Languages", "TypeScript, JavaScript, Python, Rust, Go, Java, SQL, Solidity"],
-  ["Backend", "NestJS, FastAPI, Spring Boot"],
-  ["Frontend", "React, Next.js, React Native, Angular"],
-  ["Data", "PostgreSQL, MySQL, MongoDB, Redis, pgvector, ClickHouse"],
-  ["AI / ML", "LlamaIndex, Gemini, PyTorch, HuggingFace Transformers, Grad-CAM, SHAP"],
-  ["Queues", "BullMQ, Apache Kafka, Redpanda"],
-  ["Cloud & ops", "GCP, AWS S3, Docker, GitHub Actions, Turborepo, Neon, Vercel"],
-  ["Testing", "Jest, Testcontainers, Allure, pytest, DVC"],
-];
 
 export default function AboutPage() {
   return (
@@ -139,14 +130,7 @@ export default function AboutPage() {
           <h2 id="a-stack" className={s.h}>
             Tools I&apos;ve shipped with
           </h2>
-          <dl className={s.stack}>
-            {stack.map(([k, v]) => (
-              <div key={k}>
-                <dt className="label">{k}</dt>
-                <dd>{v}</dd>
-              </div>
-            ))}
-          </dl>
+          <Materials />
         </section>
 
         <section className={`${s.block} ${s.wide}`} aria-labelledby="a-contact">

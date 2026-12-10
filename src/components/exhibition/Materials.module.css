@@ -1,0 +1,94 @@
+.index {
+  min-width: 0;
+  border-top: 2px solid var(--ink);
+}
+
+.key {
+  max-width: 60ch;
+  margin: 14px 0 8px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+/* One row per kind of tool: its name in the margin, the tools running on beside it. */
+.group {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  gap: 8px var(--gap);
+  padding: 20px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.groupName {
+  margin: 0;
+  padding-top: 3px;
+  font-size: 15px;
+  font-weight: 700;
+  font-variation-settings: var(--semi);
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tool {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  max-width: 100%;
+}
+
+.name {
+  font-size: 17px;
+  color: var(--ink-2);
+}
+
+.tool[data-used] .name {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.nos {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+/* A catalogue number: a small tag that opens the work. */
+.no {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0 5px;
+  background: var(--plinth);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  text-decoration: none;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.no:hover,
+.no:focus-visible {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+@media (max-width: 720px) {
+  .group {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .tools {
+    gap: 10px 20px;
+  }
+}
