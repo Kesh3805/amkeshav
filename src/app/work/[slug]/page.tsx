@@ -6,10 +6,11 @@ import { Maturity } from "@/components/mdx/Maturity";
 import { Mdx } from "@/components/mdx/Mdx";
 import { CostModel } from "@/components/figures/CostModel";
 import { BeliefTrace, Exp009Figure, GstReadFigure, ReadPathDiagram } from "@/components/figures/Evidence";
+import { lenderOf } from "@/components/exhibition/Exhibit";
 import { ToneMark } from "@/components/figures/Status";
 import { plates } from "@/components/plates/Plates";
-import { artFor } from "@/lib/art";
 import { getExp009Nomogram, getWork, getWorkBySlug } from "@/lib/content";
+import { walkingOrder } from "@/lib/rooms";
 import s from "./case.module.css";
 
 export const dynamicParams = false;
@@ -23,24 +24,18 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   return w ? { title: w.title, description: w.summary } : {};
 }
 
-const kind = { professional: "Production", independent: "Independent", "open-source": "Open source", research: "Research" } as const;
-const kindPhrase = {
-  professional: "Production work",
-  independent: "An independent project",
-  "open-source": "Open source",
-  research: "A research program",
-} as const;
-
 export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
   const { slug } = await params;
   const w = getWorkBySlug(slug);
   if (!w) notFound();
-  const all = getWork();
-  const i = all.findIndex((x) => x.slug === slug);
-  const next = all[(i + 1) % all.length];
+  // Next object in walking order, so the case pages read as a walk through the rooms.
+  const walk = walkingOrder(getWork());
+  const i = walk.findIndex((x) => x.w.slug === slug);
+  const here = walk[i];
+  const after = walk[(i + 1) % walk.length];
+  const next = after.w;
   const Plate = w.plate ? plates[w.plate] : null;
   const exp009 = getExp009Nomogram();
-  const art = artFor(slug);
   // The three featured stories get the homepage's evidence figures; every other project keeps its drawing.
   const evidence = {
     "gst-platform": [<GstReadFigure key="a" />, <ReadPathDiagram key="b" />],
@@ -53,7 +48,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
 
   return (
     <article>
-      <PageHead title={w.short} note={`${kindPhrase[w.kind]}${w.org ? ` at ${w.org}` : ""}${w.period ? `, ${w.period}` : ""}`}>
+      <PageHead title={w.short} note={`No. ${here.no}, ${here.room.name} room. ${lenderOf(w)}${w.period ? `, ${w.period}` : ""}`}>
         <p>{w.summary}</p>
         <dl className={s.meta}>
           <div>
@@ -88,21 +83,11 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
             // Release ruling (b), 12 Nov 2026: say what evidence is public, rather than leave the reader to guess.
             <div>
               <dt className="label">Links</dt>
-              <dd>None public — professional work{w.org ? ` at ${w.org}` : ""}</dd>
+              <dd>None public: the code belongs to C1X Inc.</dd>
             </div>
           )}
         </dl>
       </PageHead>
-
-      {art && (
-        // The project's plate. The phosphor field draws it in dots first, then it resolves into the etching.
-        <div className={`wrap ${s.art}`}>
-          <div className={s.artScene} data-field="scene" data-src={art} aria-hidden="true">
-            {/* eslint-disable-next-line @next/next/no-img-element -- static export, decorative */}
-            <img src={art} alt="" decoding="async" />
-          </div>
-        </div>
-      )}
 
       {evidence ? (
         <div className={`wrap ${s.evidence}`} data-count={evidence.length}>
@@ -115,7 +100,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
               <div className={s.plate}>
                 <Plate />
               </div>
-              <figcaption className={s.plateCap}>Drawn from the figures this project publishes; no screenshots.</figcaption>
+              <figcaption className={s.plateCap}>Drawn from the figures this project publishes.</figcaption>
             </figure>
           </div>
         )
@@ -160,9 +145,11 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
 
       <nav className={`wrap ${s.next}`} aria-label="Next case study">
         <Link href={`/work/${next.slug}/`} className={s.nextLink}>
-          <span className="label">Next: {kind[next.kind].toLowerCase()} work</span>
           <span className={s.nextTitle}>
             {next.short}
+          </span>
+          <span className="label">
+            Next in the walk: No. {after.no}, {after.room.name.toLowerCase()} room
           </span>
           <span className={s.nextSummary}>{next.summary}</span>
         </Link>

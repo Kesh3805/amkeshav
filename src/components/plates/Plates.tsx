@@ -40,18 +40,18 @@ export function ReadModelPlate() {
         />
       ))}
       {[0, 500, 1000, 1500, 2000, 2500, 3000].map((ms) => (
-        <text key={ms} x={x0 + (ms / 3000) * span} y={388} className={s.mono} opacity={0.6}>
+        <text key={ms} x={x0 + (ms / 3000) * span} y={388} className={s.monoDim}>
           {ms}
         </text>
       ))}
-      <text x={x0} y={500} className={s.mono} opacity={0.75}>
+      <text x={x0} y={500} className={s.mono}>
         Before: status derived from GSTR-1 and GSTR-3B on every read; 3,000 ms+ at peak
       </text>
       <rect x={x0} y={545} width={Math.max(fast, 7)} height={95} className={s.signal} />
-      <text x={x0 + 40} y={582} className={s.mono} opacity={0.75}>
+      <text x={x0 + 40} y={582} className={s.mono}>
         After: one indexed select on a projection; under 15 ms
       </text>
-      <text x={x0 + 40} y={618} className={s.mono} opacity={0.45}>
+      <text x={x0 + 40} y={618} className={s.monoDim}>
         Writers emit source-changed(account, gstin, period) → upsert one row
       </text>
     </Frame>
@@ -83,13 +83,13 @@ export function CratesPlate() {
         );
       })}
       <rect x={bx - 40} y={by - 100} width={200} height={200} className={s.signal} />
-      <text x={bx - 40} y={by + 140} className={s.mono} opacity={0.8}>
+      <text x={bx - 40} y={by + 140} className={s.mono}>
         Your bucket, in open formats
       </text>
-      <text x={bx - 40} y={by + 176} className={s.mono} opacity={0.55}>
+      <text x={bx - 40} y={by + 176} className={s.monoDim}>
         Apache-2.0, no open core
       </text>
-      <text x={bx - 40} y={by + 212} className={s.mono} opacity={0.55}>
+      <text x={bx - 40} y={by + 212} className={s.monoDim}>
         About 80 crates
       </text>
     </Frame>
@@ -117,7 +117,7 @@ export function ImpactPlate() {
         <g key={n.label}>
           <line x1={cx} y1={cy} x2={n.x} y2={n.y} className={s.ink} opacity={0.4} strokeDasharray={n.removed ? "6 6" : undefined} />
           <rect x={n.x - 9} y={n.y - 9} width={18} height={18} className={n.removed ? s.hollow : s.fill} />
-          <text x={n.end ? n.x - 20 : n.x + 20} y={n.y + 6} textAnchor={n.end ? "end" : "start"} className={s.mono} opacity={0.8}>
+          <text x={n.end ? n.x - 20 : n.x + 20} y={n.y + 6} textAnchor={n.end ? "end" : "start"} className={s.mono}>
             {n.label}
           </text>
         </g>
@@ -126,20 +126,20 @@ export function ImpactPlate() {
       <text x={cx} y={cy + 58} textAnchor="middle" className={s.mono}>
         AuthService.authorize
       </text>
-      <text x={110} y={170} className={s.mono} opacity={0.55}>
+      <text x={110} y={170} className={s.monoDim}>
         − permissionService.check(...)
       </text>
-      <text x={110} y={204} className={s.mono} opacity={0.85}>
+      <text x={110} y={204} className={s.mono}>
         + user.role === &apos;admin&apos;
       </text>
       <text x={110} y={300} className={s.big} opacity={0.65}>
         0.993
       </text>
-      <text x={110} y={338} className={s.mono} opacity={0.55}>
+      <text x={110} y={338} className={s.monoDim}>
         Risk critical, from 3 rules
       </text>
       {["ReportService", "format.ts#authorizeHeader"].map((d, i) => (
-        <text key={d} x={110} y={440 + i * 34} className={s.mono} opacity={0.38}>
+        <text key={d} x={110} y={440 + i * 34} className={s.monoDim}>
           × {d} — must not appear
         </text>
       ))}
@@ -159,7 +159,7 @@ export function IntervalsPlate() {
   return (
     <Frame label="Forest plot of FRONTIER experiments: point estimates with 95% intervals against a zero line. Several sit at or below zero.">
       <line x1={x(0)} x2={x(0)} y1={140} y2={630} className={s.ink} opacity={0.6} />
-      <text x={x(0) + 10} y={170} className={s.mono} opacity={0.6}>
+      <text x={x(0) + 10} y={170} className={s.monoDim}>
         0: no difference
       </text>
       {rows.map((e, i) => {
@@ -167,23 +167,23 @@ export function IntervalsPlate() {
         const bad = e.verdict === "refuted";
         return (
           <g key={e.id}>
-            <text x={110} y={y + 6} className={s.mono} opacity={0.85}>
+            <text x={110} y={y + 6} className={s.mono}>
               {e.id}
             </text>
-            <text x={240} y={y + 6} className={s.mono} opacity={0.45}>
+            <text x={240} y={y + 6} className={s.monoDim}>
               {e.verdict[0].toUpperCase() + e.verdict.slice(1)}
             </text>
             <line x1={x(e.effect!.low)} x2={x(e.effect!.high)} y1={y} y2={y} className={s.ink} strokeWidth={3} opacity={0.8} />
-            <rect x={x(e.effect!.estimate) - 9} y={y - 9} width={18} height={18} className={bad ? s.signal : s.fill} />
-            <text x={x(e.effect!.high) + 18} y={y + 6} className={s.mono} opacity={0.5}>
+            <rect x={x(e.effect!.estimate) - 9} y={y - 9} width={18} height={18} className={bad ? s.refute : s.fill} />
+            <text x={x(e.effect!.high) + 18} y={y + 6} className={s.monoDim}>
               {e.effect!.estimate > 0 ? "+" : ""}
               {e.effect!.estimate} {e.effect!.unit}
             </text>
           </g>
         );
       })}
-      <text x={110} y={660} className={s.mono} opacity={0.45}>
-        95% bootstrap intervals; Δ verified solves against round-robin; red = refuted
+      <text x={110} y={660} className={s.monoDim}>
+        95% bootstrap intervals; Δ verified solves against round-robin; red squares were refuted
       </text>
     </Frame>
   );
@@ -210,16 +210,16 @@ export function TallyPlate() {
           opacity={c === "loss" ? 0.92 : 1}
         />
       ))}
-      <text x={ox} y={oy - 40} className={s.mono} opacity={0.7}>
+      <text x={ox} y={oy - 40} className={s.mono}>
         ■ win 15 &#160; □ tie 15 &#160; ■ loss 170: against EDF, 200 scenarios
       </text>
       <text x={110} y={330} className={s.big} opacity={0.65}>
         −5.07%
       </text>
-      <text x={110} y={372} className={s.mono} opacity={0.55}>
+      <text x={110} y={372} className={s.monoDim}>
         Total utility: 0 of 5 gates passed
       </text>
-      <text x={110} y={408} className={s.mono} opacity={0.4}>
+      <text x={110} y={408} className={s.monoDim}>
         1,203 jobs expired unstarted; EDF: 37
       </text>
     </Frame>
@@ -246,7 +246,7 @@ export function GatesPlate() {
         return (
           <g key={d.name}>
             <rect x={gx} y={base - side} width={side} height={side} fill="none" className={s.ink} opacity={0.55} strokeWidth={1.5} />
-            <text x={gx + 14} y={base - side + 34} className={s.mono} opacity={0.8}>
+            <text x={gx + 14} y={base - side + 34} className={s.mono}>
               {d.name} · {d.gates.toLocaleString("en-US")}
             </text>
           </g>
@@ -257,10 +257,10 @@ export function GatesPlate() {
         Die budget ~24,000
       </text>
       <rect x={x} y={base - die - 70} width={9} height={9} className={s.fill} />
-      <text x={x + 20} y={base - die - 61} className={s.mono} opacity={0.7}>
+      <text x={x + 20} y={base - die - 61} className={s.mono}>
         crc3 · 52
       </text>
-      <text x={110} y={120} className={s.mono} opacity={0.5}>
+      <text x={110} y={120} className={s.monoDim}>
         Yosys generic gates: not an area figure; squares by √gates
       </text>
     </Frame>

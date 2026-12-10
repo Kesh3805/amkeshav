@@ -1,0 +1,124 @@
+.room + .room {
+  margin-top: clamp(64px, 8vw, 112px);
+}
+
+.roomName {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin: 0 0 20px;
+  font-family: var(--display);
+  font-size: var(--t-title);
+  font-weight: 800;
+  font-variation-settings: var(--wide);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+.roomNo {
+  color: var(--accent);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.table thead th {
+  padding: 0 16px 10px 0;
+  border-bottom: 2px solid var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  text-align: left;
+}
+
+.table td,
+.table tbody th {
+  padding: 18px 16px 18px 0;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+  text-align: left;
+  font-weight: 400;
+}
+
+.table tbody tr {
+  position: relative;
+}
+
+.table tbody tr:hover {
+  background: var(--surface-2);
+}
+
+.no {
+  width: 4.5em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.work {
+  width: 42%;
+}
+
+.title {
+  display: block;
+  font-size: 19px;
+  font-weight: 700;
+  font-variation-settings: var(--semi);
+  text-decoration: none;
+}
+
+/* The whole row answers the title's link. */
+.title::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.title:hover {
+  color: var(--accent);
+}
+
+.summary {
+  display: block;
+  max-width: 60ch;
+  margin-top: 4px;
+  color: var(--ink-2);
+}
+
+.medium {
+  font-style: italic;
+  color: var(--ink-2);
+}
+
+@media (max-width: 900px) {
+  .table thead {
+    display: none;
+  }
+  .table,
+  .table tbody,
+  .table tr,
+  .table td,
+  .table tbody th {
+    display: block;
+    width: auto;
+  }
+  .table tr {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .table td,
+  .table tbody th {
+    padding: 2px 0;
+    border: 0;
+  }
+  .no {
+    margin-bottom: 6px;
+  }
+  .work {
+    margin-bottom: 10px;
+  }
+}

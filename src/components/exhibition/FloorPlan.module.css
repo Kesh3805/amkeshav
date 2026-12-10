@@ -1,0 +1,138 @@
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.wall {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 7;
+  stroke-linecap: square;
+}
+
+.arrow {
+  fill: currentColor;
+}
+
+.floor {
+  fill: currentColor;
+  fill-opacity: 0;
+  transition: fill-opacity 240ms ease;
+}
+
+.room {
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+}
+
+.room:hover .floor,
+.room:focus-visible .floor {
+  fill-opacity: 0.14;
+}
+
+.room:focus-visible .floor {
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-dasharray: 6 6;
+}
+
+.num,
+.name,
+.count {
+  fill: currentColor;
+  font-family: var(--display);
+}
+
+.num {
+  font-size: 30px;
+  font-weight: 800;
+  font-variation-settings: var(--wide);
+}
+
+.name {
+  font-size: 26px;
+  font-weight: 700;
+  font-variation-settings: var(--semi);
+}
+
+.count {
+  font-size: 19px;
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+/* On the entrance wall: plaster walls on blue. */
+.entrance {
+  color: var(--accent-ink);
+}
+
+.caption {
+  margin: 14px 0 0;
+  font-size: 13.5px;
+  color: var(--on-accent-2);
+}
+
+/* "You are here", in the header. */
+.here {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--ink);
+  text-decoration: none;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 240ms var(--ease-out),
+    visibility 0s linear 240ms;
+}
+
+.here[data-shown] {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 240ms var(--ease-out),
+    visibility 0s;
+}
+
+.hereSvg {
+  display: block;
+  width: 52px;
+  height: auto;
+  overflow: visible;
+}
+
+.hereWall {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 26;
+  stroke-linecap: square;
+}
+
+.hereRoom {
+  fill: transparent;
+  transition: fill 240ms ease;
+}
+
+.hereRoom[data-lit] {
+  fill: var(--accent);
+}
+
+.hereName {
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .hereName {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+}

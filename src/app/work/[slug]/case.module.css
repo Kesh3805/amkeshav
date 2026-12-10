@@ -8,7 +8,7 @@
   font-size: var(--t-small);
   line-height: 1.5;
   padding-top: 14px;
-  border-top: 1px solid var(--ink);
+  border-top: 2px solid var(--ink);
 }
 
 .meta div {
@@ -26,30 +26,6 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 6px;
-}
-
-/* The project's plate, across the page under the opener. */
-.art {
-  margin-bottom: clamp(56px, 7vw, 96px);
-}
-
-.artScene {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  background: #000;
-}
-
-.artScene img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-:global(:root[data-theme="light"]) .artScene {
-  background: transparent;
 }
 
 /* Evidence figures: one figure across, or a compact figure beside its diagram. */
@@ -81,13 +57,14 @@
   color: var(--muted);
 }
 
-/* The drawing sits on the paper inside one hairline, as on the homepage. */
+/* The drawing stands on its plinth, as in the rooms on the homepage. */
 .plate {
-  aspect-ratio: 16 / 9;
+  --plate: var(--plinth);
+  aspect-ratio: 16 / 10;
   max-height: 78svh;
   width: 100%;
   overflow: hidden;
-  border: 1px solid var(--rule);
+  background: var(--plinth);
 }
 
 .facts {
@@ -110,10 +87,11 @@
 
 .factValue {
   font-family: var(--display);
-  font-size: 48px;
-  line-height: 1;
-  font-weight: 400;
-  letter-spacing: -0.03em;
+  font-size: 40px;
+  line-height: 1.05;
+  font-weight: 800;
+  font-variation-settings: var(--semi);
+  letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
 }
 
@@ -160,11 +138,11 @@
 }
 
 .maturity {
-  max-width: 46rem;
+  max-width: 68ch;
 }
 
 .deepDive {
-  max-width: 46rem;
+  max-width: 68ch;
   display: grid;
   gap: 8px;
   margin-top: 56px;
@@ -176,7 +154,8 @@
   font-family: var(--display);
   font-size: 34px;
   line-height: 1.15;
-  font-weight: 400;
+  font-weight: 700;
+  font-variation-settings: var(--semi);
   text-decoration: none;
   width: fit-content;
   transition: color 160ms ease;
@@ -196,11 +175,13 @@
   display: grid;
   gap: 20px;
   justify-items: start;
+  grid-template-columns: minmax(0, 1fr);
   margin-top: 120px;
 }
 
 .nextLink {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
   width: 100%;
   padding-top: 20px;
@@ -210,10 +191,12 @@
 
 .nextTitle {
   font-family: var(--display);
-  font-size: clamp(44px, 6vw, 88px);
+  font-size: clamp(34px, 6vw, 88px);
   line-height: 1;
-  font-weight: 400;
-  letter-spacing: -0.035em;
+  font-weight: 800;
+  font-variation-settings: var(--wide);
+  letter-spacing: -0.03em;
+  overflow-wrap: break-word;
   transition: color 160ms ease;
 }
 
@@ -223,17 +206,8 @@
   color: var(--ink-2);
 }
 
-.arrow {
-  display: inline-block;
-  transition: translate 200ms ease;
-}
-
 .nextLink:hover .nextTitle {
   color: var(--signal);
-}
-
-.nextLink:hover .arrow {
-  translate: 4px 0;
 }
 
 @media (max-width: 1100px) {

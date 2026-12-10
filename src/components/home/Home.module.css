@@ -1,285 +1,335 @@
-/* ---------- The opening: the name at full width, then the statement ---------- */
+/* ------------------------------------------------------------------ the entrance wall */
 
-.hero {
-  overflow-x: clip;
+.entrance {
+  background: var(--accent);
+  color: var(--accent-ink);
+  /* The header sits on plaster above; the wall fills the rest of the first screen. */
+  /* Short of the full screen by a strip, so room 1's plaster shows at the foot of the first view. */
+  min-height: calc(100svh - var(--header) - 72px);
   display: flex;
-  flex-direction: column;
-  min-height: calc(100svh - var(--header));
-  padding-top: 28px;
-  padding-bottom: 48px;
 }
 
-.name {
-  margin: auto 0 0 -0.06em;
-  padding-top: 40px;
-  font-family: var(--display);
-  font-size: clamp(104px, 25vw, 380px);
-  font-weight: 400;
-  line-height: 0.8;
-  letter-spacing: -0.055em;
-  font-variation-settings: "opsz" 72;
-}
-
-.foot {
+.entranceInner {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: 24px var(--gap);
-  align-items: end;
-  margin-top: 44px;
-  padding-top: 24px;
-  border-top: 1px solid var(--rule);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: auto 1fr;
+  gap: 48px var(--gap);
+  padding-top: clamp(40px, 7vh, 88px);
+  padding-bottom: 40px;
 }
 
-.statement {
+.titleBlock {
+  grid-column: 1 / span 8;
+  align-self: start;
+}
+
+/* The show title: wide black vinyl on the blue wall. */
+.show {
   margin: 0;
-  max-width: 24em;
+  color: var(--ink);
   font-family: var(--display);
-  font-size: clamp(24px, 2.5vw, 38px);
-  line-height: 1.15;
-  letter-spacing: -0.015em;
+  font-size: clamp(44px, 6.4vw, 96px);
+  font-weight: 800;
+  font-variation-settings: var(--wide);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 16px 28px;
-}
-
-.cta {
-  padding: 13px 22px;
-  border-radius: 999px;
-  background: var(--accent);
+.credit {
+  margin: 28px 0 0;
+  font-size: clamp(18px, 1.6vw, 22px);
+  font-weight: 600;
   color: var(--accent-ink);
-  font-size: 15px;
-  font-weight: 500;
-  text-decoration: none;
-  transition: background-color 160ms ease;
 }
 
-.cta:hover {
-  background: var(--ink);
-  color: var(--paper);
+.statementBlock {
+  grid-column: 1 / span 6;
+  grid-row: 2;
+  align-self: start;
+  margin-top: -16px;
 }
 
-.contact {
-  display: flex;
-  gap: 20px;
+.statement {
+  max-width: 54ch;
   margin: 0;
-  font-size: 15px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--accent-ink);
 }
 
-/* The statement arrives after the name; the name's own entrance is its screen warming up. */
-@media (prefers-reduced-motion: no-preference) {
-  .foot {
-    animation: fade 900ms var(--ease-out) 350ms both;
-  }
+.planBlock {
+  grid-column: 9 / span 4;
+  grid-row: 1;
+  align-self: start;
+  padding-top: 8px;
 }
 
-@keyframes fade {
-  from {
-    opacity: 0;
-  }
-}
-
-/* ---------- Figure 1: a full-width band ---------- */
-
-.band {
-  padding-block: clamp(72px, 9vw, 128px);
-  background: var(--surface-2);
-  border-block: 1px solid var(--rule);
-  scroll-margin-top: var(--header);
-}
-
-/* ---------- Sections ---------- */
-
-.section {
-  /* The dithered headings bleed sideways when they break up; the section edge clips them. */
-  overflow-x: clip;
-  padding-top: clamp(96px, 11vw, 160px);
-}
-
-.sectionHead {
+/* The plaque hangs bottom right, under the plan. */
+.plaque {
+  grid-column: 8 / -1;
+  grid-row: 2;
+  align-self: end;
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: 16px var(--gap);
+  justify-items: start;
+  gap: 14px;
+  padding-top: 20px;
+  border-top: 2px solid var(--ink);
+}
+
+.plaqueLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 56px;
+  padding: 0 28px;
+  background: var(--ink);
+  color: var(--accent-ink);
+  font-size: 19px;
+  font-weight: 700;
+  font-variation-settings: var(--semi);
+  text-decoration: none;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.plaqueLink:hover {
+  background: var(--accent-ink);
+  color: var(--ink);
+}
+
+.plaqueLink:focus-visible,
+.onBlue:focus-visible {
+  outline-color: var(--accent-ink);
+}
+
+.plaqueNote {
+  max-width: 52ch;
+  margin: 0;
+  font-size: 15.5px;
+  color: var(--accent-ink);
+}
+
+.onBlue {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+.onBlue:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* ------------------------------------------------------------------ the rooms */
+
+.room,
+.catalogue {
+  padding-block: clamp(80px, 12vw, 160px) 0;
+}
+
+.catalogue {
+  padding-bottom: 40px;
+}
+
+.room + .room {
+  margin-top: clamp(40px, 6vw, 80px);
+  border-top: 1px solid var(--rule);
+}
+
+.roomHead {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 8px var(--gap);
   align-items: end;
-  padding-bottom: 28px;
-  border-bottom: 1px solid var(--ink);
+  margin-bottom: clamp(48px, 6vw, 80px);
 }
 
-.heading {
+/* The room's number, as it is painted on the floor plan. */
+.roomNo {
+  grid-column: 1 / span 2;
   margin: 0;
   font-family: var(--display);
-  font-size: clamp(64px, 9vw, 136px);
-  font-weight: 400;
-  line-height: 0.85;
-  letter-spacing: -0.045em;
-}
-
-.sectionNote {
-  margin: 0;
-  max-width: 30em;
-  color: var(--ink-2);
-}
-
-/* ---------- Research: every registered experiment ---------- */
-
-.tally {
-  max-width: 22em;
-  margin: 48px 0 0;
-  font-family: var(--display);
-  font-size: clamp(32px, 3.6vw, 56px);
-  line-height: 1.05;
-  letter-spacing: -0.025em;
-}
-
-.tally span {
+  font-size: clamp(88px, 11vw, 168px);
+  font-weight: 800;
+  font-variation-settings: var(--wide);
+  line-height: 0.8;
+  letter-spacing: -0.04em;
   color: var(--accent);
 }
 
-.program {
-  margin-top: 56px;
-}
-
-/* One block per experiment. The phosphor field lights them by verdict; without it they are plain squares. */
-.wall {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 40px;
-}
-
-.wall > span {
-  width: 48px;
-  height: 48px;
-  border: 1px solid var(--rule);
-}
-
-.wall > [data-v="pos"] {
-  background: var(--ink);
-  border-color: var(--ink);
-}
-
-.wall > [data-v="half"] {
-  background: linear-gradient(135deg, var(--ink) 50%, transparent 50%);
-}
-
-.wall > [data-v="neg"] {
-  border-color: var(--accent);
-}
-
-.programName {
-  margin: 0 0 14px;
-  font-family: var(--mono);
-  font-size: var(--t-mono);
-  font-weight: 400;
-  color: var(--muted);
-}
-
-.cells {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(196px, 1fr));
-  gap: 1px;
+.roomName {
+  grid-column: 3 / span 5;
   margin: 0;
-  padding: 1px;
-  list-style: none;
-  background: var(--rule);
-}
-
-.cell {
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  gap: 10px;
-  height: 100%;
-  min-height: 128px;
-  padding: 16px;
-  background: var(--paper);
-  text-decoration: none;
-  transition: background-color 160ms ease;
-}
-
-.cell:hover {
-  background: var(--surface-2);
-}
-
-.cellTop {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.cell svg {
-  width: 14px;
-  height: 14px;
-}
-
-.cell[data-shape="pos"] svg {
-  color: var(--plot-pass);
-}
-
-.cell[data-shape="neg"] svg {
-  color: var(--plot-refute);
-}
-
-.cell[data-shape="half"] svg {
-  color: var(--plot-mixed);
-}
-
-.cell[data-shape="open"] svg,
-.cell[data-shape="struck"] svg {
-  color: var(--plot-grey);
-}
-
-.cellId {
-  font-family: var(--mono);
-  font-size: 12.5px;
-  color: var(--muted);
-}
-
-.cellTitle {
   font-family: var(--display);
-  font-size: 20px;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
+  font-size: var(--t-section);
+  font-weight: 800;
+  font-variation-settings: var(--wide);
+  line-height: 0.95;
+  letter-spacing: -0.025em;
 }
 
+.catalogue .roomName {
+  grid-column: 1 / span 6;
+}
 
+.roomText {
+  grid-column: 8 / span 5;
+  max-width: 46ch;
+  margin: 0;
+  font-size: 16.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
 
-@media (max-width: 720px) {
-  .hero {
-    min-height: 0;
-    padding-top: 18px;
-    padding-bottom: 24px;
+.objects {
+  display: grid;
+  gap: clamp(64px, 8vw, 112px);
+}
+
+.hung {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 56px var(--gap);
+  margin: clamp(64px, 8vw, 112px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.objects + .hung {
+  padding-top: 40px;
+  border-top: 1px solid var(--rule);
+}
+
+/* ------------------------------------------------------------------ specimens */
+
+.specimens {
+  margin-top: clamp(72px, 9vw, 128px);
+}
+
+.specimensTitle {
+  margin: 0;
+  font-family: var(--display);
+  font-size: var(--t-title);
+  font-weight: 700;
+  font-variation-settings: var(--semi);
+  line-height: 1.1;
+}
+
+.specimensText {
+  max-width: 60ch;
+  margin: 12px 0 32px;
+  font-size: 16px;
+  color: var(--ink-2);
+}
+
+/* ------------------------------------------------------------------ the catalogue (writing) */
+
+.essays {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--ink);
+}
+
+.essays li {
+  border-bottom: 1px solid var(--rule);
+}
+
+.essay {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 24px;
+  align-items: baseline;
+  padding: 18px 0;
+  text-decoration: none;
+}
+
+.essayTitle {
+  font-size: clamp(18px, 1.7vw, 22px);
+  font-weight: 600;
+  line-height: 1.3;
+  transition: color 160ms ease;
+}
+
+.essay:hover .essayTitle {
+  color: var(--accent);
+}
+
+.essayMeta {
+  font-size: 14px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------------ smaller screens */
+
+@media (max-width: 1100px) {
+  .entranceInner {
+    grid-template-rows: none;
   }
-  .name {
+  .titleBlock,
+  .statementBlock,
+  .plaque {
+    grid-column: 1 / -1;
+    grid-row: auto;
     margin-top: 0;
-    padding-top: 28px;
   }
-  .foot,
-  .sectionHead {
-    grid-template-columns: minmax(0, 1fr);
+  .planBlock {
+    grid-column: 1 / span 7;
+    grid-row: auto;
+    padding-top: 0;
   }
-  .foot {
-    margin-top: 24px;
-  }
-  .actions {
-    justify-content: flex-start;
-  }
-  .wall > span {
-    width: 32px;
-    height: 32px;
-  }
-  .cells {
+  .hung {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .cell {
-    min-height: 128px;
-    padding: 12px;
+}
+
+@media (max-width: 720px) {
+  .entrance {
+    min-height: 0;
   }
-  .cellTitle {
-    font-size: 17px;
+  .entranceInner {
+    gap: 32px var(--gap);
+    padding-top: 36px;
+  }
+  .planBlock {
+    grid-column: 1 / -1;
+  }
+  /* On a phone the way to write comes straight after the title; the statement and plan follow. */
+  .plaque {
+    order: -1;
+    grid-row: 2;
+    padding-top: 0;
+    border-top: 0;
+  }
+  .titleBlock {
+    grid-row: 1;
+  }
+  .statement {
+    font-size: 16px;
+  }
+  .plaqueLink {
+    width: 100%;
+    justify-content: center;
+  }
+  .roomHead {
+    grid-template-columns: 1fr;
+  }
+  .roomNo,
+  .roomName,
+  .catalogue .roomName,
+  .roomText {
+    grid-column: 1;
+  }
+  .roomNo {
+    font-size: 88px;
+  }
+  .hung {
+    grid-template-columns: 1fr;
+  }
+  .essay {
+    grid-template-columns: 1fr;
   }
 }

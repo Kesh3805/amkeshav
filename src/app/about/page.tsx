@@ -6,12 +6,12 @@ import s from "./about.module.css";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Keshav is a software engineer at jpteam / C1X Inc. and a co-maintainer at Ostrium Labs.",
+  description: "Keshav is a software engineer at C1X Inc. (jpteam) and a co-maintainer at Ostrium Labs.",
 };
 
 const timeline = [
-  { when: "May 2026 — now", what: "Software Engineer, jpteam / C1X Inc.", note: "Full-time" },
-  { when: "Aug 2025 — Apr 2026", what: "Software Engineering Intern, jpteam / C1X Inc.", note: "Internship" },
+  { when: "May 2026 — now", what: "Software Engineer, C1X Inc. (jpteam)", note: "Full-time" },
+  { when: "Aug 2025 — Apr 2026", what: "Software Engineering Intern, C1X Inc. (jpteam)", note: "Internship" },
 ];
 
 const stack = [
@@ -30,7 +30,7 @@ export default function AboutPage() {
     <>
       <PageHead title="About">
         <p>
-          I&apos;m Keshav. I build production backends at jpteam / C1X Inc., and on my own time I build and test things
+          I&apos;m Keshav. I build production backends at C1X Inc. (jpteam), and on my own time I build and test things
           whose answers I don&apos;t know yet.
         </p>
       </PageHead>

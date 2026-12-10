@@ -81,7 +81,8 @@
   font-family: var(--display);
   font-size: 26px;
   line-height: 1.12;
-  font-weight: 400;
+  font-weight: 700;
+  font-variation-settings: var(--semi);
   letter-spacing: -0.015em;
 }
 
@@ -104,7 +105,7 @@
   line-height: 1.25;
 }
 .keySub {
-  font-size: 10.5px;
+  font-size: 12.5px;
   text-transform: none;
   color: var(--muted);
 }
@@ -156,7 +157,7 @@
 }
 .ci {
   display: block;
-  font-size: 10.5px;
+  font-size: 12.5px;
   color: var(--muted);
 }
 
@@ -175,7 +176,7 @@
   top: 3px;
   translate: -50% 0;
   font-family: var(--note);
-  font-size: 10.5px;
+  font-size: 12.5px;
   color: var(--muted);
   white-space: nowrap;
 }
@@ -195,7 +196,7 @@
 }
 .basis {
   font-family: var(--note);
-  font-size: 11px;
+  font-size: 12.5px;
   color: var(--ink);
 }
 
@@ -302,7 +303,7 @@
   display: block;
   margin-top: 2px;
   font-family: var(--note);
-  font-size: 11px;
+  font-size: 12.5px;
   color: var(--muted);
 }
 .event {
@@ -310,7 +311,7 @@
 }
 .nodeAccent {
   border-color: var(--accent);
-  box-shadow: inset 3px 0 0 var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
 }
 
 .fork {
@@ -419,7 +420,7 @@
 
 .when {
   font-family: var(--note);
-  font-size: 11.5px;
+  font-size: 12.5px;
   color: var(--muted);
 }
 .what {
