@@ -1,21 +1,26 @@
 import Link from "next/link";
-import { nav } from "@/lib/site";
+import { YouAreHere } from "@/components/exhibition/FloorPlan";
+import { nav, site } from "@/lib/site";
 import { NavLinks } from "./NavLinks";
-import { ThemeToggle } from "./ThemeToggle";
 import s from "./Header.module.css";
 
-/* The folio's standard header (docs/homepage/BRIEF.md §G): the name, four sections, the theme. */
+/* The exhibition's standard header: the name, the four rooms, and the one thing the site asks for. */
 export function Header() {
   return (
     <header className={s.header} data-header>
       <div className={`wrap ${s.inner}`}>
-        <Link href="/" className={s.mark}>
-          Keshav
-        </Link>
+        <div className={s.start}>
+          <Link href="/" className={s.mark}>
+            Keshav
+          </Link>
+          <YouAreHere />
+        </div>
         <nav aria-label="Primary" className={s.nav}>
           <NavLinks items={nav} />
-          <ThemeToggle />
         </nav>
+        <a href={`mailto:${site.email}`} className={s.write}>
+          Write to me
+        </a>
       </div>
     </header>
   );

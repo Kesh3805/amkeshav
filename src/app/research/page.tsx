@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHead } from "@/components/chrome/PageHead";
-import { VerdictMark, verdictWord } from "@/components/figures/Status";
+import { OpenOnHash } from "@/components/exhibition/OpenOnHash";
+import { stateOf, tallyOf } from "@/components/exhibition/Specimens";
+import { VerdictMark } from "@/components/figures/Status";
 import { experimentAnchor, getPrograms } from "@/lib/content";
-import type { Experiment, Verdict } from "@/lib/schema";
+import type { Experiment } from "@/lib/schema";
 import s from "./research.module.css";
 
 export const metadata: Metadata = {
@@ -36,22 +38,27 @@ function Interval({ e }: { e: Experiment }) {
 
 export default function ResearchPage() {
   const programs = getPrograms();
-  const all = programs.flatMap((p) => p.experiments);
-  const tally = all.reduce<Record<string, number>>((a, e) => ((a[e.verdict] = (a[e.verdict] ?? 0) + 1), a), {});
+  const tally = tallyOf(programs);
 
   return (
     <>
-      <PageHead title="Research" note={`${all.length} registered experiments in two programs`}>
+      <PageHead title="Research" note={`${tally.total} registered experiments in two programs: ${tally.held} held, ${tally.failed} failed, ${tally.open} open`}>
         <p>
-          Two programs. I write down what an experiment is supposed to show before it runs, and the result stays here
-          whichever way it goes.
+          I write down what an experiment is supposed to show before it runs, and the result stays here whichever way
+          it goes. Each record opens to its question, setup, baseline, result and limits.
         </p>
-        <p>
-          {Object.entries(tally)
-            .map(([k, n]) => `${n} ${verdictWord[k as Verdict].toLowerCase()}`)
-            .join(", ")}
-        </p>
+        <p>Open means the result was mixed or inconclusive, the run has not been made, or a later experiment replaced it.</p>
       </PageHead>
+
+      <nav className={`wrap ${s.jump}`} aria-label="Programs">
+        {programs.map((p) => (
+          <a key={p.slug} href={`#${p.slug}`} className={s.jumpLink}>
+            <span className={s.jumpName}>{p.title}</span>
+            <span className={s.jumpCount}>{p.experiments.length} experiments</span>
+          </a>
+        ))}
+      </nav>
+      <OpenOnHash />
 
       {programs.map((p) => (
         <section key={p.slug} id={p.slug} className={`wrap ${s.program}`} aria-labelledby={`${p.slug}-t`}>
@@ -84,30 +91,34 @@ export default function ResearchPage() {
           <ol className={s.ledger}>
             {p.experiments.map((e) => (
               <li key={e.id} id={experimentAnchor(p.slug, e.id)} className={s.exp} data-verdict={e.verdict}>
-                <div className={s.expHead}>
-                  <span className={s.expId}>{e.id}</span>
-                  <VerdictMark verdict={e.verdict} />
-                  {e.date && <span className={s.date}>{e.date}</span>}
-                </div>
-                <h3 className={s.expTitle}>{e.title}</h3>
-                <dl className={s.fields}>
-                  <dt>Question</dt>
-                  <dd>{e.hypothesis}</dd>
-                  <dt>Setup</dt>
-                  <dd>{e.setup}</dd>
-                  <dt>Against</dt>
-                  <dd>{e.baseline}</dd>
-                  <dt>Result</dt>
-                  <dd className={s.result}>{e.result}</dd>
-                  {e.limitations && e.limitations !== "—" && (
-                    <>
-                      <dt>Limits</dt>
-                      <dd>{e.limitations}</dd>
-                    </>
-                  )}
-                </dl>
-                <Interval e={e} />
-                <span className={s.source}>{e.source}</span>
+                <details className={s.record}>
+                  <summary className={s.expHead}>
+                    <span className={s.expId}>{e.id}</span>
+                    <h3 className={s.expTitle}>{e.title}</h3>
+                    <span className={s.expState} data-state={stateOf(e.verdict)}>
+                      <VerdictMark verdict={e.verdict} />
+                    </span>
+                    {e.date && <span className={s.date}>{e.date}</span>}
+                  </summary>
+                  <dl className={s.fields}>
+                    <dt>Question</dt>
+                    <dd>{e.hypothesis}</dd>
+                    <dt>Setup</dt>
+                    <dd>{e.setup}</dd>
+                    <dt>Against</dt>
+                    <dd>{e.baseline}</dd>
+                    <dt>Result</dt>
+                    <dd className={s.result}>{e.result}</dd>
+                    {e.limitations && e.limitations !== "—" && (
+                      <>
+                        <dt>Limits</dt>
+                        <dd>{e.limitations}</dd>
+                      </>
+                    )}
+                  </dl>
+                  <Interval e={e} />
+                  <span className={s.source}>{e.source}</span>
+                </details>
               </li>
             ))}
           </ol>

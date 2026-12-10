@@ -1,0 +1,103 @@
+.wrap {
+  display: grid;
+  gap: 36px;
+}
+
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.key li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.programName {
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(188px, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.specimen {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto 1fr;
+  gap: 6px 10px;
+  height: 100%;
+  min-height: 112px;
+  padding: 14px 14px 16px;
+  background: var(--plinth);
+  text-decoration: none;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+.specimen svg {
+  align-self: center;
+}
+
+.specimen[data-state="failed"] {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.specimen[data-state="open"] {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+
+.specimen:hover,
+.specimen:focus-visible {
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: none;
+}
+
+.id {
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.title {
+  grid-column: 1 / -1;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+/* Glyphs take the colour of the text they sit with. */
+.specimen :global(svg),
+.key :global(svg) {
+  color: inherit;
+}
+
+@media (max-width: 720px) {
+  .row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .specimen {
+    min-height: 0;
+    padding: 12px;
+  }
+  .title {
+    font-size: 13.5px;
+  }
+}

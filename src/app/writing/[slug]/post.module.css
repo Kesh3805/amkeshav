@@ -18,7 +18,8 @@
   font-family: var(--display);
   font-size: clamp(44px, 6vw, 92px);
   line-height: 0.98;
-  font-weight: 400;
+  font-weight: 700;
+  font-variation-settings: var(--semi);
   letter-spacing: -0.035em;
   text-wrap: balance;
 }

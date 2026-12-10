@@ -1,42 +1,40 @@
-import { site } from "@/lib/site";
+import Link from "next/link";
+import { nav, site } from "@/lib/site";
 import s from "./Footer.module.css";
 
-// The footer's scene: an archive of drawers running to one light, drawn by the phosphor field as a halftone.
-const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-const archive = `${base}/field/archive.jpg`;
-
-/* The sign-off: the address set large, because writing to me is the one thing this site asks for. */
+/* The exit wall: blue again, like the entrance, with the one thing this site asks for set large. */
 export function Footer() {
   return (
     <footer id="site-footer" className={s.footer}>
       <div className={`wrap ${s.inner}`}>
-      <p className={s.ask}>Write to me</p>
-      <a href={`mailto:${site.email}`} className={s.email}>
-        {site.email}
-      </a>
-      <div className={s.row}>
-        <ul className={s.contact}>
-          <li>
-            <a href={site.github} className="link">
-              GitHub
-            </a>
-          </li>
-          <li>
-            <a href={site.linkedin} className="link">
-              LinkedIn
-            </a>
-          </li>
-        </ul>
-        <p className={s.colophon}>Keshav, 2026. Set in Newsreader, IBM Plex Sans and JetBrains Mono. No cookies, no analytics.</p>
-      </div>
-      <div className={s.scene} data-field="scene" data-src={archive} aria-hidden="true">
-        {/* A decorative picture for the no-WebGL fallback; the static export serves it as is. */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className={s.picture} src={archive} alt="" loading="lazy" decoding="async" />
-        <p className={s.mark} data-field-text>
-          KESHAV
+        <a href={`mailto:${site.email}`} className={s.email}>
+          Write to Keshav
+        </a>
+        <p className={s.address}>
+          {site.email}. For a system that has to be right, or an experiment worth running.
         </p>
-      </div>
+        <div className={s.row}>
+          <ul className={s.contact}>
+            <li>
+              <a href={site.github} className={s.link}>
+                GitHub
+              </a>
+            </li>
+            <li>
+              <a href={site.linkedin} className={s.link}>
+                LinkedIn
+              </a>
+            </li>
+            {nav.map((n) => (
+              <li key={n.href}>
+                <Link href={`${n.href}/`} className={s.link}>
+                  {n.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className={s.colophon}>Keshav, 2026. Set in Archivo. Every drawing is made from published figures. No cookies, no analytics.</p>
+        </div>
       </div>
     </footer>
   );

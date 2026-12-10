@@ -1,100 +1,84 @@
 .footer {
-  margin-top: 160px;
-  padding-top: 64px;
-  padding-bottom: 32px;
-  border-top: 1px solid var(--rule);
+  margin-top: clamp(96px, 12vw, 160px);
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 
 .inner {
-  container-type: inline-size;
+  padding-top: clamp(64px, 9vw, 120px);
+  padding-bottom: 32px;
 }
 
-.ask {
-  margin: 0;
-  font-family: var(--mono);
-  font-size: var(--t-mono);
-  color: var(--muted);
-}
-
+/* The ask, in the same wide black vinyl as the show title on the entrance wall. */
 .email {
   display: inline-block;
-  margin-top: 10px;
+  color: var(--ink);
   font-family: var(--display);
-  font-size: clamp(30px, 6.2vw, 92px);
-  line-height: 1.02;
+  font-size: clamp(44px, 7vw, 104px);
+  font-weight: 800;
+  font-variation-settings: var(--wide);
+  line-height: 0.98;
   letter-spacing: -0.03em;
-  text-decoration: none;
-  overflow-wrap: anywhere;
-  transition: color 200ms ease;
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.12em;
+  text-decoration-color: transparent;
+  transition: text-decoration-color 240ms var(--ease-out);
 }
 
-.email:hover {
-  color: var(--accent);
+.email:hover,
+.email:focus-visible {
+  text-decoration-color: currentColor;
+}
+
+.email:focus-visible,
+.link:focus-visible {
+  outline-color: var(--accent-ink);
+}
+
+.address {
+  margin: 16px 0 0;
+  font-size: 17px;
 }
 
 .row {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  gap: 12px 32px;
-  margin-top: 56px;
+  gap: 16px 32px;
+  margin-top: clamp(64px, 8vw, 112px);
+  padding-top: 20px;
+  border-top: 2px solid var(--ink);
 }
 
 .contact {
   display: flex;
-  gap: 24px;
-  margin: 0;
+  flex-wrap: wrap;
+  gap: 0 4px;
+  margin: 0 0 0 -12px;
   padding: 0;
   list-style: none;
 }
 
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  color: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
 .colophon {
   margin: 0;
-  font-family: var(--mono);
-  font-size: 12px;
-  color: var(--muted);
-}
-
-/* The scene the field condenses into at the end of every page: the archive, with the wordmark set into it. */
-.scene {
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  aspect-ratio: 21 / 9;
-  margin-top: 72px;
-  overflow: hidden;
-}
-
-.picture {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.mark {
-  position: relative;
-  margin: 0 0 0 -0.04em;
-  font-family: var(--mono);
-  font-size: 30cqi;
-  font-weight: 700;
-  line-height: 0.78;
-  letter-spacing: -0.06em;
-  white-space: nowrap;
-  color: var(--ink);
-  user-select: none;
-}
-
-@media (max-width: 720px) {
-  .scene {
-    aspect-ratio: 4 / 3;
-  }
-  .footer {
-    margin-top: 96px;
-  }
-  .row {
-    margin-top: 36px;
-  }
+  font-size: 14px;
+  color: var(--on-accent-2);
 }

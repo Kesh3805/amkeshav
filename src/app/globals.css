@@ -1,56 +1,62 @@
 @import "tailwindcss";
 
 /*
-  A field report (the redesign of 8 Dec 2026). Dark by default, with a matching light theme. Newsreader at display
-  sizes carries the voice: the name, project names, figure numbers. IBM Plex Sans is the reading face; JetBrains Mono
-  is for document metadata and data only. One signal colour, used for what changed. The centrepiece is a working
-  instrument: Figure 1 replays a real Cognitive Substrate trace.
+  The exhibition (the redesign of 10 Dec 2026). The site is a show of working systems: plaster walls, black vinyl
+  lettering, one exhibition blue that drenches the entrance and exit walls, grey plinths under the objects. One
+  type family, Archivo: its wide cut is the vinyl, its normal cut sets labels and reading. Monospace is for code only.
 
-  Semantic tokens. Components should reach for these; the older names below are aliases kept so nothing breaks.
-    --surface / --surface-2   ground, and a raised panel for figures
-    --ink / --ink-2 / --muted text: primary, secondary, metadata
+  Semantic tokens. Components reach for these; the older names are aliases kept so nothing breaks.
+    --surface / --surface-2   the plaster wall, and a recessed panel
+    --plinth                   the grey block an object stands on
+    --ink / --ink-2 / --muted text: primary, secondary, label metadata
     --rule                     hairlines
-    --accent / --accent-ink    the signal colour, and text set on it
-    --status-pos / -neg / -open  verdict text; every status also has a word and a shape
+    --accent / --accent-ink    exhibition blue, and the plaster lettering set on it
+    --on-accent-2              secondary lettering on the blue wall
+    --status-pos / -neg / -open  verdicts: held, failed, open (every state also has a word)
     --plot-*                   series colours inside figures
 */
 
 :root {
-  --surface: #f3f2ee;
-  --surface-2: #e9e7e1;
-  --ink: #121211;
-  --ink-rgb: 18, 18, 17;
-  --accent-rgb: 200, 57, 26;
-  --ink-2: #3a3936;
-  --muted: #5f5d58;
-  --rule: #cfccc4;
-  --accent: #c8391a;
-  --accent-ink: #ffffff;
-  --status-pos: #1f7a3d;
-  --status-neg: #b62a16;
+  --surface: #eeefec;
+  --surface-2: #e3e4e0;
+  --plinth: #d4d5d0;
+  --ink: #000000;
+  --ink-rgb: 0, 0, 0;
+  --accent-rgb: 58, 82, 238;
+  --ink-2: #2a2b29;
+  --muted: #5c5e59;
+  --rule: #c6c7c2;
+  --accent: #3a52ee;
+  --accent-ink: #eeefec;
+  --on-accent-2: var(--accent-ink);
+  --status-pos: #1f6b37;
+  --status-neg: #b3261e;
   --status-open: var(--muted);
 
-  --plot-support: #2f6fd6;
-  --plot-refute: #d8401e;
-  --plot-pass: #1f9a4c;
-  --plot-mixed: #c77a0a;
-  --plot-grey: #8a8780;
+  --plot-support: #3a52ee;
+  --plot-refute: #c8321c;
+  --plot-pass: #1f7a3d;
+  --plot-mixed: #a86400;
+  --plot-grey: #8a8b86;
 
   --paper: var(--surface);
   --paper-2: var(--surface-2);
   --ink-3: var(--muted);
   --signal: var(--accent);
   --signal-ink: var(--accent-ink);
-  --plate: var(--surface-2);
+  --plate: var(--surface);
   --plate-ink: var(--ink);
   --plate-dim: var(--muted);
 
-  --display: var(--font-newsreader), "Newsreader", Georgia, serif;
-  --sans: var(--font-plex), "IBM Plex Sans", system-ui, sans-serif;
+  --display: var(--font-archivo), "Archivo", system-ui, sans-serif;
+  --sans: var(--font-archivo), "Archivo", system-ui, sans-serif;
   --mono: var(--font-jetbrains), ui-monospace, monospace;
   --serif: var(--display);
-  /* Metadata and figure annotation. */
-  --note: var(--mono);
+  /* Labels and figure annotation: the wall-label voice, not a monospace costume. */
+  --note: var(--sans);
+  /* The vinyl: Archivo at its widest. */
+  --wide: "wdth" 125;
+  --semi: "wdth" 112;
 
   --max: 1360px;
   --margin: 48px;
@@ -58,7 +64,7 @@
   --gutter: var(--margin);
   --measure: 38rem;
   --header: 64px;
-  --ease-out: cubic-bezier(0.2, 0.6, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-press: cubic-bezier(0.4, 0, 0.2, 1);
 
   --unfold: 760ms;
@@ -66,15 +72,15 @@
   --unfold-step: 110ms;
 
   --t-hero: 76px;
-  --t-section: 44px;
-  --t-title: 30px;
+  --t-section: 56px;
+  --t-title: 28px;
   --t-lead: 21px;
   --t-body: 17px;
   --t-small: 15px;
-  --t-mono: 12.5px;
+  --t-mono: 13px;
 
   --step--2: var(--t-mono);
-  --step--1: 13.5px;
+  --step--1: 14px;
   --step-0: var(--t-body);
   --step-1: 19px;
   --step-2: var(--t-title);
@@ -84,34 +90,12 @@
   color-scheme: light;
 }
 
-:root[data-theme="dark"] {
-  --surface: #0f0f0e;
-  --surface-2: #191917;
-  --ink: #f0ece3;
-  --ink-rgb: 240, 236, 227;
-  --accent-rgb: 255, 106, 61;
-  --ink-2: #c9c4b9;
-  --muted: #949087;
-  --rule: #2d2c29;
-  --accent: #ff6a3d;
-  --accent-ink: #0f0f0e;
-  --status-pos: #67d58f;
-  --status-neg: #ff7a5c;
-
-  --plot-support: #6ea8ff;
-  --plot-refute: #ff6a3d;
-  --plot-pass: #5fd08a;
-  --plot-mixed: #f2b544;
-  --plot-grey: #85827b;
-  color-scheme: dark;
-}
-
 @media (max-width: 1100px) {
   :root {
     --margin: 32px;
     --gap: 20px;
     --t-hero: 60px;
-    --t-section: 38px;
+    --t-section: 44px;
   }
 }
 
@@ -119,14 +103,14 @@
   :root {
     --margin: 20px;
     --gap: 14px;
-    --header: 56px;
+    --header: 100px;
     --t-hero: 44px;
-    --t-section: 32px;
-    --t-title: 24px;
+    --t-section: 34px;
+    --t-title: 23px;
     --t-lead: 18px;
     --t-body: 16px;
     --t-small: 14.5px;
-    --t-mono: 12px;
+    --t-mono: 12.5px;
     --step--1: 13px;
     --step-1: 17px;
   }
@@ -198,18 +182,22 @@ pre {
 
 /* ---------------------------------------------------------------- shared folio pieces */
 
+/* Pretty wrapping on the site's own text. Not on body: the chamber prototype lays out so much text that
+   pretty wrapping there stalls the page (and its accessibility scan) for tens of seconds. */
 .wrap {
+  text-wrap: pretty;
   width: 100%;
   max-width: calc(var(--max) + 2 * var(--margin));
   margin-inline: auto;
   padding-inline: var(--margin);
 }
 
-/* Metadata: dates, kinds, states. Mono, small, in sentence case. */
+/* Label metadata: lender, date, medium. The wall-label voice: small, medium weight, sentence case. */
 .label {
   margin: 0;
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: var(--t-mono);
+  font-weight: 500;
   line-height: 1.45;
   color: var(--ink-3);
 }
@@ -257,8 +245,9 @@ figcaption {
   margin: 0;
   font-family: var(--display);
   font-size: var(--t-section);
-  line-height: 1.05;
-  font-weight: 400;
+  font-variation-settings: var(--wide);
+  line-height: 1;
+  font-weight: 700;
   letter-spacing: -0.02em;
 }
 
@@ -334,30 +323,9 @@ figcaption {
   }
 }
 
-/* The phosphor field draws marked text itself once it is running; the DOM copy stays for reading and search. */
-:root[data-field="on"] [data-field-text],
-:root[data-field="on"] [data-field="name"],
-:root[data-field="on"] [data-field="mark"] {
-  color: transparent;
-}
-:root[data-field="on"] [data-field="wall"] > * {
-  background: transparent;
-  border-color: transparent;
-}
-
-/* A scene (a project's plate, the footer's archive) is a picture the field first draws in dots. Without the field
-   it shows as it is; with it, it fades in sharp as the field's --resolve rises. Light theme prints plates as ink. */
-[data-field="scene"] img {
-  transition: filter 600ms ease;
-}
-:root[data-field="on"] [data-field="scene"] img {
-  opacity: var(--resolve, 0);
-  filter: blur(calc((1 - var(--resolve, 0)) * 10px));
-}
-:root[data-theme="light"] [data-field="scene"] img {
-  filter: invert(1);
-  mix-blend-mode: multiply;
-}
-:root[data-theme="light"][data-field="on"] [data-field="scene"] img {
-  filter: invert(1) blur(calc((1 - var(--resolve, 0)) * 10px));
+/* The browser's own surfaces carry the exhibition too. */
+html {
+  scrollbar-color: var(--plinth) var(--surface);
+  accent-color: var(--accent);
+  caret-color: var(--accent);
 }

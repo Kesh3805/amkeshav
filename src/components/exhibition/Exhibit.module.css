@@ -1,0 +1,234 @@
+/* ------------------------------------------------------------------ an object and its plinth */
+
+.exhibit {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  gap: 0 var(--gap);
+  align-items: end;
+}
+
+/* The object column: never wider than its grid track, whatever the drawing inside. */
+.object {
+  min-width: 0;
+}
+
+.plinth {
+  position: relative;
+  /* Drawings are printed straight onto the plinth. */
+  --plate: var(--plinth);
+  background: var(--plinth);
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.drawing {
+  position: absolute;
+  inset: 0;
+}
+
+.scrollHint {
+  display: none;
+}
+
+.plinth:focus-visible {
+  outline-offset: 4px;
+}
+
+/* ------------------------------------------------------------------ the wall label */
+
+.label {
+  max-width: 34ch;
+  padding-bottom: 4px;
+}
+
+/* The catalogue number leads the lender line, as on a museum label. */
+.no {
+  margin-right: 0.9em;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--display);
+  font-size: var(--t-title);
+  font-weight: 700;
+  font-variation-settings: var(--semi);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.titleLink {
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 2px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 320ms var(--ease-out);
+}
+
+.titleLink:hover,
+.titleLink:focus-visible {
+  background-size: 100% 2px;
+}
+
+/* The whole label answers the link, the way a label is read as one object. */
+.titleLink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.exhibit,
+.hung {
+  position: relative;
+}
+
+.lender {
+  margin: 10px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.medium {
+  margin: 2px 0 0;
+  font-size: 14px;
+  font-style: italic;
+  color: var(--ink-2);
+}
+
+.role {
+  margin: 14px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.text {
+  margin: 10px 0 0;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.figure {
+  display: grid;
+  gap: 2px;
+  margin: 20px 0 0;
+  padding-top: 12px;
+  border-top: 2px solid var(--ink);
+}
+
+.figureValue {
+  font-family: var(--display);
+  font-size: 26px;
+  font-weight: 700;
+  font-variation-settings: var(--semi);
+  font-variant-numeric: tabular-nums lining-nums;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.figureLabel {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* A hung work: a short plinth with its one figure, the label beneath. */
+.hung .label {
+  max-width: none;
+  margin-top: 20px;
+}
+
+.block {
+  display: flex;
+  align-items: flex-end;
+  aspect-ratio: 16 / 7;
+  padding: 20px;
+  background: var(--plinth);
+}
+
+.blockFigure {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+
+.blockValue {
+  font-family: var(--display);
+  font-size: clamp(30px, 3vw, 44px);
+  font-weight: 800;
+  font-variation-settings: var(--wide);
+  font-variant-numeric: tabular-nums lining-nums;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.blockLabel {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+/* ------------------------------------------------------------------ lighting
+
+   The motion grammar is light. A plinth sits in shadow until a visitor stands in front of it: when its exhibit
+   reaches the middle of the view, or is hovered or focused, the light comes up on the object. Nothing moves, and
+   the label is always at full contrast. Without JavaScript or with reduced motion, every plinth is lit. */
+
+.plinth::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(120% 90% at 50% 0%, transparent 40%, rgba(0, 0, 0, 0.1));
+  opacity: 0;
+  transition: opacity 700ms var(--ease-out);
+}
+
+:global(.js) [data-exhibit][data-dim] .plinth::after {
+  opacity: 1;
+  background: rgba(20, 22, 30, 0.16);
+}
+
+:global(.js) [data-exhibit][data-dim]:hover .plinth::after,
+:global(.js) [data-exhibit][data-dim]:focus-within .plinth::after {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(.js) [data-exhibit][data-dim] .plinth::after {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .exhibit {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  /* A drawing keeps a legible size on a phone and scrolls sideways inside its plinth. */
+  .plinth {
+    aspect-ratio: auto;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+  .drawing {
+    position: relative;
+    width: 760px;
+    aspect-ratio: 16 / 10;
+  }
+  /* The drawing runs on past the edge: the plinth fades at the right, and a line says it scrolls. */
+  .plinth {
+    mask-image: linear-gradient(to right, #000 82%, transparent);
+  }
+  .scrollHint {
+    display: block;
+    margin: 10px 0 0;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .label {
+    max-width: 60ch;
+  }
+}

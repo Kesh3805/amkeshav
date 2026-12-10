@@ -1,0 +1,301 @@
+---
+name: Keshav
+description: An exhibition of working systems on plaster walls, lettered in black vinyl, entered and left through one blue wall.
+colors:
+  exhibition-blue: "#3a52ee"
+  plaster: "#eeefec"
+  plaster-recess: "#e3e4e0"
+  plinth: "#d4d5d0"
+  vinyl: "#000000"
+  ink-secondary: "#2a2b29"
+  label-grey: "#5c5e59"
+  hairline: "#c6c7c2"
+  held-green: "#1f6b37"
+  failed-red: "#b3261e"
+  plot-refute: "#c8321c"
+  plot-pass: "#1f7a3d"
+  plot-mixed: "#a86400"
+  plot-grey: "#8a8b86"
+typography:
+  display:
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "clamp(44px, 6.4vw, 96px)"
+    fontWeight: 800
+    lineHeight: 0.98
+    letterSpacing: "-0.03em"
+    fontVariation: "'wdth' 125"
+  headline:
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "56px"
+    fontWeight: 800
+    lineHeight: 0.95
+    letterSpacing: "-0.025em"
+    fontVariation: "'wdth' 125"
+  title:
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "28px"
+    fontWeight: 700
+    lineHeight: 1.08
+    letterSpacing: "-0.015em"
+    fontVariation: "'wdth' 112"
+  figure:
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "26px"
+    fontWeight: 700
+    lineHeight: 1.1
+    letterSpacing: "-0.01em"
+    fontVariation: "'wdth' 112"
+    fontFeature: "'tnum', 'lnum'"
+  lead:
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "21px"
+    fontWeight: 400
+    lineHeight: 1.5
+  body:
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "17px"
+    fontWeight: 400
+    lineHeight: 1.6
+  lender:
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "15px"
+    fontWeight: 600
+    lineHeight: 1.45
+  label:
+    fontFamily: "Archivo, system-ui, sans-serif"
+    fontSize: "13px"
+    fontWeight: 500
+    lineHeight: 1.45
+  code:
+    fontFamily: "JetBrains Mono, ui-monospace, monospace"
+    fontSize: "0.84em"
+    fontWeight: 400
+    lineHeight: 1.5
+rounded:
+  none: "0px"
+spacing:
+  gap-phone: "14px"
+  gap-tablet: "20px"
+  gap: "24px"
+  margin-phone: "20px"
+  margin-tablet: "32px"
+  margin: "48px"
+  header: "64px"
+  measure: "38rem"
+  max: "1360px"
+components:
+  entrance-wall:
+    backgroundColor: "{colors.exhibition-blue}"
+    textColor: "{colors.vinyl}"
+  plaque-button:
+    backgroundColor: "{colors.vinyl}"
+    textColor: "{colors.plaster}"
+    rounded: "{rounded.none}"
+    padding: "0 28px"
+    height: "56px"
+  plaque-button-hover:
+    backgroundColor: "{colors.plaster}"
+    textColor: "{colors.vinyl}"
+  header-write:
+    backgroundColor: "{colors.exhibition-blue}"
+    textColor: "{colors.plaster}"
+    rounded: "{rounded.none}"
+    padding: "0 16px"
+    height: "40px"
+  header-write-hover:
+    backgroundColor: "{colors.vinyl}"
+    textColor: "{colors.plaster}"
+  nav-link:
+    textColor: "{colors.ink-secondary}"
+    padding: "0 14px"
+    height: "44px"
+  nav-link-current:
+    textColor: "{colors.vinyl}"
+  plinth:
+    backgroundColor: "{colors.plinth}"
+    rounded: "{rounded.none}"
+  hung-block:
+    backgroundColor: "{colors.plinth}"
+    rounded: "{rounded.none}"
+    padding: "20px"
+  specimen-held:
+    backgroundColor: "{colors.plinth}"
+    textColor: "{colors.vinyl}"
+    padding: "14px 14px 16px"
+  specimen-failed:
+    backgroundColor: "{colors.vinyl}"
+    textColor: "{colors.plaster}"
+    padding: "14px 14px 16px"
+  specimen-open:
+    textColor: "{colors.vinyl}"
+    padding: "14px 14px 16px"
+  specimen-hover:
+    backgroundColor: "{colors.exhibition-blue}"
+    textColor: "{colors.plaster}"
+  jump-link:
+    backgroundColor: "{colors.plinth}"
+    textColor: "{colors.vinyl}"
+    padding: "16px 20px"
+  jump-link-hover:
+    backgroundColor: "{colors.exhibition-blue}"
+    textColor: "{colors.plaster}"
+  exit-wall:
+    backgroundColor: "{colors.exhibition-blue}"
+    textColor: "{colors.plaster}"
+---
+
+# Design System: Keshav
+
+## Overview
+
+**Creative North Star: "The Exhibition of Working Systems"**
+
+The site is a white-cube show. Every project is an object on a grey plinth with a museum wall label beside it; the four kinds of work are four rooms (Production, Open source, Research, Independent), walked in the order a floor plan draws them. The visitor enters through a wall drenched in exhibition blue, walks plaster rooms lettered in black vinyl, and leaves through a second blue wall that asks them to write. Nothing is decoration: the drawings on the plinths are made from published figures, and the one number that matters on each label sits in the same place every time so objects can be compared across rooms.
+
+Density is gallery density: generous wall space between objects (64 to 112px), labels held to about 34 characters, one object at a time in full light. The world is light only, flat, square-cornered and typographic. Depth comes from the plinth's grey block and from light, never from shadow. Motion is light: an exhibit's plinth comes up from shadow when it reaches the middle of the view or is hovered, and nothing slides in.
+
+This world replaced the dark phosphor "field report" (dot field, Newsreader, Plex, JetBrains labels), which was rejected along with a light type-led homepage, a cinematic index, an illustrated field guide and a LaTeX report look. The developer-portfolio arrangement (hero, featured-card grid, dark terminal chrome) is the explicit anti-reference.
+
+**Key Characteristics:**
+- One exhibition blue, used as whole walls at entrance and exit and as small affordances in between.
+- One family, Archivo, whose width axis carries the hierarchy: wide cut for vinyl titles, semi-wide for object titles, normal for labels and reading.
+- The wall label is the component language: number, title, lender and date, medium, role, text, figure, always in that order.
+- Grey plinth blocks instead of cards; square corners everywhere; no shadows.
+- One state vocabulary for experiments: held, failed, open, each with a word and a drawn shape.
+- The floor plan is the navigation, and a miniature of it in the header lights the room in view.
+
+## Colors
+
+A cool, nearly colourless gallery (plaster, plinth grey, black vinyl) with one saturated ultramarine that belongs to the walls you enter and leave by.
+
+### Primary
+- **Exhibition Blue** (`exhibition-blue`): drenches the entrance wall (the homepage's first screen) and the exit wall (the footer). Between them it appears only as small affordances: the header's "Write to me" button, room numbers, hover on specimens and jump links, link hover, the lit room in the "You are here" plan, the focus ring, text selection, the caret and form accent colour, and the first plot series in figures. Shipped value differs from the direction contract's #2B3FE0 on purpose: black lettering on #2B3FE0 measured 2.9:1, below the 3:1 large-text floor; on this blue black reaches 3.6:1 and plaster 5.0:1.
+
+### Neutral
+- **Plaster** (`plaster`): the wall. Page background, header background, and the lettering colour on blue (`--accent-ink`).
+- **Recessed Plaster** (`plaster-recess`): a panel set into the wall. Table-row hover, the targeted experiment record, the reproduce-command panel.
+- **Plinth Grey** (`plinth`): the block an object stands on. Behind every drawing, every hung-label figure block, every held specimen and every research jump link. Drawings are printed straight onto it (plates read `--plate` as plinth).
+- **Black Vinyl** (`vinyl`): primary lettering, the 2px rules that head labels, tables and plaques, the plaque button, failed specimens.
+- **Secondary Ink** (`ink-secondary`): label text, medium lines, summaries, inactive nav links.
+- **Label Grey** (`label-grey`): catalogue numbers, figure captions, dates, table heads. Metadata only, never running text.
+- **Hairline** (`hairline`): 1px dividers between rooms, table rows and records.
+
+### Status and plot
+- **Held Green** (`held-green`) and **Failed Red** (`failed-red`): the colour of the held and failed status shapes. Open takes Label Grey. Colour is never the only carrier: every state has its word and its shape.
+- **Plot colours** (`plot-refute`, `plot-pass`, `plot-mixed`, `plot-grey`, with Exhibition Blue as the supporting series): series inside figures only.
+
+### Named Rules
+**The Two Walls Rule.** Exhibition Blue fills a whole surface only twice per page: the entrance wall and the exit wall. Everywhere else it is an affordance no larger than a button, a numeral or a hover state.
+
+**The Vinyl Size Rule.** Black lettering on blue is allowed only at display sizes (the show title, the exit wall's "Write to Keshav", 44px and up at weight 800). Everything smaller on blue, including the floor plan, credits, notes and links, is set in plaster.
+
+**The Word Beside the Colour Rule.** A status is a word plus a drawn shape (filled circle held, cross failed, dashed ring open); its colour only reinforces them.
+
+## Typography
+
+**Display Font:** Archivo at width 125 (with system-ui, sans-serif)
+**Body Font:** Archivo at normal width (with system-ui, sans-serif)
+**Label/Mono Font:** labels are Archivo; JetBrains Mono (with ui-monospace) is for code and command lines only
+
+**Character:** One grotesk family stretched and condensed by its own width axis, the way an exhibition's vinyl lettering and its printed labels come from one house style. Wide and heavy reads as lettering applied to a wall; normal width reads as a label you stand close to.
+
+### Hierarchy
+- **Display** (800, wdth 125, clamp(44px, 6.4vw, 96px), 0.98): the show title on the entrance wall, page titles (PageHead, clamp(34px, 7.5vw, 96px)), the exit wall's ask, the next-case title.
+- **Room number** (800, wdth 125, clamp(88px, 11vw, 168px), 0.8, Exhibition Blue): each room's numeral, as painted on the floor plan.
+- **Headline** (800, wdth 125, 56px / 44px / 34px by breakpoint, 0.95): room names and section titles.
+- **Title** (700, wdth 112, 28px / 23px, 1.08): an object's title on its wall label; checklist room names at the same size in the wide cut.
+- **Figure** (700, wdth 112, 26px, tabular lining numerals): the one number at the foot of a wall label. Larger on hung blocks (800, wdth 125, clamp(30px, 3vw, 44px)) and case-page facts (800, wdth 112, 40px).
+- **Lead** (400, 21px / 18px, 1.5): the wall text under a page title.
+- **Body** (400, 17px / 16px, 1.6): reading. Line length held to 38rem in prose, 46 to 60ch in room and label text.
+- **Lender** (600, 15px): the label's lender-and-date line, led by its catalogue number in Label Grey.
+- **Label** (500, 13px / 12.5px, 1.45, sentence case, Label Grey): metadata, captions, field names in records.
+- **Code** (JetBrains Mono, 0.84em, ligatures off): code, commands, identifiers.
+
+### Named Rules
+**The One Family Rule.** Archivo sets everything a visitor reads. A second family appears only inside `code`, `kbd` and `pre`.
+
+**The Width Is the Voice Rule.** Hierarchy is carried by the width axis and weight, not by colour or case: 125 for vinyl titles and room names, 112 for object titles and figures, normal for labels and reading.
+
+**The Wall-Label Voice Rule.** Metadata is set small, medium weight and in sentence case, as on a museum label. No uppercase tracking, no monospace costume.
+
+## Layout
+
+A 12-column grid inside a 1360px maximum, with outer margins of 48px (32px under 1100px, 20px under 720px) and gutters of 24px (20px, 14px). The header is a sticky 64px plaster strip with a hairline under it (two rows, 100px, on phones).
+
+The entrance wall fills the first screen less a 72px strip, so room 1's plaster shows at the foot of the first view. On it the show title spans 8 columns top left, the floor plan sits in columns 9 to 12, the statement bottom left in 6 columns, and the plaque bottom right from column 8. On phones the plaque follows the title directly.
+
+Each room opens with a head on the same grid: numeral in 2 columns, name in 5, room text in the last 5. A large exhibit is an 8:4 split, plinth left and label right, labels bottom-aligned to the plinth. Hung works run three across (two under 1100px, one under 720px). Rooms are separated by large vertical space (clamp(80px, 12vw, 160px)) and a hairline; objects within a room by clamp(64px, 8vw, 112px).
+
+Case pages run a sticky 3-column margin of stack and links beside an 8-column main column; the research log sets each experiment as a ruled record with a 7rem id column. On phones, drawings keep a legible 760px width and scroll sideways inside their plinth rather than shrinking.
+
+## Elevation & Depth
+
+The system is flat. There are no drop shadows anywhere. Depth is conveyed by two means: the plinth's grey block, which lifts an object off the plaster by tone alone, and light. Under JavaScript, an exhibit whose plinth is away from the middle third of the view sits under a 16% cool-dark overlay; when it enters that band, or is hovered or focused, the overlay fades over 700ms and the object is in full light. The wall label is never dimmed. With reduced motion or without JavaScript every plinth is lit.
+
+### Named Rules
+**The Lighting Rule.** Things are lit, not moved. An exhibit's arrival is a change of light on its plinth; exhibits and labels never slide, scale or fade in. (Figure drawings may unfold their lines from their origin, with the final values in the markup from the first render.)
+
+**The Flat Wall Rule.** No box-shadow lifts a surface. An outline where one is needed (the open specimen) is a 1px inset line, not a shadow.
+
+## Shapes
+
+Square corners throughout (0px). Every block is a rectangle of a single flat tone: plinth, hung block, specimen, jump link, plaque button, header button. Structure is drawn with rules: a 2px black rule heads a wall label's figure, a table, an experiment ledger, the plaque and the exit wall's link row; 1px hairlines divide rows, rooms and records; 1px black rules head case-page margins and "next" links. The floor plan is drawn with thick square-capped walls with open door gaps. Status shapes are small drawn SVG marks (filled circle, cross, dashed ring) at 0.95em.
+
+## Components
+
+### Buttons
+The site asks for one thing, writing to Keshav, and its buttons are the ask set as a plaque.
+- **Shape:** square (0px), flat tone, no border.
+- **Plaque (primary, on the entrance wall):** Black Vinyl block with plaster lettering, 19px weight 700 at wdth 112, 56px tall, 28px side padding, under a 2px black rule with its note beneath. Full width on phones.
+- **Hover / Focus:** the plaque inverts to plaster with black lettering (180ms); on blue the focus ring turns plaster. The header's "Write to me" button is Exhibition Blue with plaster lettering, 40px tall, and turns black on hover.
+- **Text links:** inherit colour with a 1px underline at 40% of the text colour; on hover the text and underline take Exhibition Blue. On blue walls links stay plaster and thicken their underline to 2px.
+
+### Cards / Containers
+There are no cards. The container is the plinth.
+- **Corner Style:** square (0px).
+- **Background:** Plinth Grey.
+- **Shadow Strategy:** none; see the Lighting Rule.
+- **Border:** none.
+- **Internal Padding:** 20px on hung blocks; drawings fill the plinth edge to edge at 16:10.
+
+### Wall Label (signature)
+The label beside every object, always in one order: title (Title style, linked, a 2px underline drawing across on hover, the whole label answering the link); lender line led by "No. 1.2" in Label Grey; medium in italic Secondary Ink; the part played in Label Grey; the text at 15.5px; then the one figure at its foot under a 2px black rule, value over caption. Where a work published no figure, its state stands in that place. Labels are held to 34ch beside a plinth and 60ch on phones. The catalogue number is the same object number on the homepage, the checklist and the case page.
+
+### Hung Label
+For work whose object cannot be shown (private code, unreleased): a short 16:7 plinth block carrying the work's one figure in wide vinyl, or its state, with the wall label hung beneath without a second figure.
+
+### Specimens
+Every registered experiment as a small square block in rows per program, in auto-fill columns of at least 188px with 6px gaps. Held: plinth. Failed: black with plaster lettering. Open: transparent with a 1px inset black line. Hover and focus: Exhibition Blue with plaster lettering. Each carries its shape, its id at 13px weight 700, its title, and a screen-reader word for the state. A key above the rows names the three states.
+
+### Navigation
+- **Floor plan:** an SVG plan of the four rooms with door gaps and an entrance arrow, each room a link with its number (wide 800), name (semi-wide 700) and count of works. On the entrance wall it is drawn in plaster; a room floor tints to 14% on hover and gains a dashed outline on focus. A plain caption explains it.
+- **You Are Here:** on the homepage, once the visitor is past the entrance, a 52px miniature of the plan appears beside the name in the header with the room in view filled Exhibition Blue and its name beside it.
+- **Header links:** 15px weight 500 Secondary Ink, 44px targets; hover goes to Black Vinyl; the current section is set weight 700 at wdth 112 with a 2px underline offset 6px. The name "Keshav" is wide 800 at 22px.
+
+### Checklist
+The /work page is the exhibition checklist: one table per room, headed by the room's blue numeral and wide name, columns No., Work, Lender and date, Medium, State. A 2px black rule under the head, hairlines between rows, the whole row answering the title link and tinting to Recessed Plaster on hover. Under 900px each row stacks.
+
+### Exit Wall
+The footer: an Exhibition Blue wall with "Write to Keshav" in wide black vinyl at clamp(44px, 7vw, 104px), its underline appearing on hover, the address line in plaster, and a row of plaster links under a 2px black rule with the colophon.
+
+## Do's and Don'ts
+
+### Do:
+- **Do** set every surface on Plaster and stand every object on a Plinth Grey block with square corners.
+- **Do** keep Exhibition Blue to the entrance and exit walls plus button-sized affordances (the Two Walls Rule).
+- **Do** letter in black on blue only at display size and weight; set everything smaller on blue in plaster (the Vinyl Size Rule).
+- **Do** carry hierarchy with Archivo's width axis: wdth 125 for vinyl titles, 112 for object titles and figures, normal for reading.
+- **Do** give every object a wall label in the fixed order, with its catalogue number from the room order and its one figure in the fixed place at the foot.
+- **Do** head labels, tables, ledgers and plaques with a 2px black rule and divide rows with 1px hairlines.
+- **Do** express arrival as light on the plinth and keep every exhibit lit under reduced motion or without JavaScript.
+- **Do** pair every status with its word and its drawn shape: held, failed, open.
+
+### Don't:
+- **Don't** add drop shadows, rounded corners, decorative gradient fills or glass to any surface.
+- **Don't** reintroduce a dark theme, a dot or particle field, or a second display or serif family.
+- **Don't** use monospace for labels, metadata or figure annotation; it is for code only.
+- **Don't** set uppercase tracked kickers or eyebrows above headings; metadata belongs in the label, in sentence case.
+- **Don't** build featured-card grids, a hero-plus-cards homepage or terminal chrome.
+- **Don't** slide, scale or fade exhibits and labels into place.
+- **Don't** hang raster imagery as an exhibit; the objects are drawings made from published figures.
+- **Don't** flood a room's plaster with blue or use blue as a section background between the two walls.

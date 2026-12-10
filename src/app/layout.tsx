@@ -1,28 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Sans, JetBrains_Mono, Newsreader } from "next/font/google";
+import { Archivo, JetBrains_Mono } from "next/font/google";
 import { Footer } from "@/components/chrome/Footer";
 import { Header } from "@/components/chrome/Header";
 import { Unfold } from "@/components/figures/Unfold";
-import { PhosphorField } from "@/components/field/PhosphorField";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-// The field report's type: Newsreader at display sizes, IBM Plex Sans for reading, JetBrains Mono for metadata.
-const newsreader = Newsreader({
-  variable: "--font-newsreader",
+// The exhibition's one family: Archivo, with its width axis, so the wide cut can be the vinyl lettering.
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"],
-  axes: ["opsz"],
-  style: ["normal", "italic"],
+  axes: ["wdth"],
   display: "swap",
 });
 
-const plex = IBM_Plex_Sans({
-  variable: "--font-plex",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  display: "swap",
-});
-
+// Code only.
 const jetbrains = JetBrains_Mono({
   variable: "--font-jetbrains",
   subsets: ["latin"],
@@ -40,25 +32,17 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f3f2ee" },
-    { media: "(prefers-color-scheme: dark)", color: "#0f0f0e" },
-  ],
+  themeColor: "#eeefec",
 };
 
-// Runs before first paint so the stored theme never flashes. The report is dark unless the reader chose light.
-const themeScript = `(function(){document.documentElement.classList.add('js');try{var s=localStorage.getItem('theme');var t=s||'dark';document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='dark'}})()`;
+// Marks that scripts run, so motion that needs them can wait for them; without JS everything shows at once.
+const jsScript = `document.documentElement.classList.add('js')`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      data-theme="dark"
-      suppressHydrationWarning
-      className={`${newsreader.variable} ${plex.variable} ${jetbrains.variable}`}
-    >
+    <html lang="en" suppressHydrationWarning className={`${archivo.variable} ${jetbrains.variable}`}>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: jsScript }} />
       </head>
       <body>
         <a className="skip" href="#main">
@@ -68,7 +52,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="main">{children}</main>
         <Footer />
         <Unfold />
-        <PhosphorField />
       </body>
     </html>
   );

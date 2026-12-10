@@ -1,140 +1,153 @@
 import Link from "next/link";
-import { Glyph, verdictWord } from "@/components/figures/Status";
-import { experimentAnchor, getPrograms, getWork, getWriting } from "@/lib/content";
-import type { Verdict } from "@/lib/schema";
+import { Exhibit, HungLabel } from "@/components/exhibition/Exhibit";
+import { FloorPlan, type Room } from "@/components/exhibition/FloorPlan";
+import { Lights } from "@/components/exhibition/Lights";
+import { Specimens, tallyOf } from "@/components/exhibition/Specimens";
+import { plates } from "@/components/plates/Plates";
+import { getPrograms, getWork, getWriting, type WorkEntry } from "@/lib/content";
+import { roomsOf } from "@/lib/rooms";
 import { site } from "@/lib/site";
-import { BeliefFigure } from "./BeliefFigure";
-import { DitherType } from "./DitherType";
-import { EssayIndex, subClass, WorkIndex } from "./Index";
 import s from "./Home.module.css";
 
 /*
-  The homepage: the name at full width, drawn as a phosphor screen that breaks up as you scroll away from it, then
-  Figure 1 (a working replay of a real Cognitive Substrate trace), the work as a large index, every registered
-  experiment as a verdict grid, and the writing by title. The big type is the one effect; everything else is quiet.
+  The homepage is the exhibition. A blue entrance wall carries the show's title and its floor plan, which is the
+  navigation. Four rooms follow in the order the plan draws them: production work, open source, research,
+  independent work. Every project is an object with a wall label; the ones whose evidence can be drawn stand on
+  a plinth with that drawing. The research room ends with every registered experiment as a specimen. The footer
+  is the exit wall.
 */
-
-const shape: Record<Verdict, "pos" | "neg" | "half" | "open" | "struck"> = {
-  pass: "pos",
-  supported: "pos",
-  fail: "neg",
-  refuted: "neg",
-  mixed: "half",
-  inconclusive: "half",
-  "not-run": "open",
-  superseded: "struck",
-};
 
 export function Home() {
   const work = getWork();
-  const own = work.filter((w) => w.kind !== "professional");
-  const atWork = work.filter((w) => w.kind === "professional");
   const essays = getWriting();
   const programs = getPrograms();
-  const all = programs.flatMap((p) => p.experiments);
-  const count = (...v: Verdict[]) => all.filter((e) => v.includes(e.verdict)).length;
+  const tally = tallyOf(programs);
+  const byRoom = roomsOf(work);
+  const plan: Room[] = byRoom.map((r) => ({ id: r.id, n: r.n, name: r.name, count: r.works.length }));
+
+  const show = (w: WorkEntry, no: string) => {
+    const Plate = w.plate ? plates[w.plate] : null;
+    return Plate ? (
+      <Exhibit key={w.slug} w={w} no={no}>
+        <Plate />
+      </Exhibit>
+    ) : null;
+  };
 
   return (
     <>
-      <section className={`wrap ${s.hero}`} aria-labelledby="home-title">
-        <h1 id="home-title" className={s.name} data-field="name">
-          Keshav
-        </h1>
-
-        <div className={s.foot}>
-          <p className={s.statement}>
-            I&apos;m a backend engineer at C1X. On my own time I build research systems in Rust, and I keep the
-            experiments that failed on the page.
-          </p>
-          <div className={s.actions}>
-            <a href="#figure-1" className={s.cta}>
-              Watch a belief change
+      <section id="entrance" className={s.entrance} aria-labelledby="show-title">
+        <div className={`wrap ${s.entranceInner}`}>
+          <div className={s.titleBlock}>
+            <h1 id="show-title" className={s.show}>
+              Has to be right. Allowed to be&nbsp;wrong.
+            </h1>
+            <p className={s.credit}>Backends, open source and experiments by Keshav, 2024 to now</p>
+          </div>
+          <div className={s.statementBlock}>
+            <p className={s.statement}>
+              By day I build backend systems that have to be right: GST filing for accounting firms, multi-tenant
+              commerce, a conversational AI gateway. On my own time I run experiments that are allowed to be wrong,
+              and keep the ones that failed. It is one habit: write down what should happen, then check.
+            </p>
+          </div>
+          <div className={s.planBlock}>
+            <FloorPlan rooms={plan} />
+          </div>
+          <div className={s.plaque}>
+            <a href={`mailto:${site.email}`} className={s.plaqueLink}>
+              Write to Keshav
             </a>
-            <p className={s.contact}>
-              <a href={`mailto:${site.email}`} className="link">
-                Email
-              </a>
-              <a href={site.github} className="link">
+            <p className={s.plaqueNote}>
+              For a system that has to be right, or an experiment worth running. Or on{" "}
+              <a href={site.github} className={s.onBlue}>
                 GitHub
-              </a>
-              <a href={site.linkedin} className="link">
+              </a>{" "}
+              and{" "}
+              <a href={site.linkedin} className={s.onBlue}>
                 LinkedIn
               </a>
+              .
             </p>
           </div>
         </div>
       </section>
 
-      <section id="figure-1" className={s.band} aria-label="Figure 1">
+      <Lights />
+
+      {byRoom.map((room) => {
+        const shown = room.works.filter((w) => w.plate);
+        const hung = room.works.filter((w) => !w.plate);
+        const no = (w: WorkEntry) => `${room.n}.${room.works.indexOf(w) + 1}`;
+        return (
+          <section key={room.id} id={room.id} data-room={room.name} className={s.room} aria-labelledby={`${room.id}-title`}>
+            <div className="wrap">
+              <header className={s.roomHead}>
+                <p className={s.roomNo} aria-hidden="true">
+                  {room.n}
+                </p>
+                <h2 id={`${room.id}-title`} className={s.roomName}>
+                  {room.name}
+                </h2>
+                <p className={s.roomText}>{room.text}</p>
+              </header>
+
+              {shown.length > 0 && <div className={s.objects}>{shown.map((w) => show(w, no(w)))}</div>}
+
+              {hung.length > 0 && (
+                <ul className={s.hung} aria-label={`${room.name}: more works`}>
+                  {hung.map((w) => (
+                    <li key={w.slug}>
+                      <HungLabel w={w} no={no(w)} />
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              {room.id === "research" && (
+                <div className={s.specimens}>
+                  <h3 className={s.specimensTitle}>Every registered experiment</h3>
+                  <p className={s.specimensText}>
+                    {tally.total} experiments, each registered before it ran. {tally.held} held, {tally.failed} failed,{" "}
+                    {tally.open} are still open. Each one opens to its record on the{" "}
+                    <Link href="/research/" className="link">
+                      research log
+                    </Link>
+                    .
+                  </p>
+                  <Specimens programs={programs} />
+                </div>
+              )}
+            </div>
+          </section>
+        );
+      })}
+
+      <section id="writing" className={s.catalogue} aria-labelledby="writing-title">
         <div className="wrap">
-          <BeliefFigure />
+          <header className={s.roomHead}>
+            <h2 id="writing-title" className={s.roomName}>
+              Writing
+            </h2>
+            <p className={s.roomText}>
+              Essays that go with the objects: incident write-ups and design notes, mostly about things that looked fine
+              and were not.
+            </p>
+          </header>
+          <ol className={s.essays}>
+            {essays.map((e) => (
+              <li key={e.slug}>
+                <Link href={`/writing/${e.slug}/`} className={s.essay}>
+                  <span className={s.essayTitle}>{e.title}</span>
+                  <span className={s.essayMeta}>
+                    {e.publishedAt.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })},{" "}
+                    {e.minutes} min
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ol>
         </div>
-      </section>
-
-      <section id="work" className={`wrap ${s.section}`} aria-labelledby="work-title">
-        <header className={s.sectionHead}>
-          <DitherType id="work-title" className={s.heading} text="Work" />
-          <p className={s.sectionNote}>
-            {own.length} projects of my own and in open source, {atWork.length} in production at C1X. Each opens to what
-            I did, and what I didn&apos;t.
-          </p>
-        </header>
-        <WorkIndex rows={own} label="My own work and open source" />
-        <h3 className={subClass}>At C1X</h3>
-        <WorkIndex rows={atWork} label="At C1X" />
-      </section>
-
-      <section id="research" className={`wrap ${s.section}`} aria-labelledby="research-title">
-        <header className={s.sectionHead}>
-          <DitherType id="research-title" className={s.heading} text="Research" />
-          <p className={s.sectionNote}>
-            I write down what an experiment should show before it runs. Its result stays on the{" "}
-            <Link href="/research/" className="link">
-              research page
-            </Link>{" "}
-            whichever way it goes.
-          </p>
-        </header>
-        <p className={s.tally}>
-          {all.length} experiments registered. <span>{count("refuted", "fail")} failed or were refuted.</span>{" "}
-          {count("supported", "pass")} held.
-        </p>
-        <div className={s.wall} data-field="wall" aria-hidden="true">
-          {all.map((e) => (
-            <span key={e.id} data-v={shape[e.verdict]} />
-          ))}
-        </div>
-        {programs.map((p) => (
-          <div key={p.slug} className={s.program}>
-            <h3 className={s.programName}>
-              <Link href={`/work/${p.slug}/`} className="link">
-                {p.title}
-              </Link>
-            </h3>
-            <ol className={s.cells}>
-              {p.experiments.map((e) => (
-                <li key={e.id}>
-                  <Link href={`/research/#${experimentAnchor(p.slug, e.id)}`} className={s.cell} data-shape={shape[e.verdict]}>
-                    <span className={s.cellTop}>
-                      <Glyph shape={shape[e.verdict]} />
-                      <span className={s.cellId}>{e.id}</span>
-                    </span>
-                    <span className={s.cellTitle}>{e.title}</span>
-                    <span className="sr-only">, {verdictWord[e.verdict]}</span>
-                  </Link>
-                </li>
-              ))}
-            </ol>
-          </div>
-        ))}
-      </section>
-
-      <section id="writing" className={`wrap ${s.section}`} aria-labelledby="writing-title">
-        <header className={s.sectionHead}>
-          <DitherType id="writing-title" className={s.heading} text="Writing" />
-          <p className={s.sectionNote}>Incident write-ups and design notes, mostly about things that looked fine and weren&apos;t.</p>
-        </header>
-        <EssayIndex posts={essays} brief />
       </section>
     </>
   );
