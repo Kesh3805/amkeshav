@@ -4,124 +4,169 @@
   "title": "Design System: Keshav",
   "extensions": {
     "colorMeta": {
-      "exhibition-blue": {
+      "gallery-green": {
         "role": "primary",
-        "displayName": "Exhibition Blue",
-        "canonical": "oklch(52.6% 0.233 269)",
+        "displayName": "Gallery Green",
+        "canonical": "oklch(32.3% 0.037 174)",
         "tonalRamp": [
-          "#03052b",
-          "#10007c",
-          "#212ab0",
-          "#374de7",
-          "#5879ff",
-          "#7fa4ff",
-          "#a6caff",
-          "#dbedff"
+          "#000e09",
+          "#0c2921",
+          "#2a463e",
+          "#4a685f",
+          "#6d8b81",
+          "#94b3a9",
+          "#b9d9cf",
+          "#d8f9ee"
+        ]
+      },
+      "plaster-lettering": {
+        "role": "primary",
+        "displayName": "Plaster Lettering",
+        "canonical": "oklch(94.9% 0.014 89)",
+        "tonalRamp": [
+          "#0c0a05",
+          "#26231b",
+          "#433f37",
+          "#646058",
+          "#86837a",
+          "#aeaaa1",
+          "#d5d1c7",
+          "#f4f0e6"
+        ]
+      },
+      "brass": {
+        "role": "action",
+        "displayName": "Brass",
+        "canonical": "oklch(66.1% 0.111 78)",
+        "tonalRamp": [
+          "#110800",
+          "#311f00",
+          "#563900",
+          "#805803",
+          "#a87a28",
+          "#d2a254",
+          "#fac87a",
+          "#feeed5"
+        ]
+      },
+      "brass-ink": {
+        "role": "action",
+        "displayName": "Brass Ink",
+        "canonical": "oklch(18.2% 0.000 90)",
+        "tonalRamp": [
+          "#0a0a0a",
+          "#232323",
+          "#404040",
+          "#606060",
+          "#838383",
+          "#ababab",
+          "#d1d1d1",
+          "#f0f0f0"
         ]
       },
       "plaster": {
         "role": "neutral",
         "displayName": "Plaster",
-        "canonical": "oklch(95.1% 0.004 121)",
+        "canonical": "oklch(94.3% 0.011 90)",
         "tonalRamp": [
-          "#0b0b0b",
-          "#262626",
-          "#454544",
-          "#666665",
-          "#898987",
-          "#adaeac",
-          "#d0d1cf",
-          "#eeefed"
+          "#0c0a06",
+          "#25231d",
+          "#424039",
+          "#636059",
+          "#86837c",
+          "#adaba3",
+          "#d4d1c9",
+          "#f3f0e8"
         ]
       },
       "plaster-recess": {
         "role": "neutral",
         "displayName": "Recessed Plaster",
-        "canonical": "oklch(91.7% 0.005 117)",
+        "canonical": "oklch(91.0% 0.015 90)",
         "tonalRamp": [
-          "#0b0b0b",
-          "#262725",
-          "#454543",
-          "#666664",
-          "#898987",
-          "#adaeab",
-          "#d0d1ce",
-          "#eeefed"
+          "#0d0a04",
+          "#26231b",
+          "#434037",
+          "#646057",
+          "#878379",
+          "#aeaba0",
+          "#d5d1c6",
+          "#f4f0e5"
         ]
       },
       "plinth": {
         "role": "neutral",
         "displayName": "Plinth Grey",
-        "canonical": "oklch(87.1% 0.007 115)",
+        "canonical": "oklch(88.0% 0.017 88)",
         "tonalRamp": [
-          "#0b0b0b",
-          "#262725",
-          "#454543",
-          "#666663",
-          "#898986",
-          "#adaeaa",
-          "#d0d1cd",
-          "#eeefec"
+          "#0d0a03",
+          "#26231a",
+          "#433f36",
+          "#646056",
+          "#878378",
+          "#afaa9f",
+          "#d6d1c5",
+          "#f5f0e4"
         ]
       },
       "vinyl": {
         "role": "neutral",
         "displayName": "Black Vinyl",
-        "canonical": "oklch(0% 0 0)",
+        "canonical": "oklch(18.2% 0.000 90)",
         "tonalRamp": [
-          "#0b0b0b",
-          "#262626",
-          "#454545",
-          "#666666",
-          "#898989",
-          "#aeaeae",
+          "#0a0a0a",
+          "#232323",
+          "#404040",
+          "#606060",
+          "#838383",
+          "#ababab",
           "#d1d1d1",
-          "#eeeeee"
+          "#f0f0f0"
         ]
       },
       "ink-secondary": {
         "role": "neutral",
         "displayName": "Secondary Ink",
-        "canonical": "oklch(28.7% 0.004 128)",
+        "canonical": "oklch(28.6% 0.008 85)",
         "tonalRamp": [
-          "#0b0b0b",
-          "#262725",
-          "#444543",
-          "#656664",
-          "#888988",
-          "#adaead",
-          "#d0d1d0",
-          "#eeeeee"
+          "#0c0a07",
+          "#25231f",
+          "#423f3b",
+          "#62605c",
+          "#85837e",
+          "#adaaa5",
+          "#d3d1cb",
+          "#f2f0ea"
         ]
       },
       "label-grey": {
         "role": "neutral",
         "displayName": "Label Grey",
-        "canonical": "oklch(47.8% 0.008 124)",
+        "canonical": "oklch(46.9% 0.014 85)",
         "tonalRamp": [
-          "#0b0b0a",
-          "#262723",
-          "#444641",
-          "#656762",
-          "#888a85",
-          "#adafaa",
-          "#d0d2ce",
-          "#eeefed"
+          "#0d0a05",
+          "#26231c",
+          "#433f38",
+          "#646058",
+          "#87837a",
+          "#afaaa1",
+          "#d5d0c7",
+          "#f4f0e6"
         ]
       },
       "hairline": {
         "role": "neutral",
         "displayName": "Hairline",
-        "canonical": "oklch(82.7% 0.007 115)",
+        "canonical": "oklch(83.7% 0.020 88)",
         "tonalRamp": [
-          "#0b0b0b",
-          "#262725",
-          "#454543",
-          "#666663",
-          "#898a86",
-          "#adaeaa",
-          "#d0d1cd",
-          "#eeefec"
+          "#0e0a03",
+          "#272318",
+          "#443f34",
+          "#656054",
+          "#888376",
+          "#b0aa9d",
+          "#d7d0c2",
+          "#f6f0e1"
         ]
       },
       "held-green": {
@@ -152,6 +197,21 @@
           "#f9897b",
           "#ffb2a4",
           "#ffe2da"
+        ]
+      },
+      "plot-support": {
+        "role": "plot",
+        "displayName": "Support Blue (figures only)",
+        "canonical": "oklch(48.9% 0.133 259)",
+        "tonalRamp": [
+          "#000822",
+          "#001f52",
+          "#0a3b84",
+          "#2e5eaa",
+          "#5182d2",
+          "#77abfe",
+          "#b7d3ff",
+          "#e8f1fe"
         ]
       },
       "plot-refute": {
@@ -218,7 +278,7 @@
     "typographyMeta": {
       "display": {
         "displayName": "Vinyl Display",
-        "purpose": "Show title, page titles, the exit wall's ask, next-case title. Black on blue only at this size."
+        "purpose": "Show title, page titles, the exit wall's ask, next-case title. Plaster on the green walls, black vinyl on plaster."
       },
       "headline": {
         "displayName": "Room Name",
@@ -261,7 +321,7 @@
       },
       {
         "name": "open-outline",
-        "value": "inset 0 0 0 1px #000000",
+        "value": "inset 0 0 0 1px #121212",
         "purpose": "The 1px inset line of an open specimen. The only box-shadow value in the system, used as a border."
       }
     ],
@@ -311,17 +371,17 @@
       "name": "Plaque Button",
       "kind": "button",
       "refersTo": "plaque-button",
-      "description": "The primary ask on the entrance wall: a black plaque with plaster lettering, inverting on hover.",
-      "html": "<div class=\"ds-wall\"><a class=\"ds-plaque\" href=\"#\">Write to Keshav</a></div>",
-      "css": ".ds-wall { background: var(--accent, #3a52ee); padding: 24px; } .ds-plaque { display: inline-flex; align-items: center; min-height: 56px; padding: 0 28px; background: var(--ink, #000); color: var(--accent-ink, #eeefec); font-family: var(--sans, Archivo, system-ui, sans-serif); font-size: 19px; font-weight: 700; font-variation-settings: 'wdth' 112; text-decoration: none; border-radius: 0; transition: background-color 180ms ease, color 180ms ease; } .ds-plaque:hover { background: var(--accent-ink, #eeefec); color: var(--ink, #000); } .ds-plaque:focus-visible { outline: 2px solid var(--accent-ink, #eeefec); outline-offset: 3px; }"
+      "description": "The primary ask on the entrance wall: a brass plaque with black lettering under a 2px plaster rule, turning plaster with green lettering on hover.",
+      "html": "<div class=\"ds-wall\"><div class=\"ds-plaque-rule\"><a class=\"ds-plaque\" href=\"#\">Write to Keshav</a></div></div>",
+      "css": ".ds-wall { background: var(--accent, #1e3a32); color: var(--accent-ink, #f2eee4); padding: 24px; } .ds-plaque-rule { padding-top: 20px; border-top: 2px solid var(--accent-ink, #f2eee4); } .ds-plaque { display: inline-flex; align-items: center; min-height: 56px; padding: 0 28px; background: var(--brass, #b8893a); color: var(--brass-ink, #121212); font-family: var(--sans, Archivo, system-ui, sans-serif); font-size: 19px; font-weight: 700; font-variation-settings: 'wdth' 112; text-decoration: none; border-radius: 0; transition: background-color 180ms ease, color 180ms ease; } .ds-plaque:hover { background: var(--accent-ink, #f2eee4); color: var(--accent, #1e3a32); } .ds-plaque:focus-visible { outline: 2px solid var(--accent-ink, #f2eee4); outline-offset: 3px; }"
     },
     {
       "name": "Header Write Button",
       "kind": "button",
       "refersTo": "header-write",
-      "description": "The header's one action: a blue block that turns black on hover.",
+      "description": "The header's one action: a brass block with black lettering that turns gallery green with plaster lettering on hover.",
       "html": "<a class=\"ds-write\" href=\"#\">Write to me</a>",
-      "css": ".ds-write { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; background: var(--accent, #3a52ee); color: var(--accent-ink, #eeefec); font-family: var(--sans, Archivo, system-ui, sans-serif); font-size: 15px; font-weight: 600; text-decoration: none; transition: background-color 160ms ease; } .ds-write:hover { background: var(--ink, #000); } .ds-write:focus-visible { outline: 2px solid var(--accent, #3a52ee); outline-offset: 3px; }"
+      "css": ".ds-write { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; background: var(--brass, #b8893a); color: var(--brass-ink, #121212); font-family: var(--sans, Archivo, system-ui, sans-serif); font-size: 15px; font-weight: 600; text-decoration: none; transition: background-color 160ms ease, color 160ms ease; } .ds-write:hover { background: var(--accent, #1e3a32); color: var(--accent-ink, #f2eee4); } .ds-write:focus-visible { outline: 2px solid var(--accent, #1e3a32); outline-offset: 3px; }"
     },
     {
       "name": "Header Navigation",
@@ -329,7 +389,7 @@
       "refersTo": "nav-link",
       "description": "Section links; the current one set semi-wide, bold, underlined.",
       "html": "<nav class=\"ds-nav\"><a href=\"#\" class=\"ds-nav-link\" aria-current=\"page\">Work</a><a href=\"#\" class=\"ds-nav-link\">Research</a><a href=\"#\" class=\"ds-nav-link\">Writing</a><a href=\"#\" class=\"ds-nav-link\">About</a></nav>",
-      "css": ".ds-nav { display: flex; gap: 4px; background: var(--surface, #eeefec); border-bottom: 1px solid var(--rule, #c6c7c2); } .ds-nav-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; font-family: var(--sans, Archivo, system-ui, sans-serif); font-size: 15px; font-weight: 500; color: var(--ink-2, #2a2b29); text-decoration: none; transition: color 160ms ease; } .ds-nav-link:hover { color: var(--ink, #000); } .ds-nav-link[aria-current='page'] { color: var(--ink, #000); font-weight: 700; font-variation-settings: 'wdth' 112; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; } .ds-nav-link:focus-visible { outline: 2px solid var(--accent, #3a52ee); outline-offset: 3px; }"
+      "css": ".ds-nav { display: flex; gap: 4px; background: var(--surface, #efece4); border-bottom: 1px solid var(--rule, #cfc9bb); } .ds-nav-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; font-family: var(--sans, Archivo, system-ui, sans-serif); font-size: 15px; font-weight: 500; color: var(--ink-2, #2c2a26); text-decoration: none; transition: color 160ms ease; } .ds-nav-link:hover { color: var(--ink, #121212); } .ds-nav-link[aria-current='page'] { color: var(--ink, #121212); font-weight: 700; font-variation-settings: 'wdth' 112; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; } .ds-nav-link:focus-visible { outline: 2px solid var(--accent, #1e3a32); outline-offset: 3px; }"
     },
     {
       "name": "Wall Label",
@@ -337,7 +397,7 @@
       "refersTo": "plinth",
       "description": "The signature component: title, numbered lender line, medium, role, text, and one figure under a 2px rule.",
       "html": "<div class=\"ds-label\"><h3 class=\"ds-label-title\"><a href=\"#\">GST Platform</a></h3><p class=\"ds-lender\"><span class=\"ds-no\">No. 1.1</span>Built at C1X Inc. (jpteam), 2025</p><p class=\"ds-medium\">Go, PostgreSQL, Redis</p><p class=\"ds-role\">Primary contributor</p><p class=\"ds-text\">Filing for accounting firms, where every figure has to reconcile.</p><p class=\"ds-figure\"><span class=\"ds-figure-value\">15 ms</span><span class=\"ds-figure-label\">dashboard load, from over 3,000 ms</span></p></div>",
-      "css": ".ds-label { max-width: 34ch; font-family: var(--sans, Archivo, system-ui, sans-serif); color: var(--ink, #000); background: var(--surface, #eeefec); padding: 16px; } .ds-label p { margin: 0; } .ds-label-title { margin: 0; font-size: 28px; font-weight: 700; font-variation-settings: 'wdth' 112; line-height: 1.08; letter-spacing: -0.015em; } .ds-label-title a { color: inherit; text-decoration: none; background-image: linear-gradient(currentColor, currentColor); background-size: 0% 2px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size 320ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-label-title a:hover, .ds-label-title a:focus-visible { background-size: 100% 2px; } .ds-lender { margin-top: 10px !important; font-size: 15px; font-weight: 600; } .ds-no { margin-right: 0.9em; color: var(--muted, #5c5e59); font-variant-numeric: tabular-nums; } .ds-medium { margin-top: 2px !important; font-size: 14px; font-style: italic; color: var(--ink-2, #2a2b29); } .ds-role { margin-top: 14px !important; font-size: 14px; color: var(--muted, #5c5e59); } .ds-text { margin-top: 10px !important; font-size: 15.5px; line-height: 1.55; color: var(--ink-2, #2a2b29); } .ds-figure { display: grid; gap: 2px; margin-top: 20px !important; padding-top: 12px; border-top: 2px solid var(--ink, #000); } .ds-figure-value { font-size: 26px; font-weight: 700; font-variation-settings: 'wdth' 112; font-variant-numeric: tabular-nums lining-nums; line-height: 1.1; } .ds-figure-label { font-size: 14px; color: var(--muted, #5c5e59); }"
+      "css": ".ds-label { max-width: 34ch; font-family: var(--sans, Archivo, system-ui, sans-serif); color: var(--ink, #121212); background: var(--surface, #efece4); padding: 16px; } .ds-label p { margin: 0; } .ds-label-title { margin: 0; font-size: 28px; font-weight: 700; font-variation-settings: 'wdth' 112; line-height: 1.08; letter-spacing: -0.015em; } .ds-label-title a { color: inherit; text-decoration: none; background-image: linear-gradient(currentColor, currentColor); background-size: 0% 2px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size 320ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-label-title a:hover, .ds-label-title a:focus-visible { background-size: 100% 2px; } .ds-lender { margin-top: 10px !important; font-size: 15px; font-weight: 600; } .ds-no { margin-right: 0.9em; color: var(--muted, #5e5a52); font-variant-numeric: tabular-nums; } .ds-medium { margin-top: 2px !important; font-size: 14px; font-style: italic; color: var(--ink-2, #2c2a26); } .ds-role { margin-top: 14px !important; font-size: 14px; color: var(--muted, #5e5a52); } .ds-text { margin-top: 10px !important; font-size: 15.5px; line-height: 1.55; color: var(--ink-2, #2c2a26); } .ds-figure { display: grid; gap: 2px; margin-top: 20px !important; padding-top: 12px; border-top: 2px solid var(--ink, #121212); } .ds-figure-value { font-size: 26px; font-weight: 700; font-variation-settings: 'wdth' 112; font-variant-numeric: tabular-nums lining-nums; line-height: 1.1; } .ds-figure-label { font-size: 14px; color: var(--muted, #5e5a52); }"
     },
     {
       "name": "Hung Block",
@@ -345,38 +405,39 @@
       "refersTo": "hung-block",
       "description": "A short plinth carrying one figure in wide vinyl, for work whose object cannot be shown.",
       "html": "<div class=\"ds-hung\"><p class=\"ds-hung-fig\"><span class=\"ds-hung-value\">14</span><span class=\"ds-hung-label\">registered experiments</span></p></div>",
-      "css": ".ds-hung { display: flex; align-items: flex-end; aspect-ratio: 16 / 7; max-width: 420px; padding: 20px; background: var(--plinth, #d4d5d0); border-radius: 0; font-family: var(--sans, Archivo, system-ui, sans-serif); color: var(--ink, #000); } .ds-hung-fig { display: grid; gap: 6px; margin: 0; } .ds-hung-value { font-size: 44px; font-weight: 800; font-variation-settings: 'wdth' 125; font-variant-numeric: tabular-nums lining-nums; line-height: 1; letter-spacing: -0.02em; } .ds-hung-label { font-size: 14px; color: var(--ink-2, #2a2b29); }"
+      "css": ".ds-hung { display: flex; align-items: flex-end; aspect-ratio: 16 / 7; max-width: 420px; padding: 20px; background: var(--plinth, #dcd7cb); border-radius: 0; font-family: var(--sans, Archivo, system-ui, sans-serif); color: var(--ink, #121212); } .ds-hung-fig { display: grid; gap: 6px; margin: 0; } .ds-hung-value { font-size: 44px; font-weight: 800; font-variation-settings: 'wdth' 125; font-variant-numeric: tabular-nums lining-nums; line-height: 1; letter-spacing: -0.02em; } .ds-hung-label { font-size: 14px; color: var(--ink-2, #2c2a26); }"
     },
     {
       "name": "Specimen",
       "kind": "chip",
       "refersTo": "specimen-held",
-      "description": "One registered experiment: plinth when held, black when failed, outlined when open, blue on hover.",
+      "description": "One registered experiment: plinth when held, black when failed, outlined when open, gallery green on hover.",
       "html": "<div class=\"ds-specimens\"><a href=\"#\" class=\"ds-specimen\" data-state=\"held\"><svg viewBox=\"0 0 12 12\" width=\"14\" height=\"14\" aria-hidden=\"true\"><circle cx=\"6\" cy=\"6\" r=\"4.5\" fill=\"currentColor\"/></svg><span class=\"ds-sp-id\">exp-004</span><span class=\"ds-sp-title\">Cost-aware allocation holds</span></a><a href=\"#\" class=\"ds-specimen\" data-state=\"failed\"><svg viewBox=\"0 0 12 12\" width=\"14\" height=\"14\" aria-hidden=\"true\"><path d=\"M2.2 2.2 9.8 9.8 M9.8 2.2 2.2 9.8\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" fill=\"none\"/></svg><span class=\"ds-sp-id\">exp-009</span><span class=\"ds-sp-title\">Allocation under measured costs</span></a><a href=\"#\" class=\"ds-specimen\" data-state=\"open\"><svg viewBox=\"0 0 12 12\" width=\"14\" height=\"14\" aria-hidden=\"true\"><circle cx=\"6\" cy=\"6\" r=\"4.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" stroke-dasharray=\"2.2 1.8\"/></svg><span class=\"ds-sp-id\">exp-012</span><span class=\"ds-sp-title\">Generation II, not yet run</span></a></div>",
-      "css": ".ds-specimens { display: grid; grid-template-columns: repeat(auto-fill, minmax(188px, 1fr)); gap: 6px; font-family: var(--sans, Archivo, system-ui, sans-serif); } .ds-specimen { display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; min-height: 112px; padding: 14px 14px 16px; background: var(--plinth, #d4d5d0); color: var(--ink, #000); text-decoration: none; transition: background-color 200ms ease, color 200ms ease; } .ds-specimen svg { align-self: center; } .ds-specimen[data-state='failed'] { background: var(--ink, #000); color: var(--surface, #eeefec); } .ds-specimen[data-state='open'] { background: transparent; box-shadow: inset 0 0 0 1px var(--ink, #000); } .ds-specimen:hover, .ds-specimen:focus-visible { background: var(--accent, #3a52ee); color: var(--accent-ink, #eeefec); box-shadow: none; outline: none; } .ds-sp-id { font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; } .ds-sp-title { grid-column: 1 / -1; font-size: 14px; line-height: 1.35; }"
+      "css": ".ds-specimens { display: grid; grid-template-columns: repeat(auto-fill, minmax(188px, 1fr)); gap: 6px; font-family: var(--sans, Archivo, system-ui, sans-serif); } .ds-specimen { display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; min-height: 112px; padding: 14px 14px 16px; background: var(--plinth, #dcd7cb); color: var(--ink, #121212); text-decoration: none; transition: background-color 200ms ease, color 200ms ease; } .ds-specimen svg { align-self: center; } .ds-specimen[data-state='failed'] { background: var(--ink, #121212); color: var(--surface, #efece4); } .ds-specimen[data-state='open'] { background: transparent; box-shadow: inset 0 0 0 1px var(--ink, #121212); } .ds-specimen:hover, .ds-specimen:focus-visible { background: var(--accent, #1e3a32); color: var(--accent-ink, #f2eee4); box-shadow: none; outline: none; } .ds-sp-id { font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; } .ds-sp-title { grid-column: 1 / -1; font-size: 14px; line-height: 1.35; }"
     },
     {
       "name": "Jump Link",
       "kind": "card",
       "refersTo": "jump-link",
-      "description": "A plinth-grey block linking to a research program, blue on hover.",
+      "description": "A plinth-grey block linking to a research program, gallery green on hover.",
       "html": "<a href=\"#\" class=\"ds-jump\"><span class=\"ds-jump-name\">FRONTIER</span><span class=\"ds-jump-count\">9 experiments</span></a>",
-      "css": ".ds-jump { display: inline-grid; gap: 2px; min-width: 14rem; padding: 16px 20px; background: var(--plinth, #d4d5d0); color: var(--ink, #000); font-family: var(--sans, Archivo, system-ui, sans-serif); text-decoration: none; transition: background-color 180ms ease, color 180ms ease; } .ds-jump:hover, .ds-jump:focus-visible { background: var(--accent, #3a52ee); color: var(--accent-ink, #eeefec); outline: none; } .ds-jump-name { font-size: 19px; font-weight: 800; font-variation-settings: 'wdth' 125; } .ds-jump-count { font-size: 14px; }"
+      "css": ".ds-jump { display: inline-grid; gap: 2px; min-width: 14rem; padding: 16px 20px; background: var(--plinth, #dcd7cb); color: var(--ink, #121212); font-family: var(--sans, Archivo, system-ui, sans-serif); text-decoration: none; transition: background-color 180ms ease, color 180ms ease; } .ds-jump:hover, .ds-jump:focus-visible { background: var(--accent, #1e3a32); color: var(--accent-ink, #f2eee4); outline: none; } .ds-jump-name { font-size: 19px; font-weight: 800; font-variation-settings: 'wdth' 125; } .ds-jump-count { font-size: 14px; }"
     },
     {
       "name": "Exit Wall",
       "kind": "custom",
       "refersTo": "exit-wall",
-      "description": "The footer: a blue wall with the ask in wide black vinyl and plaster links under a 2px black rule.",
+      "description": "The footer: a gallery-green wall with the ask in wide plaster lettering and plaster links under a 2px plaster rule.",
       "html": "<footer class=\"ds-exit\"><a href=\"#\" class=\"ds-exit-ask\">Write to Keshav</a><p class=\"ds-exit-addr\">For a system that has to be right, or an experiment worth running.</p><div class=\"ds-exit-row\"><a href=\"#\" class=\"ds-exit-link\">GitHub</a><a href=\"#\" class=\"ds-exit-link\">LinkedIn</a></div></footer>",
-      "css": ".ds-exit { background: var(--accent, #3a52ee); color: var(--accent-ink, #eeefec); padding: 48px 24px 24px; font-family: var(--sans, Archivo, system-ui, sans-serif); } .ds-exit-ask { display: inline-block; color: var(--ink, #000); font-size: 56px; font-weight: 800; font-variation-settings: 'wdth' 125; line-height: 0.98; letter-spacing: -0.03em; text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.12em; text-decoration-color: transparent; transition: text-decoration-color 240ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-exit-ask:hover, .ds-exit-ask:focus-visible { text-decoration-color: currentColor; outline-color: var(--accent-ink, #eeefec); } .ds-exit-addr { margin: 16px 0 0; font-size: 17px; } .ds-exit-row { display: flex; gap: 4px; margin-top: 48px; padding-top: 20px; border-top: 2px solid var(--ink, #000); } .ds-exit-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: inherit; font-size: 15px; font-weight: 600; text-decoration: none; } .ds-exit-link:hover { text-decoration: underline; text-underline-offset: 0.25em; } .ds-exit-link:focus-visible { outline: 2px solid var(--accent-ink, #eeefec); outline-offset: 3px; }"
+      "css": ".ds-exit { background: var(--accent, #1e3a32); color: var(--accent-ink, #f2eee4); padding: 48px 24px 24px; font-family: var(--sans, Archivo, system-ui, sans-serif); } .ds-exit-ask { display: inline-block; color: var(--accent-ink, #f2eee4); font-size: 56px; font-weight: 800; font-variation-settings: 'wdth' 125; line-height: 0.98; letter-spacing: -0.03em; text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.12em; text-decoration-color: transparent; transition: text-decoration-color 240ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-exit-ask:hover, .ds-exit-ask:focus-visible { text-decoration-color: currentColor; outline-color: var(--accent-ink, #f2eee4); } .ds-exit-addr { margin: 16px 0 0; font-size: 17px; } .ds-exit-row { display: flex; gap: 4px; margin-top: 48px; padding-top: 20px; border-top: 2px solid var(--accent-ink, #f2eee4); } .ds-exit-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: inherit; font-size: 15px; font-weight: 600; text-decoration: none; } .ds-exit-link:hover { text-decoration: underline; text-underline-offset: 0.25em; } .ds-exit-link:focus-visible { outline: 2px solid var(--accent-ink, #f2eee4); outline-offset: 3px; }"
     }
   ],
   "narrative": {
     "northStar": "The Exhibition of Working Systems",
-    "overview": "The site is a white-cube show. Every project is an object on a grey plinth with a museum wall label beside it; the four kinds of work are four rooms (Production, Open source, Research, Independent), walked in the order a floor plan draws them. The visitor enters through a wall drenched in exhibition blue, walks plaster rooms lettered in black vinyl, and leaves through a second blue wall that asks them to write. Nothing is decoration: the drawings on the plinths are made from published figures, and the one number that matters on each label sits in the same place every time so objects can be compared across rooms.\n\nDensity is gallery density: generous wall space between objects (64 to 112px), labels held to about 34 characters, one object at a time in full light. The world is light only, flat, square-cornered and typographic. Depth comes from the plinth's grey block and from light, never from shadow. Motion is light: an exhibit's plinth comes up from shadow when it reaches the middle of the view or is hovered, and nothing slides in.\n\nThis world replaced the dark phosphor \"field report\" (dot field, Newsreader, Plex, JetBrains labels), which was rejected along with a light type-led homepage, a cinematic index, an illustrated field guide and a LaTeX report look. The developer-portfolio arrangement (hero, featured-card grid, dark terminal chrome) is the explicit anti-reference.",
+    "overview": "The site is a painted national-gallery room: calm and heavy, not a cool white cube. Every project is an object on a warm grey plinth with a museum wall label beside it; the four kinds of work are four rooms (Production, Open source, Research, Independent), walked in the order a floor plan draws them. The visitor enters through a wall painted deep gallery green and lettered in plaster, walks warm plaster rooms lettered in black vinyl, and leaves through a second green wall that asks them to write. The one action, writing to Keshav, is a muted brass plaque. Nothing is decoration: the drawings on the plinths are made from published figures, and the one number that matters on each label sits in the same place every time so objects can be compared across rooms.\n\nDensity is gallery density: generous wall space between objects (64 to 112px), labels held to about 34 characters, one object at a time in full light. The world is light only, flat, square-cornered and typographic. Depth comes from the plinth's grey block and from light, never from shadow. Motion is light: an exhibit's plinth comes up from shadow when it reaches the middle of the view or is hovered, and nothing slides in.\n\nThis world replaced the dark phosphor \"field report\" (dot field, Newsreader, Plex, JetBrains labels), which was rejected along with a light type-led homepage, a cinematic index, an illustrated field guide and a LaTeX report look. The developer-portfolio arrangement (hero, featured-card grid, dark terminal chrome) is the explicit anti-reference. Its first palette, a cool white cube with an exhibition blue (#3a52ee), was replaced by this painted gallery green with brass.",
     "keyCharacteristics": [
-      "One exhibition blue, used as whole walls at entrance and exit and as small affordances in between.",
+      "One gallery green, painted as whole walls at entrance and exit and used as small affordances in between; everything lettered on it is plaster.",
+      "One muted brass for actions, always with black lettering.",
       "One family, Archivo, whose width axis carries the hierarchy: wide cut for vinyl titles, semi-wide for object titles, normal for labels and reading.",
       "The wall label is the component language: number, title, lender and date, medium, role, text, figure, always in that order.",
       "Grey plinth blocks instead of cards; square corners everywhere; no shadows.",
@@ -386,12 +447,17 @@
     "rules": [
       {
         "name": "The Two Walls Rule",
-        "body": "Exhibition Blue fills a whole surface only twice per page: the entrance wall and the exit wall. Everywhere else it is an affordance no larger than a button, a numeral or a hover state.",
+        "body": "Gallery Green fills a whole surface only twice per page: the entrance wall and the exit wall. Everywhere else it is an affordance no larger than a button hover, a numeral or a hover state.",
         "section": "colors"
       },
       {
-        "name": "The Vinyl Size Rule",
-        "body": "Black lettering on blue is allowed only at display sizes (the show title, the exit wall's \"Write to Keshav\", 44px and up at weight 800). Everything smaller on blue, including the floor plan, credits, notes and links, is set in plaster.",
+        "name": "The Plaster on Green Rule",
+        "body": "Everything lettered on the green walls is plaster, at every size: the show title, the exit wall's \"Write to Keshav\", the floor plan, credits, notes, links and the 2px rules. Black never letters the green; black letters plaster and brass.",
+        "section": "colors"
+      },
+      {
+        "name": "The Brass Action Rule",
+        "body": "Brass is for actions only and always carries black lettering. It never fills a wall, a section or a status.",
         "section": "colors"
       },
       {
@@ -427,11 +493,12 @@
     ],
     "dos": [
       "Do set every surface on Plaster and stand every object on a Plinth Grey block with square corners.",
-      "Do keep Exhibition Blue to the entrance and exit walls plus button-sized affordances (the Two Walls Rule).",
-      "Do letter in black on blue only at display size and weight; set everything smaller on blue in plaster (the Vinyl Size Rule).",
+      "Do keep Gallery Green to the entrance and exit walls plus button-sized affordances (the Two Walls Rule).",
+      "Do letter everything on the green walls in plaster, at every size (the Plaster on Green Rule).",
+      "Do set actions in Brass with black lettering, and only actions (the Brass Action Rule).",
       "Do carry hierarchy with Archivo's width axis: wdth 125 for vinyl titles, 112 for object titles and figures, normal for reading.",
       "Do give every object a wall label in the fixed order, with its catalogue number from the room order and its one figure in the fixed place at the foot.",
-      "Do head labels, tables, ledgers and plaques with a 2px black rule and divide rows with 1px hairlines.",
+      "Do head labels, tables and ledgers with a 2px black rule (2px plaster on the green walls) and divide rows with 1px hairlines.",
       "Do express arrival as light on the plinth and keep every exhibit lit under reduced motion or without JavaScript.",
       "Do pair every status with its word and its drawn shape: held, failed, open."
     ],
@@ -443,7 +510,8 @@
       "Don't build featured-card grids, a hero-plus-cards homepage or terminal chrome.",
       "Don't slide, scale or fade exhibits and labels into place.",
       "Don't hang raster imagery as an exhibit; the objects are drawings made from published figures.",
-      "Don't flood a room's plaster with blue or use blue as a section background between the two walls."
+      "Don't flood a room's plaster with green or use green as a section background between the two walls.",
+      "Don't letter the green walls in black, put green lettering on brass, or bring back the exhibition blue; blue survives only as plot-support inside figures."
     ]
   }
 }

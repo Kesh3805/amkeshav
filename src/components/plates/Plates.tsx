@@ -23,7 +23,7 @@ export function ReadModelPlate() {
   const ticks = Array.from({ length: 301 }, (_, i) => i);
   const fast = (15 / 3000) * span;
   return (
-    <Frame label="3,000 milliseconds drawn as a long ruler of ticks, and under 15 milliseconds as a single thin blue slab at its start.">
+    <Frame label="3,000 milliseconds drawn as a long ruler of ticks, and under 15 milliseconds as a single thin green slab at its start.">
       <text x={x0} y={330} className={s.huge} fill="none" stroke="currentColor" strokeWidth={2} opacity={0.5}>
         3,000
       </text>
@@ -238,7 +238,7 @@ export function GatesPlate() {
   let x = 110;
   const die = Math.sqrt(24000) * k;
   return (
-    <Frame label="Squares sized by gate count: sha256, aes and chacha20 dwarf the blue outline of the 24,000-cell die budget; crc3 is a speck.">
+    <Frame label="Squares sized by gate count: sha256, aes and chacha20 dwarf the green outline of the 24,000-cell die budget; crc3 is a speck.">
       {designs.map((d) => {
         const side = Math.sqrt(d.gates) * k;
         const gx = x;

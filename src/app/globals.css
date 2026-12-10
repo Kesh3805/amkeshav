@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 /*
-  The exhibition (the redesign of 10 Dec 2026). The site is a show of working systems: plaster walls, black vinyl
-  lettering, one exhibition blue that drenches the entrance and exit walls, grey plinths under the objects. One
+  The exhibition (the redesign of 10 Dec 2026). The site is a show of working systems: plaster walls, black lettering,
+  deep gallery green painted on the entrance and exit walls (plaster lettering there), brass for actions, grey plinths under the objects. One
   type family, Archivo: its wide cut is the vinyl, its normal cut sets labels and reading. Monospace is for code only.
 
   Semantic tokens. Components reach for these; the older names are aliases kept so nothing breaks.
@@ -10,30 +10,34 @@
     --plinth                   the grey block an object stands on
     --ink / --ink-2 / --muted text: primary, secondary, label metadata
     --rule                     hairlines
-    --accent / --accent-ink    exhibition blue, and the plaster lettering set on it
-    --on-accent-2              secondary lettering on the blue wall
+    --accent / --accent-ink    gallery green, and the plaster lettering set on it
+    --on-accent-2              secondary lettering on the green wall
+    --brass / --brass-ink      actions: muted brass with black lettering
     --status-pos / -neg / -open  verdicts: held, failed, open (every state also has a word)
     --plot-*                   series colours inside figures
 */
 
 :root {
-  --surface: #eeefec;
-  --surface-2: #e3e4e0;
-  --plinth: #d4d5d0;
-  --ink: #000000;
-  --ink-rgb: 0, 0, 0;
-  --accent-rgb: 58, 82, 238;
-  --ink-2: #2a2b29;
-  --muted: #5c5e59;
-  --rule: #c6c7c2;
-  --accent: #3a52ee;
-  --accent-ink: #eeefec;
+  --surface: #efece4;
+  --surface-2: #e5e1d6;
+  --plinth: #dcd7cb;
+  --ink: #121212;
+  --ink-rgb: 18, 18, 18;
+  --accent-rgb: 30, 58, 50;
+  --ink-2: #2c2a26;
+  --muted: #5e5a52;
+  --rule: #cfc9bb;
+  --accent: #1e3a32;
+  --accent-ink: #f2eee4;
+  /* Muted brass: the one colour for actions. Always carries black lettering. */
+  --brass: #b8893a;
+  --brass-ink: #121212;
   --on-accent-2: var(--accent-ink);
   --status-pos: #1f6b37;
   --status-neg: #b3261e;
   --status-open: var(--muted);
 
-  --plot-support: #3a52ee;
+  --plot-support: #2e5eaa;
   --plot-refute: #c8321c;
   --plot-pass: #1f7a3d;
   --plot-mixed: #a86400;

@@ -32,7 +32,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#eeefec",
+  themeColor: "#1e3a32",
 };
 
 // Marks that scripts run, so motion that needs them can wait for them; without JS everything shows at once.
