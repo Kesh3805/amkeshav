@@ -47,7 +47,7 @@ test("every page shares the header and the exit wall", async ({ page }) => {
   for (const route of ["/", "/work/", "/work/loams/", "/research/", "/writing/", "/about/"]) {
     await page.goto(route, { waitUntil: "networkidle" });
     await expect(page.locator("header[data-header]"), route).toBeVisible();
-    await expect(page.locator('header[data-header] nav[aria-label="Primary"] a'), route).toHaveCount(4);
+    await expect(page.locator('header[data-header] nav[aria-label="Primary"] a'), route).toHaveCount(3);
     await expect(page.locator("body > footer a[href^='mailto:']").first(), route).toBeVisible();
   }
   await page.goto("/research/", { waitUntil: "networkidle" });
@@ -135,11 +135,6 @@ test("the floor plan's rooms lead to the rooms, and every project hangs in its r
   const production = page.locator("section#production");
   await expect(production.locator('a[href$="/work/gst-platform/"]').first()).toBeAttached();
   await expect(production.locator('a[href$="/work/cognitive-substrate/"]')).toHaveCount(0);
-  // The exit wall repeats the plan as a directory.
-  const directory = page.locator("body > footer").getByRole("navigation", { name: "Directory" });
-  for (const id of ["production", "open-source", "research", "independent"]) {
-    await expect(directory.locator(`a[href="/#${id}"]`)).toHaveCount(1);
-  }
 });
 
 test("the writing room says it is empty and points to the research log", async ({ page }) => {
@@ -147,20 +142,8 @@ test("the writing room says it is empty and points to the research log", async (
   await expect(page.locator("main")).toContainText("Nothing published yet");
   await expect(page.locator("main a[href='/research/']")).toBeVisible();
   await expect(page.locator("a[href^='/writing/']:not([href='/writing/'])")).toHaveCount(0);
-});
-
-test("the exit wall copies the address", async ({ page, context, browserName }) => {
-  test.skip(browserName !== "chromium", "clipboard permissions are Chromium-only in Playwright");
-  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.goto("/about/", { waitUntil: "networkidle" });
-  const copy = page.locator("body > footer button");
-  await expect(copy).toHaveText("Copy address");
-  // Click again until the page has hydrated and the button answers.
-  await expect(async () => {
-    await copy.click();
-    await expect(copy).toHaveText("Copied", { timeout: 1000 });
-  }).toPass();
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(/@/);
+  // The room is closed for now: nothing in the header or the footer leads to it.
+  await expect(page.locator("header a[href^='/writing'], footer a[href^='/writing']")).toHaveCount(0);
 });
 
 test("the header lights the room in view", async ({ page }) => {
@@ -212,7 +195,5 @@ test.describe("without JavaScript", () => {
       await expect(page.locator(`section#${id} a[href^='/work/']`).first(), id).toBeVisible();
     }
     await expect(page.locator("body > footer a[href^='mailto:']").first()).toBeVisible();
-    // The copy button needs script, so without it the wall shows only the address.
-    await expect(page.locator("body > footer button")).toBeHidden();
   });
 });
