@@ -289,8 +289,6 @@ The /work page is the exhibition checklist: one table per room, headed by the ro
 ### Exit Wall
 The footer: a Gallery Green wall with "Write to Keshav" in wide plaster lettering at clamp(44px, 7vw, 104px) (10.62:1), its underline appearing on hover; under it the address, underlined, and the one-line reason; then, under a 2px plaster rule, GitHub, LinkedIn and Ostrium Labs on the left and the colophon on the right. Nothing else: the header carries the pages and the entrance carries the floor plan.
 
-### Empty Room
-A section with nothing in it (Writing, for now) says so in its PageHead note ("Nothing published yet"), then shows a bare plinth block with one sentence and a black block link to the record that does exist (the research log). No placeholder posts, no "coming soon".
 
 ## Do's and Don'ts
 
