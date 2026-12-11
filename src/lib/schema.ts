@@ -15,30 +15,27 @@ export const workSchema = z.object({
     label: z.string(),
     tone: z.enum(["built", "partial", "negative"]),
   }),
-  plate: z.enum(["readmodel", "crates", "impact", "intervals", "tally", "gates"]).optional(),
+  plate: z
+    .enum(["readmodel", "crates", "impact", "intervals", "tally", "gates"])
+    .optional(),
   order: z.number().int(),
   featured: z.boolean().default(false),
   stack: z.array(z.string()).default([]),
   research: z.string().optional(),
-  facts: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
+  facts: z
+    .array(z.object({ value: z.string(), label: z.string() }))
+    .default([]),
   links: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
   /** An experimental presentation of the work, linked at the end of its sheet, after the evidence
       (ChatGPT's placement ruling, 12 Nov 2026): never a prerequisite for understanding the sheet. */
-  deepDive: z.object({ label: z.string(), href: z.string(), note: z.string() }).optional(),
+  deepDive: z
+    .object({ label: z.string(), href: z.string(), note: z.string() })
+    .optional(),
   maturity: z
-    .array(z.object({ name: z.string(), status: stageStatus, evidence: z.string() }))
+    .array(
+      z.object({ name: z.string(), status: stageStatus, evidence: z.string() }),
+    )
     .default([]),
-});
-
-export const writingSchema = z.object({
-  title: z.string(),
-  slug: z.string(),
-  description: z.string(),
-  publishedAt: z.coerce.date(),
-  updatedAt: z.coerce.date().optional(),
-  tags: z.array(z.string()).default([]),
-  relatedProjects: z.array(z.string()).default([]),
-  featured: z.boolean().default(false),
 });
 
 export const verdict = z.enum([
@@ -96,20 +93,28 @@ export const exp009NomogramSchema = z.object({
   source: z.string(),
   casesFull: z.number().int().positive(),
   chargePerCase: z.number().positive(),
-  fit: z.object({ fixedMs: z.number().positive(), perCaseMs: z.number().positive() }),
+  fit: z.object({
+    fixedMs: z.number().positive(),
+    perCaseMs: z.number().positive(),
+  }),
   candidates: z.number().int(),
   fail: z.number().int(),
   savingModelled: z.number(),
   savingMeasured: z.number(),
   savingMeasuredCi: z.tuple([z.number(), z.number()]),
   fixedShare: z.number(),
-  columns: z.tuple([z.literal("k"), z.literal("medianWallEarlyMs"), z.literal("medianWallFullMs")]),
+  columns: z.tuple([
+    z.literal("k"),
+    z.literal("medianWallEarlyMs"),
+    z.literal("medianWallFullMs"),
+  ]),
   /** One row per FAIL candidate: [cases run before the first failure, median early-stop ms, median full ms]. */
-  failing: z.array(z.tuple([z.number().int().positive(), z.number(), z.number()])),
+  failing: z.array(
+    z.tuple([z.number().int().positive(), z.number(), z.number()]),
+  ),
 });
 
 export type Work = z.infer<typeof workSchema>;
-export type Writing = z.infer<typeof writingSchema>;
 export type Program = z.infer<typeof programSchema>;
 export type Experiment = z.infer<typeof experimentSchema>;
 export type Verdict = z.infer<typeof verdict>;
