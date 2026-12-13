@@ -20,7 +20,8 @@
   font-family: var(--display);
   font-size: clamp(44px, 7vw, 104px);
   font-weight: 800;
-  font-variation-settings: var(--wide);
+  /* Opens to the wide cut as the exit wall comes into view (SiteMotion, data-widen). */
+  font-variation-settings: "wdth" var(--w, 125);
   line-height: 0.98;
   letter-spacing: -0.03em;
   text-decoration: underline;

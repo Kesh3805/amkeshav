@@ -28,12 +28,53 @@
   margin: 0;
   color: var(--accent-ink);
   font-family: var(--display);
-  font-size: clamp(44px, 6.4vw, 96px);
+  font-size: clamp(42px, 5.8vw, 86px);
   font-weight: 800;
   font-variation-settings: var(--wide);
   line-height: 0.98;
   letter-spacing: -0.03em;
   text-wrap: balance;
+}
+
+/* The entrance opens on the width axis: each word arrives condensed and widens into the wall's lettering, then
+   the credit, the statement, the plan and the plaque come up in turn. Only with scripts and motion allowed. */
+@keyframes widen {
+  from {
+    font-variation-settings: "wdth" 62;
+    opacity: 0.15;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :global(.js) .word {
+    animation: widen 1100ms var(--ease-out) both;
+    animation-delay: calc(120ms + var(--i) * 70ms);
+  }
+  :global(.js) .credit,
+  :global(.js) .statementBlock,
+  :global(.js) .planBlock,
+  :global(.js) .plaque {
+    animation: rise 900ms var(--ease-out) both;
+  }
+  :global(.js) .credit {
+    animation-delay: 620ms;
+  }
+  :global(.js) .planBlock {
+    animation-delay: 420ms;
+  }
+  :global(.js) .statementBlock {
+    animation-delay: 760ms;
+  }
+  :global(.js) .plaque {
+    animation-delay: 900ms;
+  }
 }
 
 .credit {
@@ -152,7 +193,8 @@
   font-family: var(--display);
   font-size: clamp(88px, 11vw, 168px);
   font-weight: 800;
-  font-variation-settings: var(--wide);
+  /* Opens from condensed to wide as the room comes into view (SiteMotion, data-widen). */
+  font-variation-settings: "wdth" var(--w, 125);
   line-height: 0.8;
   letter-spacing: -0.04em;
   color: var(--accent);
@@ -163,10 +205,15 @@
   margin: 0;
   font-family: var(--display);
   font-size: var(--t-section);
-  font-weight: 800;
-  font-variation-settings: var(--wide);
+  font-weight: 700;
+  font-variation-settings: "wdth" 118;
   line-height: 0.95;
   letter-spacing: -0.025em;
+  scroll-margin-top: calc(var(--header) + 24px);
+}
+
+.roomName:focus {
+  outline: none;
 }
 
 .catalogue .roomName {
@@ -187,18 +234,66 @@
   gap: clamp(64px, 8vw, 112px);
 }
 
-.hung {
+/* The signature object: the GST ruler, then what it cost beside its wall label. */
+.signature {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 56px var(--gap);
-  margin: clamp(64px, 8vw, 112px) 0 0;
-  padding: 0;
-  list-style: none;
+  gap: clamp(40px, 5vw, 64px);
 }
 
-.objects + .hung {
-  padding-top: 40px;
-  border-top: 1px solid var(--rule);
+.coda {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 32px var(--gap);
+  align-items: end;
+}
+
+.coda > :last-child {
+  grid-column: 9 / -1;
+}
+
+.codaNote {
+  grid-column: 1 / span 6;
+  max-width: 46ch;
+  padding-top: 12px;
+  border-top: 2px solid var(--ink);
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.codaNote p {
+  margin: 0;
+}
+
+.codaTitle {
+  margin-bottom: 8px !important;
+  font-family: var(--display);
+  font-size: 19px;
+  font-weight: 700;
+  font-variation-settings: var(--semi);
+  color: var(--ink);
+}
+
+/* A room's index: the works with no drawing, one ruled row each. */
+.index {
+  margin-top: clamp(64px, 8vw, 112px);
+}
+
+.objects + .index {
+  padding-top: 0;
+}
+
+.indexTitle {
+  margin: 0 0 18px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.indexList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 /* ------------------------------------------------------------------ specimens */
@@ -241,8 +336,9 @@
     grid-row: auto;
     padding-top: 0;
   }
-  .hung {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .coda > :last-child,
+  .codaNote {
+    grid-column: 1 / -1;
   }
 }
 
@@ -285,8 +381,5 @@
   }
   .roomNo {
     font-size: 88px;
-  }
-  .hung {
-    grid-template-columns: 1fr;
   }
 }

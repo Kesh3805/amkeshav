@@ -3,6 +3,7 @@ import { Archivo, JetBrains_Mono } from "next/font/google";
 import { Footer } from "@/components/chrome/Footer";
 import { Header } from "@/components/chrome/Header";
 import { Unfold } from "@/components/figures/Unfold";
+import { SiteMotion } from "@/components/motion/SiteMotion";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -52,6 +53,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="main">{children}</main>
         <Footer />
         <Unfold />
+        <SiteMotion />
       </body>
     </html>
   );

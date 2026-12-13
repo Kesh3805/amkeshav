@@ -30,6 +30,10 @@
   display: none;
 }
 
+.hintPan {
+  display: none;
+}
+
 .plinth:focus-visible {
   outline-offset: 4px;
 }
@@ -80,8 +84,7 @@
   inset: 0;
 }
 
-.exhibit,
-.hung {
+.exhibit {
   position: relative;
 }
 
@@ -134,39 +137,181 @@
   color: var(--muted);
 }
 
-/* A hung work: a short plinth with its one figure, the label beneath. */
-.hung .label {
-  max-width: none;
-  margin-top: 20px;
-}
+/* ------------------------------------------------------------------ a room's index
 
-.block {
-  display: flex;
-  align-items: flex-end;
-  aspect-ratio: 16 / 7;
-  padding: 20px;
-  background: var(--plinth);
-}
+   The works with no drawing, one ruled row each: number, title and lender, the text, and the one figure (or the
+   state, with its shape) at the end. The whole row answers the title link and lights green on hover. */
 
-.blockFigure {
+.row {
+  position: relative;
   display: grid;
-  gap: 6px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 4fr) minmax(0, 4fr) minmax(0, 3fr) 28px;
+  gap: 8px var(--gap);
+  align-items: start;
+  padding: 24px 0 28px;
+  border-top: 1px solid var(--rule);
+  transition:
+    background-color 220ms ease,
+    color 220ms ease;
+}
+
+.row:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.row p {
   margin: 0;
 }
 
-.blockValue {
-  font-family: var(--display);
-  font-size: clamp(30px, 3vw, 44px);
-  font-weight: 800;
-  font-variation-settings: var(--wide);
-  font-variant-numeric: tabular-nums lining-nums;
-  line-height: 1;
-  letter-spacing: -0.02em;
+.rowNo {
+  padding-top: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
 }
 
-.blockLabel {
+.rowTitle {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(24px, 2.3vw, 32px);
+  font-weight: 700;
+  font-variation-settings: var(--semi);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+
+.rowLink {
+  text-decoration: none;
+}
+
+.rowLink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.rowLender {
+  margin-top: 10px !important;
   font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.rowMedium {
+  font-weight: 400;
+  font-style: italic;
   color: var(--ink-2);
+}
+
+.rowText {
+  display: grid;
+  gap: 10px;
+  padding-top: 4px;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.rowRole {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.rowFigure {
+  display: grid;
+  gap: 4px;
+  padding-top: 2px;
+}
+
+.rowValue {
+  font-family: var(--display);
+  font-size: clamp(24px, 2.2vw, 30px);
+  font-weight: 700;
+  font-variation-settings: var(--semi);
+  font-variant-numeric: tabular-nums lining-nums;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.rowState {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 700;
+  font-variation-settings: var(--semi);
+  line-height: 1.2;
+}
+
+.rowState svg {
+  width: 0.8em;
+  height: 0.8em;
+  flex: none;
+}
+
+.rowCaption {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.rowArrow {
+  padding-top: 4px;
+  font-size: 22px;
+  line-height: 1;
+  justify-self: end;
+  transition: translate 260ms var(--ease-out);
+}
+
+/* The row lights the way a specimen does: green, lettered in plaster. Inset to the page margin. */
+.row::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(-1 * min(var(--margin), 24px));
+  z-index: -1;
+  background: var(--accent);
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.row {
+  isolation: isolate;
+}
+
+.row:hover,
+.row:focus-within {
+  color: var(--accent-ink);
+}
+
+.row:hover::before,
+.row:focus-within::before {
+  opacity: 1;
+}
+
+.row:hover :is(.rowNo, .rowMedium, .rowText, .rowRole, .rowCaption),
+.row:focus-within :is(.rowNo, .rowMedium, .rowText, .rowRole, .rowCaption) {
+  color: var(--accent-ink);
+}
+
+.row:hover .rowArrow,
+.row:focus-within .rowArrow {
+  translate: 6px 0;
+}
+
+.row:has(.rowLink:focus-visible) {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: -4px;
+}
+
+.row:has(.rowLink:focus-visible) .rowLink {
+  outline: none;
+}
+
+/* Glyphs take the colour of the text they sit with. */
+.rowState :global(svg) {
+  color: inherit;
 }
 
 /* ------------------------------------------------------------------ lighting
@@ -230,5 +375,38 @@
   }
   .label {
     max-width: 60ch;
+  }
+  /* With motion, the drawing pans by itself: no swipe, no fade at the edge. */
+  .plinth[data-pan] {
+    overflow: hidden;
+    mask-image: none;
+  }
+  .object:has(.plinth[data-pan]) .hintSwipe {
+    display: none;
+  }
+  .object:has(.plinth[data-pan]) .hintPan {
+    display: inline;
+  }
+  .row {
+    grid-template-columns: minmax(0, 1fr) 28px;
+    gap: 14px 12px;
+    padding: 20px 0 24px;
+  }
+  .rowNo,
+  .rowMain,
+  .rowText,
+  .rowFigure {
+    grid-column: 1;
+  }
+  .rowNo {
+    padding-top: 0;
+  }
+  .rowArrow {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .rowFigure {
+    padding-top: 10px;
+    border-top: 2px solid currentColor;
   }
 }

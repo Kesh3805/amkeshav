@@ -316,6 +316,29 @@ figcaption {
   transition-delay: calc(var(--i, 0) * var(--unfold-step));
 }
 
+/* ---------------------------------------------------------------- arriving blocks
+
+  A block marked data-reveal (index rows, specimens) comes up once as it enters the view. Only blocks that start
+  below the fold are held back (SiteMotion.tsx); reduced motion and no-JS show everything at once. */
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal="pending"] {
+    opacity: 0;
+    translate: 0 22px;
+  }
+  [data-reveal="in"] {
+    animation: reveal-in 900ms var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 70ms);
+  }
+}
+
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    translate: 0 22px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

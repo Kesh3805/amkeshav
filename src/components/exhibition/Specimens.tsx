@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { Glyph } from "@/components/figures/Status";
 import { experimentAnchor, type getPrograms } from "@/lib/content";
 import type { Verdict } from "@/lib/schema";
@@ -47,10 +48,10 @@ export function Specimens({ programs }: { programs: Programs }) {
             </Link>
           </p>
           <ol className={s.row} aria-label={`${p.title} experiments`}>
-            {p.experiments.map((e) => {
+            {p.experiments.map((e, i) => {
               const st = stateOf(e.verdict);
               return (
-                <li key={e.id}>
+                <li key={e.id} data-reveal style={{ "--i": i % 8 } as CSSProperties}>
                   <Link href={`/research/#${experimentAnchor(p.slug, e.id)}`} className={s.specimen} data-state={st}>
                     <Glyph shape={glyph[st]} />
                     <span className={s.id}>{e.id}</span>

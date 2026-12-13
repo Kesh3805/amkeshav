@@ -6,7 +6,7 @@ export function Footer() {
   return (
     <footer id="site-footer" className={s.footer}>
       <div className={`wrap ${s.inner}`}>
-        <a href={`mailto:${site.email}`} className={s.write}>
+        <a href={`mailto:${site.email}`} className={s.write} data-widen="125">
           Write to Keshav
         </a>
         <p className={s.address}>

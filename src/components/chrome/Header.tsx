@@ -22,6 +22,7 @@ export function Header() {
           Write to me
         </a>
       </div>
+      <span className={s.progress} aria-hidden="true" />
     </header>
   );
 }

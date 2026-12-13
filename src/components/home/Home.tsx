@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Exhibit, HungLabel } from "@/components/exhibition/Exhibit";
+import type { CSSProperties } from "react";
+import { Exhibit, IndexRow, WallLabel } from "@/components/exhibition/Exhibit";
 import { FloorPlan, type Room } from "@/components/exhibition/FloorPlan";
 import { Lights } from "@/components/exhibition/Lights";
 import { Specimens, tallyOf } from "@/components/exhibition/Specimens";
@@ -7,6 +8,7 @@ import { plates } from "@/components/plates/Plates";
 import { getPrograms, getWork, type WorkEntry } from "@/lib/content";
 import { roomsOf } from "@/lib/rooms";
 import { site } from "@/lib/site";
+import { GstRuler } from "./GstRuler";
 import s from "./Home.module.css";
 
 /*
@@ -17,6 +19,8 @@ import s from "./Home.module.css";
   is the exit wall.
 */
 
+const title = ["Has", "to", "be", "right.", "Allowed", "to", "be", "wrong."];
+
 export function Home() {
   const work = getWork();
   const programs = getPrograms();
@@ -25,6 +29,24 @@ export function Home() {
   const plan: Room[] = byRoom.map((r) => ({ id: r.id, n: r.n, name: r.name, count: r.works.length }));
 
   const show = (w: WorkEntry, no: string) => {
+    // The GST platform is the show's signature object: its ruler is built down as you scroll.
+    if (w.slug === "gst-platform") {
+      return (
+        <div key={w.slug} className={s.signature}>
+          <GstRuler />
+          <div className={s.coda}>
+            <div className={s.codaNote}>
+              <p className={s.codaTitle}>What it cost</p>
+              <p>
+                A contract. Every writer that changes return state must emit the event, and freshness is a short
+                bounded window rather than a guarantee.
+              </p>
+            </div>
+            <WallLabel w={w} no={no} />
+          </div>
+        </div>
+      );
+    }
     const Plate = w.plate ? plates[w.plate] : null;
     return Plate ? (
       <Exhibit key={w.slug} w={w} no={no}>
@@ -39,7 +61,12 @@ export function Home() {
         <div className={`wrap ${s.entranceInner}`}>
           <div className={s.titleBlock}>
             <h1 id="show-title" className={s.show}>
-              Has to be right. Allowed to be&nbsp;wrong.
+              {title.map((word, i) => (
+                <span key={i} className={s.word} style={{ "--i": i } as CSSProperties}>
+                  {word}
+                  {i < title.length - 1 ? (i === title.length - 2 ? "\u00a0" : " ") : ""}
+                </span>
+              ))}
             </h1>
             <p className={s.credit}>Backends, open source and experiments by Keshav, 2024 to now</p>
           </div>
@@ -82,10 +109,10 @@ export function Home() {
           <section key={room.id} id={room.id} data-room={room.name} className={s.room} aria-labelledby={`${room.id}-title`}>
             <div className="wrap">
               <header className={s.roomHead}>
-                <p className={s.roomNo} aria-hidden="true">
+                <p className={s.roomNo} aria-hidden="true" data-widen="125">
                   {room.n}
                 </p>
-                <h2 id={`${room.id}-title`} className={s.roomName}>
+                <h2 id={`${room.id}-title`} className={s.roomName} tabIndex={-1}>
                   {room.name}
                 </h2>
                 <p className={s.roomText}>{room.text}</p>
@@ -94,13 +121,16 @@ export function Home() {
               {shown.length > 0 && <div className={s.objects}>{shown.map((w) => show(w, no(w)))}</div>}
 
               {hung.length > 0 && (
-                <ul className={s.hung} aria-label={`${room.name}: more works`}>
-                  {hung.map((w) => (
-                    <li key={w.slug}>
-                      <HungLabel w={w} no={no(w)} />
-                    </li>
-                  ))}
-                </ul>
+                <div className={s.index}>
+                  <p className={s.indexTitle}>
+                    {shown.length > 0 ? `Also in ${room.name.toLowerCase()}` : `In ${room.name.toLowerCase()}`}
+                  </p>
+                  <ol className={s.indexList} aria-label={`${room.name}: more works`}>
+                    {hung.map((w, i) => (
+                      <IndexRow key={w.slug} w={w} no={no(w)} i={i} />
+                    ))}
+                  </ol>
+                </div>
               )}
 
               {room.id === "research" && (

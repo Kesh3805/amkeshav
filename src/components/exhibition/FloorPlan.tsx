@@ -1,7 +1,8 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties, type MouseEvent } from "react";
+import { gsap } from "@/lib/gsap";
 import s from "./FloorPlan.module.css";
 
 export type Room = { id: string; n: number; name: string; count: number };
@@ -27,6 +28,44 @@ const walls = [
 
 const works = (n: number) => `${n} ${n === 1 ? "work" : "works"}`;
 
+/**
+  Walking into a room: the room's floor on the plan grows into a plaster wall that fills the screen, with the
+  room's number and name lettered on it; behind it the page moves to the room, and the wall lifts away. Without
+  motion the link is a plain jump to the section.
+*/
+function walkInto(e: MouseEvent<Element>, r: Room) {
+  if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const target = document.getElementById(r.id);
+  const floor = e.currentTarget.querySelector("rect");
+  if (!target || !floor) return;
+  e.preventDefault();
+
+  const b = floor.getBoundingClientRect();
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const from = `inset(${b.top}px ${vw - b.right}px ${vh - b.bottom}px ${b.left}px)`;
+
+  const wall = document.createElement("div");
+  wall.className = s.door;
+  wall.setAttribute("aria-hidden", "true");
+  wall.innerHTML = `<div class="wrap ${s.doorInner}"><span class="${s.doorNo}">${r.n}</span><span class="${s.doorName}">${r.name}</span></div>`;
+  wall.style.clipPath = from;
+  document.body.appendChild(wall);
+  const heading = target.querySelector<HTMLElement>("h2");
+
+  gsap
+    .timeline({ onComplete: () => wall.remove() })
+    .to(wall, { clipPath: "inset(0px 0px 0px 0px)", duration: 0.62, ease: "power3.inOut" })
+    .fromTo(wall.firstElementChild, { opacity: 0, "--w": 62 }, { opacity: 1, "--w": 125, duration: 0.5, ease: "power2.out" }, 0.28)
+    .add(() => {
+      history.pushState(null, "", `#${r.id}`);
+      target.scrollIntoView({ block: "start", behavior: "instant" });
+      heading?.focus({ preventScroll: true });
+    })
+    .to(wall, { clipPath: "inset(0px 0px 100% 0px)", duration: 0.7, ease: "power3.inOut" }, "+=0.18");
+}
+
 /** The entrance wall's plan: each room is a door into its section of the page. */
 export function FloorPlan({ rooms }: { rooms: Room[] }) {
   return (
@@ -35,7 +74,13 @@ export function FloorPlan({ rooms }: { rooms: Room[] }) {
         {rooms.map((r) => {
           const g = geometry[r.id];
           return (
-            <a key={r.id} href={`#${r.id}`} className={s.room} aria-label={`Room ${r.n}, ${r.name}: ${works(r.count)}`}>
+            <a
+              key={r.id}
+              href={`#${r.id}`}
+              className={s.room}
+              aria-label={`Room ${r.n}, ${r.name}: ${works(r.count)}`}
+              onClick={(e) => walkInto(e, r)}
+            >
               <rect x={g.x} y={g.y} width={g.w} height={g.h} className={s.floor} />
               <text x={g.x + 18} y={g.y + 38} className={s.num}>
                 {r.n}
@@ -49,8 +94,8 @@ export function FloorPlan({ rooms }: { rooms: Room[] }) {
             </a>
           );
         })}
-        {walls.map((d) => (
-          <path key={d} d={d} className={s.wall} />
+        {walls.map((d, i) => (
+          <path key={d} d={d} className={s.wall} pathLength={1} style={{ "--i": i } as CSSProperties} />
         ))}
         <path d="M-34 92 L-12 105 L-34 118 Z" className={s.arrow} />
       </svg>

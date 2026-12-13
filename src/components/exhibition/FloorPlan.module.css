@@ -136,3 +136,77 @@
     clip: rect(0 0 0 0);
   }
 }
+
+/* ------------------------------------------------------------------ the plan draws itself, once
+
+   On the entrance wall the walls are drawn in turn as the page opens, then the room numbers come up. Only with
+   scripts and motion allowed; otherwise the plan is there, finished. */
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :global(.js) .entrance .wall {
+    stroke-dasharray: 1 1;
+    animation: draw 1200ms var(--ease-out) both;
+    animation-delay: calc(420ms + var(--i) * 160ms);
+  }
+  :global(.js) .entrance .room text {
+    animation: settle 700ms ease both;
+    animation-delay: 1150ms;
+  }
+  :global(.js) .entrance .arrow {
+    animation: settle 500ms ease both;
+    animation-delay: 1500ms;
+  }
+}
+
+/* ------------------------------------------------------------------ walking into a room
+
+   The wall that covers the screen while the page moves to a room (FloorPlan.tsx, walkInto): plaster, lettered
+   with the room's number in green and its name in black vinyl, as on the room's own head. */
+
+.door {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: var(--surface);
+  color: var(--ink);
+  pointer-events: none;
+}
+
+.doorInner {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+}
+
+.doorNo {
+  font-family: var(--display);
+  font-size: clamp(140px, 22vw, 320px);
+  font-weight: 800;
+  font-variation-settings: "wdth" var(--w, 125);
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  color: var(--accent);
+}
+
+.doorName {
+  font-family: var(--display);
+  font-size: clamp(40px, 6vw, 88px);
+  font-weight: 700;
+  font-variation-settings: "wdth" 118;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+}

@@ -1,5 +1,6 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
+import { Glyph } from "@/components/figures/Status";
 import type { WorkEntry } from "@/lib/content";
 import { plainStack } from "@/lib/tools";
 import s from "./Exhibit.module.css";
@@ -53,16 +54,22 @@ export function WallLabel({ w, no, figure: showFigure = true }: { w: WorkEntry; 
   );
 }
 
-/** A large exhibit: the object on its plinth, the label to its right. The drawing scrolls sideways on a phone. */
+/**
+  A large exhibit: the object on its plinth, the label to its right. On a phone the drawing keeps a legible size;
+  it pans past as the page scrolls (SiteMotion), or scrolls sideways under reduced motion.
+*/
 export function Exhibit({ w, no, children }: { w: WorkEntry; no: string; children: ReactNode }) {
   return (
     <article className={s.exhibit} data-exhibit>
       <div className={s.object}>
-        <div className={s.plinth} tabIndex={0} role="group" aria-label={`Drawing: ${w.short}`}>
-          <div className={s.drawing}>{children}</div>
+        <div className={s.plinth} tabIndex={0} role="group" aria-label={`Drawing: ${w.short}`} data-plinth>
+          <div className={s.drawing} data-drawing>
+            {children}
+          </div>
         </div>
         <p className={s.scrollHint} aria-hidden="true">
-          Swipe the drawing sideways to see all of it.
+          <span className={s.hintSwipe}>Swipe the drawing sideways to see all of it.</span>
+          <span className={s.hintPan}>The drawing moves across as you scroll.</span>
         </p>
       </div>
       <WallLabel w={w} no={no} />
@@ -70,31 +77,52 @@ export function Exhibit({ w, no, children }: { w: WorkEntry; no: string; childre
   );
 }
 
+const toneShape = { built: "pos", partial: "half", negative: "neg" } as const;
+
 /**
-  Work whose object cannot be shown (private code, unreleased): a short plinth carries its one figure in vinyl,
-  or its state where it published none, and the label hangs beneath.
+  A room's other works, the ones with no drawing to stand on a plinth (private code, unreleased): one ruled row
+  each in the room's index, with the work's one figure, or its state where it published none, set at the end.
 */
-export function HungLabel({ w, no }: { w: WorkEntry; no: string }) {
+export function IndexRow({ w, no, i }: { w: WorkEntry; no: string; i: number }) {
   const figure = w.facts[0];
+  const [state, ...detail] = w.status.label.split(/\s[·—]\s|,\s/);
   return (
-    <article className={s.hung} data-exhibit>
-      <div className={s.block}>
-        {figure ? (
-          <p className={s.blockFigure}>
-            <span className={s.blockValue}>{figure.value}</span>
-            <span className={s.blockLabel}>{figure.label}</span>
-          </p>
-        ) : (
-          // The state's first clause is the word on the plinth; any detail after it sits small beneath.
-          <p className={s.blockFigure}>
-            <span className={s.blockValue}>{w.status.label.split(/\s[·—]\s|,\s/)[0]}</span>
-            {w.status.label.split(/\s[·—]\s|,\s/).length > 1 && (
-              <span className={s.blockLabel}>{w.status.label.split(/\s[·—]\s|,\s/).slice(1).join(", ")}</span>
-            )}
-          </p>
-        )}
+    <li className={s.row} data-reveal style={{ "--i": i } as CSSProperties}>
+      <p className={s.rowNo}>No. {no}</p>
+      <div className={s.rowMain}>
+        <h3 className={s.rowTitle}>
+          <Link href={`/work/${w.slug}/`} className={s.rowLink}>
+            {w.short}
+          </Link>
+        </h3>
+        <p className={s.rowLender}>
+          {lenderOf(w)}
+          {w.period ? `, ${w.period}` : ""}. <span className={s.rowMedium}>{plainStack(w.stack).slice(0, 4).join(", ")}</span>
+        </p>
       </div>
-      <WallLabel w={w} no={no} figure={false} />
-    </article>
+      <div className={s.rowText}>
+        <p>{w.summary}</p>
+        <p className={s.rowRole}>{w.role}</p>
+      </div>
+      <p className={s.rowFigure}>
+        {figure ? (
+          <>
+            <span className={s.rowValue}>{figure.value}</span>
+            <span className={s.rowCaption}>{figure.label}</span>
+          </>
+        ) : (
+          <>
+            <span className={s.rowState}>
+              <Glyph shape={toneShape[w.status.tone]} />
+              {state}
+            </span>
+            {detail.length > 0 && <span className={s.rowCaption}>{detail.join(", ")}</span>}
+          </>
+        )}
+      </p>
+      <span className={s.rowArrow} aria-hidden="true">
+        →
+      </span>
+    </li>
   );
 }

@@ -23,7 +23,7 @@ colors:
 typography:
   display:
     fontFamily: "Archivo, system-ui, sans-serif"
-    fontSize: "clamp(44px, 6.4vw, 96px)"
+    fontSize: "clamp(42px, 5.8vw, 86px)"
     fontWeight: 800
     lineHeight: 0.98
     letterSpacing: "-0.03em"
@@ -118,10 +118,9 @@ components:
   plinth:
     backgroundColor: "{colors.plinth}"
     rounded: "{rounded.none}"
-  hung-block:
-    backgroundColor: "{colors.plinth}"
-    rounded: "{rounded.none}"
-    padding: "20px"
+  index-row-hover:
+    backgroundColor: "{colors.gallery-green}"
+    textColor: "{colors.plaster-lettering}"
   specimen-held:
     backgroundColor: "{colors.plinth}"
     textColor: "{colors.vinyl}"
@@ -156,7 +155,7 @@ components:
 
 The site is a painted national-gallery room: calm and heavy, not a cool white cube. Every project is an object on a warm grey plinth with a museum wall label beside it; the four kinds of work are four rooms (Production, Open source, Research, Independent), walked in the order a floor plan draws them. The visitor enters through a wall painted deep gallery green and lettered in plaster, walks warm plaster rooms lettered in black vinyl, and leaves through a second green wall that asks them to write. The one action, writing to Keshav, is a muted brass plaque. Nothing is decoration: the drawings on the plinths are made from published figures, and the one number that matters on each label sits in the same place every time so objects can be compared across rooms.
 
-Density is gallery density: generous wall space between objects (64 to 112px), labels held to about 34 characters, one object at a time in full light. The world is light only, flat, square-cornered and typographic. Depth comes from the plinth's grey block and from light, never from shadow. Motion is light: an exhibit's plinth comes up from shadow when it reaches the middle of the view or is hovered, and nothing slides in.
+Density is gallery density: generous wall space between objects (64 to 112px), labels held to about 34 characters, one object at a time in full light. The world is light only, flat, square-cornered and typographic. Depth comes from the plinth's grey block and from light, never from shadow. Motion is the visit itself: the floor plan is walked, the signature object is built down as you scroll, lettering opens on the width axis as it comes into view, and drawings are plotted as their plinths rise. Every moving thing has a finished state that is in the markup from the first render.
 
 This world replaced the dark phosphor "field report" (dot field, Newsreader, Plex, JetBrains labels), which was rejected along with a light type-led homepage, a cinematic index, an illustrated field guide and a LaTeX report look. The developer-portfolio arrangement (hero, featured-card grid, dark terminal chrome) is the explicit anti-reference. Its first palette, a cool white cube with an exhibition blue (#3a52ee), was replaced by this painted gallery green with brass.
 
@@ -183,7 +182,7 @@ A warm, quiet gallery (plaster, plinth grey, black vinyl) with one deep painted 
 ### Neutral
 - **Plaster** (`plaster`): the warm wall. Page background and header background.
 - **Recessed Plaster** (`plaster-recess`): a panel set into the wall. Table-row hover, the targeted experiment record, the reproduce-command panel.
-- **Plinth Grey** (`plinth`): the warm block an object stands on. Behind every drawing, every hung-label figure block, every held specimen and every research jump link. Drawings are printed straight onto it (plates read `--plate` as plinth).
+- **Plinth Grey** (`plinth`): the warm block an object stands on. Behind every drawing, every held specimen and every research jump link. Drawings are printed straight onto it (plates read `--plate` as plinth).
 - **Black Vinyl** (`vinyl`, `--ink`): primary lettering on plaster, the 2px rules that head labels and tables, failed specimens. A soft black (#121212), not pure black.
 - **Secondary Ink** (`ink-secondary`): label text, medium lines, summaries, inactive nav links (9.97:1 on plinth).
 - **Label Grey** (`label-grey`): catalogue numbers, figure captions, dates, table heads. Metadata only, never running text (5.81:1 on plaster, 4.78:1 on plinth).
@@ -211,11 +210,11 @@ A warm, quiet gallery (plaster, plinth grey, black vinyl) with one deep painted 
 **Character:** One grotesk family stretched and condensed by its own width axis, the way an exhibition's vinyl lettering and its printed labels come from one house style. Wide and heavy reads as lettering applied to a wall; normal width reads as a label you stand close to.
 
 ### Hierarchy
-- **Display** (800, wdth 125, clamp(44px, 6.4vw, 96px), 0.98): the show title on the entrance wall, page titles (PageHead, clamp(34px, 7.5vw, 96px)), the exit wall's ask, the next-case title.
-- **Room number** (800, wdth 125, clamp(88px, 11vw, 168px), 0.8, Gallery Green): each room's numeral, as painted on the floor plan.
-- **Headline** (800, wdth 125, 56px / 44px / 34px by breakpoint, 0.95): room names and section titles.
+- **Display** (800, wdth 125, clamp(42px, 5.8vw, 86px), 0.98): the show title on the entrance wall, page titles (PageHead, clamp(34px, 6.6vw, 84px)), the exit wall's ask, the next-case title. The only heading set this loud.
+- **Room number** (800, wdth 62 opening to 125 on scroll, clamp(88px, 11vw, 168px), 0.8, Gallery Green): each room's numeral, as painted on the floor plan.
+- **Headline** (700, wdth 118, 56px / 44px / 34px by breakpoint, 0.95): room names and section titles. A step quieter than Display, so the show title stays the loudest thing on the page.
 - **Title** (700, wdth 112, 28px / 23px, 1.08): an object's title on its wall label; checklist room names at the same size in the wide cut.
-- **Figure** (700, wdth 112, 26px, tabular lining numerals): the one number at the foot of a wall label. Larger on hung blocks (800, wdth 125, clamp(30px, 3vw, 44px)) and case-page facts (800, wdth 112, 40px).
+- **Figure** (700, wdth 112, 26px, tabular lining numerals): the one number at the foot of a wall label. The same size at the end of an index row, and larger on case-page facts (800, wdth 112, 40px).
 - **Lead** (400, 21px / 18px, 1.5): the wall text under a page title.
 - **Body** (400, 17px / 16px, 1.6): reading. Line length held to 38rem in prose, 46 to 60ch in room and label text.
 - **Lender** (600, 15px): the label's lender-and-date line, led by its catalogue number in Label Grey.
@@ -237,20 +236,28 @@ The entrance wall fills the first screen less a 72px strip, so room 1's plaster 
 
 Each room opens with a head on the same grid: numeral in 2 columns, name in 5, room text in the last 5. A large exhibit is an 8:4 split, plinth left and label right, labels bottom-aligned to the plinth. Hung works run three across (two under 1100px, one under 720px). Rooms are separated by large vertical space (clamp(80px, 12vw, 160px)) and a hairline; objects within a room by clamp(64px, 8vw, 112px).
 
-Case pages run a sticky 3-column margin of stack and links beside an 8-column main column; the research log sets each experiment as a ruled record with a 7rem id column. On phones, drawings keep a legible 760px width and scroll sideways inside their plinth rather than shrinking.
+Case pages run a sticky 3-column margin of stack and links beside an 8-column main column; the research log sets each experiment as a ruled record with a 7rem id column. On phones, drawings keep a legible 760px width and pan across inside their plinth as the page scrolls (a sideways swipe under reduced motion) rather than shrinking.
 
 ## Elevation & Depth
 
 The system is flat. There are no drop shadows anywhere. Depth is conveyed by two means: the plinth's grey block, which lifts an object off the plaster by tone alone, and light. Under JavaScript, an exhibit whose plinth is away from the middle third of the view sits under a 16% cool-dark overlay; when it enters that band, or is hovered or focused, the overlay fades over 700ms and the object is in full light. The wall label is never dimmed. With reduced motion or without JavaScript every plinth is lit.
 
 ### Named Rules
-**The Lighting Rule.** Things are lit, not moved. An exhibit's arrival is a change of light on its plinth; exhibits and labels never slide, scale or fade in. (Figure drawings may unfold their lines from their origin, with the final values in the markup from the first render.)
+**The Lighting Rule.** An exhibit's plinth is lit when it stands in the middle of the view, and sits in a light shadow otherwise. The wall label is never dimmed.
+
+**The Motion Rule.** Motion belongs to the visit, never to decoration, and it is tied to scroll so the visitor sets its pace:
+- *Walking.* A room on the floor plan grows into a plaster wall lettered with the room's number and name; the page moves behind it and the wall lifts away.
+- *Building.* The signature object (the GST returns status query) is pinned and built down as you scroll: 3,000 ms of ticks pull back to one green slab while the numeral counts down and narrows on the width axis. A three-step rail says where you are.
+- *Opening.* Display lettering arrives condensed (wdth 62) and opens to its cut: the show title on load, page titles on load, room numerals and the exit wall's ask as they come into view.
+- *Plotting.* A drawing is plotted left to right as its plinth rises into view. On a phone it pans across instead.
+- *Arriving.* Index rows and specimens come up once, staggered, only if they start below the fold.
+With reduced motion or without JavaScript, every one of these is a plain, finished document: no pinning, no hidden content, the ruler as a figure with its steps as a list.
 
 **The Flat Wall Rule.** No box-shadow lifts a surface. An outline where one is needed (the open specimen) is a 1px inset line, not a shadow.
 
 ## Shapes
 
-Square corners throughout (0px). Every block is a rectangle of a single flat tone: plinth, hung block, specimen, jump link, plaque button, header button. Structure is drawn with rules: a 2px black rule heads a wall label's figure, a table and an experiment ledger; on the green walls the plaque and the exit wall's link row are headed by a 2px plaster rule; 1px hairlines divide rows, rooms and records; 1px black rules head case-page margins and "next" links. The floor plan is drawn with thick square-capped walls with open door gaps. Status shapes are small drawn SVG marks (filled circle, cross, dashed ring) at 0.95em.
+Square corners throughout (0px). Every block is a rectangle of a single flat tone: plinth, specimen, jump link, plaque button, header button. Structure is drawn with rules: a 2px black rule heads a wall label's figure, a table and an experiment ledger; on the green walls the plaque and the exit wall's link row are headed by a 2px plaster rule; 1px hairlines divide rows, rooms and records; 1px black rules head case-page margins and "next" links. The floor plan is drawn with thick square-capped walls with open door gaps. Status shapes are small drawn SVG marks (filled circle, cross, dashed ring) at 0.95em.
 
 ## Components
 
@@ -267,13 +274,16 @@ There are no cards. The container is the plinth.
 - **Background:** Plinth Grey.
 - **Shadow Strategy:** none; see the Lighting Rule.
 - **Border:** none.
-- **Internal Padding:** 20px on hung blocks; drawings fill the plinth edge to edge at 16:10.
+- **Internal Padding:** drawings fill the plinth edge to edge at 16:10.
 
 ### Wall Label (signature)
 The label beside every object, always in one order: title (Title style, linked, a 2px underline drawing across on hover, the whole label answering the link); lender line led by "No. 1.2" in Label Grey; medium in italic Secondary Ink; the part played in Label Grey; the text at 15.5px; then the one figure at its foot under a 2px black rule, value over caption. Where a work published no figure, its state stands in that place. Labels are held to 34ch beside a plinth and 60ch on phones. The catalogue number is the same object number on the homepage, the checklist and the case page.
 
-### Hung Label
-For work whose object cannot be shown (private code, unreleased): a short 16:7 plinth block carrying the work's one figure in wide vinyl, or its state, with the wall label hung beneath without a second figure.
+### Room Index
+For work whose object cannot be shown (private code, unreleased): one ruled row per work under a small "Also in this room" line, in the order No., title with lender and medium, text and part played, then the one figure (or the state, with its drawn shape) at the end and an arrow. The whole row answers the title link; on hover or focus it lights Gallery Green, lettered in plaster, and the arrow steps forward. Rows arrive once, staggered. Under 900px a row stacks, with the figure under a 2px rule.
+
+### The Ruler (signature)
+The GST platform on the homepage: a pinned stage of the No. and title, the numeral (wdth tracking the value), a ruler of 300 ten-millisecond ticks over a ghost of the full 3,000 ms, the green slab, and a three-step rail (Before, The change, After) with one step's text lit. Below it, what the change cost beside the work's wall label.
 
 ### Specimens
 Every registered experiment as a small square block in rows per program, in auto-fill columns of at least 188px with 6px gaps. Held: plinth. Failed: black with plaster lettering. Open: transparent with a 1px inset black line. Hover and focus: Gallery Green with plaster lettering. Each carries its shape, its id at 13px weight 700, its title, and a screen-reader word for the state. A key above the rows names the three states.
@@ -309,7 +319,7 @@ The footer: a Gallery Green wall with "Write to Keshav" in wide plaster letterin
 - **Don't** use monospace for labels, metadata or figure annotation; it is for code only.
 - **Don't** set uppercase tracked kickers or eyebrows above headings; metadata belongs in the label, in sentence case.
 - **Don't** build featured-card grids, a hero-plus-cards homepage or terminal chrome.
-- **Don't** slide, scale or fade exhibits and labels into place.
+- **Don't** animate anything that is not tied to the visit (walking, building, opening, plotting, arriving), and never hide text that has no finished state in the markup.
 - **Don't** hang raster imagery as an exhibit; the objects are drawings made from published figures.
 - **Don't** flood a room's plaster with green or use green as a section background between the two walls.
 - **Don't** letter the green walls in black, put green lettering on brass, or bring back the exhibition blue; blue survives only as `plot-support` inside figures.
