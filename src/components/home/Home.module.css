@@ -264,6 +264,9 @@
 
 .coda > :last-child {
   grid-column: 9 / -1;
+  /* The wall label's link answers across the whole label (Exhibit.module.css, .titleLink::after). Outside an
+     exhibit that cover needs its own frame here, or it stretches over the first screen. */
+  position: relative;
 }
 
 .codaNote {

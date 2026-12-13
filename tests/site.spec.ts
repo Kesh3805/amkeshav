@@ -194,6 +194,23 @@ test("the floor plan's rooms lead to the rooms, and every project hangs in its r
   ).toHaveCount(0);
 });
 
+// Nothing lies over the entrance wall: a tap on a room of the plan walks into that room.
+for (const [width, height] of [
+  [1440, 900],
+  [390, 844],
+]) {
+  test(`the floor plan takes a click at ${width}×${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto("/", { waitUntil: "networkidle" });
+    await page
+      .getByRole("navigation", { name: "Floor plan" })
+      .getByRole("link", { name: /^Room 3, Research/ })
+      .click();
+    await expect(page).toHaveURL(/#research$/);
+    await expect(page.locator("section#research h2")).toBeInViewport();
+  });
+}
+
 test("the writing section is gone: no page, and nothing links to it", async ({
   page,
 }) => {
