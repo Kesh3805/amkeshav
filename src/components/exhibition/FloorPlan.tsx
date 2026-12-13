@@ -33,12 +33,12 @@ const works = (n: number) => `${n} ${n === 1 ? "work" : "works"}`;
   room's number and name lettered on it; behind it the page moves to the room, and the wall lifts away. Without
   motion the link is a plain jump to the section.
 */
-function walkInto(e: MouseEvent<Element>, r: Room) {
+function walkInto(e: MouseEvent<HTMLAnchorElement>, r: Room) {
   if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const target = document.getElementById(r.id);
-  const floor = e.currentTarget.querySelector("rect");
-  if (!target || !floor) return;
+  const floor = e.currentTarget;
+  if (!target) return;
   e.preventDefault();
 
   const b = floor.getBoundingClientRect();
@@ -66,39 +66,54 @@ function walkInto(e: MouseEvent<Element>, r: Room) {
     .to(wall, { clipPath: "inset(0px 0px 100% 0px)", duration: 0.7, ease: "power3.inOut" }, "+=0.18");
 }
 
-/** The entrance wall's plan: each room is a door into its section of the page. */
+/* The plan's frame: the viewBox the walls are drawn in, so the HTML rooms can sit on the same grid. */
+const frame = { x: -44, y: -12, w: 668, h: 384 };
+const pct = (n: number) => `${(n * 100).toFixed(4)}%`;
+
+/**
+  The entrance wall's plan: each room is a door into its section of the page. The rooms are ordinary links laid
+  over the drawing, so they take a click, a tap or a key like any other link; the walls are drawn on top and let
+  the pointer through.
+*/
 export function FloorPlan({ rooms }: { rooms: Room[] }) {
   return (
     <nav aria-label="Floor plan" className={s.entrance}>
-      <svg viewBox="-44 -12 668 384" className={s.svg} role="presentation">
+      <div className={s.plan}>
         {rooms.map((r) => {
           const g = geometry[r.id];
+          const place: CSSProperties = {
+            left: pct((g.x - frame.x) / frame.w),
+            top: pct((g.y - frame.y) / frame.h),
+            width: pct(g.w / frame.w),
+            height: pct(g.h / frame.h),
+          };
           return (
             <a
               key={r.id}
               href={`#${r.id}`}
               className={s.room}
+              style={place}
               aria-label={`Room ${r.n}, ${r.name}: ${works(r.count)}`}
               onClick={(e) => walkInto(e, r)}
             >
-              <rect x={g.x} y={g.y} width={g.w} height={g.h} className={s.floor} />
-              <text x={g.x + 18} y={g.y + 38} className={s.num}>
-                {r.n}
-              </text>
-              <text x={g.x + 18} y={g.y + 72} className={s.name}>
-                {r.name}
-              </text>
-              <text x={g.x + 18} y={g.y + 98} className={s.count}>
-                {works(r.count)}
-              </text>
+              <span className={s.num}>{r.n}</span>
+              <span className={s.name}>{r.name}</span>
+              <span className={s.count}>{works(r.count)}</span>
             </a>
           );
         })}
-        {walls.map((d, i) => (
-          <path key={d} d={d} className={s.wall} pathLength={1} style={{ "--i": i } as CSSProperties} />
-        ))}
-        <path d="M-34 92 L-12 105 L-34 118 Z" className={s.arrow} />
-      </svg>
+        <svg
+          viewBox={`${frame.x} ${frame.y} ${frame.w} ${frame.h}`}
+          className={s.svg}
+          aria-hidden="true"
+          focusable="false"
+        >
+          {walls.map((d, i) => (
+            <path key={d} d={d} className={s.wall} pathLength={1} style={{ "--i": i } as CSSProperties} />
+          ))}
+          <path d="M-34 92 L-12 105 L-34 118 Z" className={s.arrow} />
+        </svg>
+      </div>
       <p className={s.caption}>Floor plan. The entrance is on the left; the rooms run in order.</p>
     </nav>
   );

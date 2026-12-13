@@ -36,12 +36,27 @@
   text-wrap: balance;
 }
 
-/* The entrance opens on the width axis: each word arrives condensed and widens into the wall's lettering, then
-   the credit, the statement, the plan and the plaque come up in turn. Only with scripts and motion allowed. */
-@keyframes widen {
+/* The entrance opens word by word: each word rises out of a line cut at its baseline, already at its final width
+   so the title never rewraps, then the credit, the statement, the plan and the plaque come up in turn. Only with
+   scripts and motion allowed. */
+.word {
+  display: inline-block;
+  vertical-align: top;
+  /* Room for ascenders and descenders outside the tight line height, so the cut hides only the rising word. The
+     negative margins give the room back, so the lines sit exactly as they do without motion. */
+  padding-block: 0.12em 0.16em;
+  margin-block: -0.12em -0.16em;
+  overflow: clip;
+}
+
+.wordInner {
+  display: inline-block;
+}
+
+@keyframes lift {
   from {
-    font-variation-settings: "wdth" 62;
-    opacity: 0.15;
+    translate: 0 120%;
+    opacity: 0.2;
   }
 }
 
@@ -53,8 +68,8 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  :global(.js) .word {
-    animation: widen 1100ms var(--ease-out) both;
+  :global(.js) .wordInner {
+    animation: lift 900ms var(--ease-out) both;
     animation-delay: calc(120ms + var(--i) * 70ms);
   }
   :global(.js) .credit,

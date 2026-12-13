@@ -259,9 +259,10 @@
   color: var(--ink);
   opacity: 0;
   visibility: hidden;
+  /* The outgoing step clears before the next one comes up, so the two texts never sit on top of each other. */
   transition:
-    opacity 260ms var(--ease-out),
-    visibility 0s linear 260ms;
+    opacity 140ms ease-in,
+    visibility 0s linear 140ms;
 }
 
 .scene[data-live] .step[data-active] .stepTitle {
@@ -272,8 +273,8 @@
   opacity: 1;
   visibility: visible;
   transition:
-    opacity 360ms var(--ease-out) 80ms,
-    visibility 0s;
+    opacity 340ms var(--ease-out) 150ms,
+    visibility 0s linear 150ms;
 }
 
 /* ------------------------------------------------------------------ smaller screens */

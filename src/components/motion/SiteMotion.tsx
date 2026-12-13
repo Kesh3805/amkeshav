@@ -49,7 +49,7 @@ export function SiteMotion() {
             io.unobserve(e.target);
           }
         },
-        { rootMargin: "0px 0px -12% 0px" },
+        { rootMargin: "0px 0px -4% 0px" },
       );
       reveals.forEach((el) => io.observe(el));
 

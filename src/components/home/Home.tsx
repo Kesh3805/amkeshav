@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { CSSProperties } from "react";
+import { Fragment, type CSSProperties } from "react";
 import { Exhibit, IndexRow, WallLabel } from "@/components/exhibition/Exhibit";
 import { FloorPlan, type Room } from "@/components/exhibition/FloorPlan";
 import { Lights } from "@/components/exhibition/Lights";
@@ -62,10 +62,14 @@ export function Home() {
           <div className={s.titleBlock}>
             <h1 id="show-title" className={s.show}>
               {title.map((word, i) => (
-                <span key={i} className={s.word} style={{ "--i": i } as CSSProperties}>
-                  {word}
+                <Fragment key={i}>
+                  <span className={s.word}>
+                    <span className={s.wordInner} style={{ "--i": i } as CSSProperties}>
+                      {word}
+                    </span>
+                  </span>
                   {i < title.length - 1 ? (i === title.length - 2 ? "\u00a0" : " ") : ""}
-                </span>
+                </Fragment>
               ))}
             </h1>
             <p className={s.credit}>Backends, open source and experiments by Keshav, 2024 to now</p>

@@ -1,8 +1,18 @@
+/* The plan is drawn in a 668 × 384 frame. The rooms are links placed on that frame in percentages; their
+   lettering is sized against the plan's width (cqi), so it scales with the drawing exactly as the walls do. */
+.plan {
+  position: relative;
+  container-type: inline-size;
+}
+
 .svg {
+  position: relative;
+  z-index: 1;
   display: block;
   width: 100%;
   height: auto;
   overflow: visible;
+  pointer-events: none;
 }
 
 .wall {
@@ -16,50 +26,61 @@
   fill: currentColor;
 }
 
-.floor {
-  fill: currentColor;
-  fill-opacity: 0;
-  transition: fill-opacity 240ms ease;
-}
-
 .room {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.9cqi 2.7cqi;
   color: inherit;
+  font-family: var(--display);
+  line-height: 1;
   text-decoration: none;
   outline: none;
 }
 
-.room:hover .floor,
-.room:focus-visible .floor {
-  fill-opacity: 0.14;
+/* The floor lights when the room is pointed at or focused. */
+.room::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  opacity: 0;
+  transition: opacity 240ms ease;
 }
 
-.room:focus-visible .floor {
-  stroke: currentColor;
-  stroke-width: 3;
-  stroke-dasharray: 6 6;
+.room:hover::before,
+.room:focus-visible::before {
+  opacity: 0.14;
+}
+
+.room:focus-visible {
+  outline: 3px dashed currentColor;
+  outline-offset: -12px;
 }
 
 .num,
 .name,
 .count {
-  fill: currentColor;
-  font-family: var(--display);
+  position: relative;
 }
 
 .num {
-  font-size: 30px;
+  font-size: 4.5cqi;
   font-weight: 800;
   font-variation-settings: var(--wide);
 }
 
 .name {
-  font-size: 26px;
+  margin-top: 1.1cqi;
+  font-size: 3.9cqi;
   font-weight: 700;
   font-variation-settings: var(--semi);
 }
 
 .count {
-  font-size: 19px;
+  margin-top: 0.9cqi;
+  font-size: 2.85cqi;
   font-weight: 500;
   opacity: 0.8;
 }
@@ -160,7 +181,7 @@
     animation: draw 1200ms var(--ease-out) both;
     animation-delay: calc(420ms + var(--i) * 160ms);
   }
-  :global(.js) .entrance .room text {
+  :global(.js) .entrance .room > span {
     animation: settle 700ms ease both;
     animation-delay: 1150ms;
   }
