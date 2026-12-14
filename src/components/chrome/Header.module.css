@@ -152,3 +152,30 @@
     }
   }
 }
+
+/* On the homepage the header floats over the scene in the chapter's colours. */
+:global(html.js:has([data-stage])) .header {
+  position: fixed;
+  left: 0;
+  right: 0;
+  background: transparent;
+  border-bottom-color: transparent;
+  color: var(--world-ink);
+}
+
+:global(html.js:has([data-stage])) .link {
+  color: inherit;
+}
+
+:global(html.js:has([data-stage])) .write {
+  border-radius: 999px;
+  background: var(--world-ink);
+  color: var(--world-bg);
+  transition:
+    background-color 700ms ease,
+    color 700ms ease;
+}
+
+:global(html.js:has([data-stage])) .progress {
+  background: currentColor;
+}

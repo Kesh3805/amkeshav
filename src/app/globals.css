@@ -23,14 +23,14 @@
   --plinth: #dcd7cb;
   --ink: #121212;
   --ink-rgb: 18, 18, 18;
-  --accent-rgb: 30, 58, 50;
+  --accent-rgb: 43, 63, 224;
   --ink-2: #2c2a26;
   --muted: #5e5a52;
   --rule: #cfc9bb;
-  --accent: #1e3a32;
-  --accent-ink: #f2eee4;
+  --accent: #2b3fe0;
+  --accent-ink: #f4efe4;
   /* Muted brass: the one colour for actions. Always carries black lettering. */
-  --brass: #b8893a;
+  --brass: #f5b83d;
   --brass-ink: #121212;
   --on-accent-2: var(--accent-ink);
   --status-pos: #1f6b37;
@@ -56,6 +56,8 @@
   --sans: var(--font-archivo), "Archivo", system-ui, sans-serif;
   --mono: var(--font-jetbrains), ui-monospace, monospace;
   --serif: var(--display);
+  /* The second voice: Instrument Serif italic, for the turn in a headline. */
+  --serif-accent: var(--font-instrument), "Instrument Serif", Georgia, serif;
   /* Labels and figure annotation: the wall-label voice, not a monospace costume. */
   --note: var(--sans);
   /* The vinyl: Archivo at its widest. */
@@ -355,4 +357,86 @@ html {
   scrollbar-color: var(--plinth) var(--surface);
   accent-color: var(--accent);
   caret-color: var(--accent);
+}
+
+/* ---------------------------------------------------------------- colour worlds (the homepage)
+
+  Each homepage chapter paints the screen in one colour (src/components/stage/worlds.ts holds the same values for
+  the blocks). With scripts on, the chapter on stage sets <html data-world> and the whole page follows it: every
+  line on screen changes colour with the background at once. Without scripts, each chapter paints itself. */
+
+:root,
+html[data-world="cobalt"],
+html:not(.js) [data-world="cobalt"] {
+  --world-bg: #2b3fe0;
+  --world-ink: #f4efe4;
+  --world-dim: #3a4ef0;
+}
+html[data-world="saffron"],
+html:not(.js) [data-world="saffron"] {
+  --world-bg: #f5b83d;
+  --world-ink: #16161a;
+  --world-dim: #eaa82a;
+}
+html[data-world="mint"],
+html:not(.js) [data-world="mint"] {
+  --world-bg: #bfdcc8;
+  --world-ink: #16161a;
+  --world-dim: #aed0b9;
+}
+html[data-world="coral"],
+html:not(.js) [data-world="coral"] {
+  --world-bg: #f2775a;
+  --world-ink: #16161a;
+  --world-dim: #f68a70;
+}
+html[data-world="night"],
+html:not(.js) [data-world="night"] {
+  --world-bg: #141418;
+  --world-ink: #f4efe4;
+  --world-dim: #212128;
+}
+html[data-world="lilac"],
+html:not(.js) [data-world="lilac"] {
+  --world-bg: #cdc5f4;
+  --world-ink: #16161a;
+  --world-dim: #bdb3ee;
+}
+html[data-world="paper"],
+html:not(.js) [data-world="paper"] {
+  --world-bg: #efebe2;
+  --world-ink: #16161a;
+  --world-dim: #e6e1d5;
+}
+
+html:not(.js) [data-chapter] {
+  background: var(--world-bg);
+  color: var(--world-ink);
+}
+
+html.js body:has([data-stage]) {
+  background: var(--world-bg);
+  color: var(--world-ink);
+  transition:
+    background-color 800ms ease,
+    color 800ms ease;
+}
+
+html.js:has([data-stage]) {
+  background: var(--world-bg);
+  scrollbar-color: color-mix(in srgb, var(--world-ink) 40%, transparent) var(--world-bg);
+}
+
+html.js body:has([data-stage]) ::selection {
+  background: var(--world-ink);
+  color: var(--world-bg);
+}
+
+html.js body:has([data-stage]) :focus-visible {
+  outline-color: currentColor;
+}
+
+/* The homepage ends on its own contact chapter. */
+body:has([data-stage]) #site-footer {
+  display: none;
 }

@@ -1,0 +1,68 @@
+/* The stage sits behind the page: the backdrop word, then the blocks. The chapters' text scrolls over both. */
+
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100vw;
+  /* The large viewport, so a phone's collapsing toolbar doesn't resize the scene on every scroll. */
+  height: 100lvh;
+  opacity: 0;
+  transition: opacity 900ms ease;
+}
+
+.canvas[data-ready="true"] {
+  opacity: 1;
+}
+
+/* The giant word behind the blocks: the chapter's figure, in a tone a step off the background. */
+.word {
+  position: absolute;
+  left: 70%;
+  top: 50%;
+  margin: 0;
+  translate: -50% -50%;
+  font-family: var(--display);
+  font-size: clamp(120px, 17vw, 300px);
+  font-weight: 800;
+  font-variation-settings: "wdth" 125;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  color: var(--world-dim);
+  font-variant-numeric: tabular-nums lining-nums;
+  transition: color 700ms ease;
+}
+
+.word[data-counter="none"] {
+  font-variant-numeric: normal;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .arrive {
+    animation: arrive 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    font-variation-settings: "wdth" 62;
+    letter-spacing: 0.02em;
+  }
+}
+
+@media (max-aspect-ratio: 17/20) {
+  .word {
+    left: 50%;
+    top: 31%;
+    font-size: clamp(72px, 26vw, 220px);
+  }
+}

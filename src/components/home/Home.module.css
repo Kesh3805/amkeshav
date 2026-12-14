@@ -1,403 +1,546 @@
-/* ------------------------------------------------------------------ the entrance wall */
+/*
+  The homepage's text, laid over the stage (src/components/stage). Colour comes from the chapter's world: the page
+  inherits --world-ink, so every line on screen changes colour with the background at once. Long lists sit on
+  panels of the world colour, so they stay readable when the blocks are behind them.
+*/
 
-.entrance {
-  background: var(--accent);
-  color: var(--accent-ink);
-  /* The header sits on plaster above; the wall fills the rest of the first screen. */
-  /* Short of the full screen by a strip, so room 1's plaster shows at the foot of the first view. */
-  min-height: calc(100svh - var(--header) - 72px);
-  display: flex;
-}
-
-.entranceInner {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  grid-template-rows: auto 1fr;
-  gap: 48px var(--gap);
-  padding-top: clamp(40px, 7vh, 88px);
-  padding-bottom: 40px;
-}
-
-.titleBlock {
-  grid-column: 1 / span 8;
-  align-self: start;
-}
-
-/* The show title: wide plaster lettering on the green wall. */
-.show {
-  margin: 0;
-  color: var(--accent-ink);
-  font-family: var(--display);
-  font-size: clamp(42px, 5.8vw, 86px);
-  font-weight: 800;
-  font-variation-settings: var(--wide);
-  line-height: 0.98;
-  letter-spacing: -0.03em;
-  text-wrap: balance;
-}
-
-/* The entrance opens word by word: each word rises out of a line cut at its baseline, already at its final width
-   so the title never rewraps, then the credit, the statement, the plan and the plaque come up in turn. Only with
-   scripts and motion allowed. */
-.word {
-  display: inline-block;
-  vertical-align: top;
-  /* Room for ascenders and descenders outside the tight line height, so the cut hides only the rising word. The
-     negative margins give the room back, so the lines sit exactly as they do without motion. */
-  padding-block: 0.12em 0.16em;
-  margin-block: -0.12em -0.16em;
-  overflow: clip;
-}
-
-.wordInner {
-  display: inline-block;
-}
-
-@keyframes lift {
-  from {
-    translate: 0 120%;
-    opacity: 0.2;
-  }
-}
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    translate: 0 14px;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  :global(.js) .wordInner {
-    animation: lift 900ms var(--ease-out) both;
-    animation-delay: calc(120ms + var(--i) * 70ms);
-  }
-  :global(.js) .credit,
-  :global(.js) .statementBlock,
-  :global(.js) .planBlock,
-  :global(.js) .plaque {
-    animation: rise 900ms var(--ease-out) both;
-  }
-  :global(.js) .credit {
-    animation-delay: 620ms;
-  }
-  :global(.js) .planBlock {
-    animation-delay: 420ms;
-  }
-  :global(.js) .statementBlock {
-    animation-delay: 760ms;
-  }
-  :global(.js) .plaque {
-    animation-delay: 900ms;
-  }
-}
-
-.credit {
-  margin: 28px 0 0;
-  font-size: clamp(18px, 1.6vw, 22px);
-  font-weight: 600;
-  color: var(--accent-ink);
-}
-
-.statementBlock {
-  grid-column: 1 / span 6;
-  grid-row: 2;
-  align-self: start;
-  margin-top: -16px;
-}
-
-.statement {
-  max-width: 54ch;
-  margin: 0;
-  font-size: 17px;
-  line-height: 1.6;
-  color: var(--accent-ink);
-}
-
-.planBlock {
-  grid-column: 9 / span 4;
-  grid-row: 1;
-  align-self: start;
-  padding-top: 8px;
-}
-
-/* The plaque hangs bottom right, under the plan. */
-.plaque {
-  grid-column: 8 / -1;
-  grid-row: 2;
-  align-self: end;
-  display: grid;
-  justify-items: start;
-  gap: 14px;
-  padding-top: 20px;
-  border-top: 2px solid var(--accent-ink);
-}
-
-.plaqueLink {
-  display: inline-flex;
-  align-items: center;
-  min-height: 56px;
-  padding: 0 28px;
-  background: var(--brass);
-  color: var(--brass-ink);
-  font-size: 19px;
-  font-weight: 700;
-  font-variation-settings: var(--semi);
-  text-decoration: none;
-  transition:
-    background-color 180ms ease,
-    color 180ms ease;
-}
-
-.plaqueLink:hover {
-  background: var(--accent-ink);
-  color: var(--accent);
-}
-
-.plaqueLink:focus-visible,
-.onBlue:focus-visible {
-  outline-color: var(--accent-ink);
-}
-
-.plaqueNote {
-  max-width: 52ch;
-  margin: 0;
-  font-size: 15.5px;
-  color: var(--accent-ink);
-}
-
-.onBlue {
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-  text-decoration-thickness: 1px;
-}
-
-.onBlue:hover {
-  text-decoration-thickness: 2px;
-}
-
-/* ------------------------------------------------------------------ the rooms */
-
-.room,
-.catalogue {
-  padding-block: clamp(80px, 12vw, 160px) 0;
-}
-
-.catalogue {
-  padding-bottom: 40px;
-}
-
-.room + .room {
-  margin-top: clamp(40px, 6vw, 80px);
-  border-top: 1px solid var(--rule);
-}
-
-.roomHead {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 8px var(--gap);
-  align-items: end;
-  margin-bottom: clamp(48px, 6vw, 80px);
-}
-
-/* The room's number, as it is painted on the floor plan. */
-.roomNo {
-  grid-column: 1 / span 2;
-  margin: 0;
-  font-family: var(--display);
-  font-size: clamp(88px, 11vw, 168px);
-  font-weight: 800;
-  /* Opens from condensed to wide as the room comes into view (SiteMotion, data-widen). */
-  font-variation-settings: "wdth" var(--w, 125);
-  line-height: 0.8;
-  letter-spacing: -0.04em;
-  color: var(--accent);
-}
-
-.roomName {
-  grid-column: 3 / span 5;
-  margin: 0;
-  font-family: var(--display);
-  font-size: var(--t-section);
-  font-weight: 700;
-  font-variation-settings: "wdth" 118;
-  line-height: 0.95;
-  letter-spacing: -0.025em;
-  scroll-margin-top: calc(var(--header) + 24px);
-}
-
-.roomName:focus {
-  outline: none;
-}
-
-.catalogue .roomName {
-  grid-column: 1 / span 6;
-}
-
-.roomText {
-  grid-column: 8 / span 5;
-  max-width: 46ch;
-  margin: 0;
-  font-size: 16.5px;
-  line-height: 1.55;
-  color: var(--ink-2);
-}
-
-.objects {
-  display: grid;
-  gap: clamp(64px, 8vw, 112px);
-}
-
-/* The signature object: the GST ruler, then what it cost beside its wall label. */
-.signature {
-  display: grid;
-  gap: clamp(40px, 5vw, 64px);
-}
-
-.coda {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 32px var(--gap);
-  align-items: end;
-}
-
-.coda > :last-child {
-  grid-column: 9 / -1;
-  /* The wall label's link answers across the whole label (Exhibit.module.css, .titleLink::after). Outside an
-     exhibit that cover needs its own frame here, or it stretches over the first screen. */
+.home {
   position: relative;
 }
 
-.codaNote {
-  grid-column: 1 / span 6;
-  max-width: 46ch;
-  padding-top: 12px;
-  border-top: 2px solid var(--ink);
-  font-size: 17px;
-  line-height: 1.55;
-  color: var(--ink-2);
+.chapter {
+  position: relative;
+  z-index: 1;
+  padding-block: clamp(80px, 14vh, 160px);
 }
 
-.codaNote p {
-  margin: 0;
+.track {
+  position: relative;
 }
 
-.codaTitle {
-  margin-bottom: 8px !important;
-  font-family: var(--display);
-  font-size: 19px;
-  font-weight: 700;
-  font-variation-settings: var(--semi);
-  color: var(--ink);
+/* ---------------------------------------------------------------- beats
+
+   A chapter is told in beats that scroll past the scene. On a wide screen they keep to the left column and the
+   blocks hold the right; on a phone the blocks hold the top of the screen and each beat arrives on a panel. */
+
+.beat {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: min(35rem, 40vw);
+  min-height: 88vh;
 }
 
-/* A room's index: the works with no drawing, one ruled row each. */
-.index {
-  margin-top: clamp(64px, 8vw, 112px);
+.tall .beat {
+  min-height: 105vh;
 }
 
-.objects + .index {
-  padding-top: 0;
+.lastBeat {
+  min-height: 80vh;
 }
 
-.indexTitle {
-  margin: 0 0 18px;
-  font-size: 15px;
+.eyebrow {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin: 0 0 22px;
+  font-size: var(--t-small);
   font-weight: 600;
-  color: var(--muted);
+  letter-spacing: 0.01em;
 }
 
-.indexList {
+.n {
+  font-family: var(--display);
+  font-variation-settings: "wdth" 125;
+  font-weight: 800;
+  font-size: 1.15em;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(38px, 4.5vw, 76px);
+  font-weight: 800;
+  font-variation-settings: "wdth" 118;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.title em,
+.headline em,
+.contactTitle em {
+  display: block;
+  font-family: var(--serif-accent);
+  font-style: italic;
+  font-weight: 400;
+  font-variation-settings: normal;
+  font-size: 1.1em;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+.sub {
+  margin: 0 0 14px;
+  font-family: var(--display);
+  font-size: clamp(26px, 2.6vw, 40px);
+  font-weight: 800;
+  font-variation-settings: "wdth" 112;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+}
+
+.text {
+  margin: 24px 0 0;
+  max-width: 33rem;
+  font-size: clamp(17px, 1.25vw, 20px);
+  line-height: 1.55;
+}
+
+.sub + .text {
+  margin-top: 0;
+}
+
+.caseLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  align-self: flex-start;
+  margin-top: 32px;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: var(--t-small);
+  text-decoration: none;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+.caseLink:hover {
+  background: var(--world-ink);
+  color: var(--world-bg);
+}
+
+.arrow {
+  transition: translate 240ms var(--ease-out);
+}
+
+.caseLink:hover .arrow,
+.row:hover .rowArrow {
+  translate: 5px 0;
+}
+
+/* ---------------------------------------------------------------- the opening */
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: calc(100svh - 2 * clamp(80px, 14vh, 160px) + 40px);
+  padding-top: 52vh;
+}
+
+.hint {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
+  margin: 0;
+  font-size: var(--t-small);
+  font-weight: 500;
+  opacity: 0.78;
+  white-space: nowrap;
+}
+
+.hintTouch {
+  display: none;
+}
+
+@media (hover: none) {
+  .hintMouse {
+    display: none;
+  }
+  .hintTouch {
+    display: inline;
+  }
+}
+
+.heroBottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 32px 64px;
+}
+
+.who {
+  margin: 0 0 18px;
+  font-size: var(--t-small);
+  font-weight: 600;
+}
+
+.headline {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(40px, 5.3vw, 96px);
+  font-weight: 800;
+  font-variation-settings: "wdth" 125;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.lede {
+  margin: 0;
+  font-size: clamp(16px, 1.15vw, 19px);
+  line-height: 1.55;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: 28px;
+}
+
+.primary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 28px;
+  border-radius: 999px;
+  background: var(--world-ink);
+  color: var(--world-bg);
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background-color 700ms ease,
+    color 700ms ease,
+    scale 200ms var(--ease-out);
+}
+
+.primary:hover {
+  scale: 1.04;
+}
+
+.secondary {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+/* ---------------------------------------------------------------- lists on panels */
+
+.rowsBlock {
+  position: relative;
+  margin-top: 48px;
+  padding: 28px 32px 12px;
+  background: var(--world-bg);
+  transition: background-color 700ms ease;
+}
+
+.rowsTitle {
+  margin: 0 0 10px;
+  font-size: var(--t-mono);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.rows {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-/* ------------------------------------------------------------------ specimens */
-
-.specimens {
-  margin-top: clamp(72px, 9vw, 128px);
+.row {
+  display: grid;
+  grid-template-columns: minmax(10rem, 0.8fr) minmax(0, 2fr) minmax(8rem, 0.9fr) 24px;
+  align-items: baseline;
+  gap: 8px 28px;
+  padding: 20px 0;
+  border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  text-decoration: none;
 }
 
-.specimensTitle {
+.rowName {
+  font-family: var(--display);
+  font-size: clamp(20px, 1.8vw, 28px);
+  font-weight: 800;
+  font-variation-settings: "wdth" 115;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  transition: font-variation-settings 360ms var(--ease-out);
+}
+
+.row:hover .rowName {
+  font-variation-settings: "wdth" 125;
+}
+
+.rowText {
+  font-size: var(--t-small);
+  line-height: 1.5;
+}
+
+.rowMeta {
+  font-size: var(--t-mono);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.rowArrow {
+  justify-self: end;
+  font-weight: 700;
+  transition: translate 240ms var(--ease-out);
+}
+
+.index {
+  display: grid;
+  gap: 8px;
+}
+
+.index .rowsBlock {
+  margin-top: 0;
+}
+
+/* ---------------------------------------------------------------- the key for Temporal Compute */
+
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--t-mono);
+  font-weight: 600;
+}
+
+.key li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.key li::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background: #16161a;
+}
+
+.key li[data-k="win"]::before {
+  background: #2b3fe0;
+  box-shadow: 2px 2px 0 #16161a;
+}
+
+.key li[data-k="tie"]::before {
+  background: #f4efe4;
+  rotate: 45deg;
+  outline: 1px solid #16161a;
+}
+
+/* ---------------------------------------------------------------- the research log */
+
+.log {
+  max-width: 46rem;
+  margin-top: 8px;
+}
+
+.logGroup {
+  padding: 24px 28px 16px;
+  background: var(--world-bg);
+  transition: background-color 700ms ease;
+}
+
+.logGroup + .logGroup {
+  margin-top: 12px;
+}
+
+.logList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.logRow {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 4px 20px;
+  padding: 11px 0;
+  border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  font-size: var(--t-small);
+  text-decoration: none;
+}
+
+.logRow:hover .logTitle {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.logId {
+  font-family: var(--mono);
+  font-size: var(--t-mono);
+}
+
+.logState {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.logState::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background: currentColor;
+}
+
+.logRow[data-state="failed"] .logState {
+  color: #ff9a80;
+}
+
+.logRow[data-state="failed"] .logState::before {
+  rotate: 45deg;
+}
+
+.logRow[data-state="open"] .logState::before {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+
+.log > .caseLink {
+  margin-top: 28px;
+}
+
+/* ---------------------------------------------------------------- the end */
+
+.contact {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 80vh;
+  max-width: min(44rem, 46vw);
+}
+
+.contactTitle {
   margin: 0;
   font-family: var(--display);
-  font-size: var(--t-title);
+  font-size: clamp(36px, 4vw, 68px);
+  font-weight: 800;
+  font-variation-settings: "wdth" 118;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.mail {
+  margin-top: 40px;
+  font-family: var(--display);
+  font-size: clamp(22px, 2.6vw, 42px);
   font-weight: 700;
-  font-variation-settings: var(--semi);
-  line-height: 1.1;
+  font-variation-settings: "wdth" 110;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.18em;
 }
 
-.specimensText {
-  max-width: 60ch;
-  margin: 12px 0 32px;
-  font-size: 16px;
-  color: var(--ink-2);
+.elsewhere {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 600;
 }
 
-/* ------------------------------------------------------------------ smaller screens */
-
-@media (max-width: 1100px) {
-  .entranceInner {
-    grid-template-rows: none;
-  }
-  .titleBlock,
-  .statementBlock,
-  .plaque {
-    grid-column: 1 / -1;
-    grid-row: auto;
-    margin-top: 0;
-  }
-  .planBlock {
-    grid-column: 1 / span 7;
-    grid-row: auto;
-    padding-top: 0;
-  }
-  .coda > :last-child,
-  .codaNote {
-    grid-column: 1 / -1;
-  }
+.elsewhere a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-underline-offset: 0.25em;
 }
 
-@media (max-width: 720px) {
-  .entrance {
-    min-height: 0;
+/* ---------------------------------------------------------------- narrow and portrait screens
+
+   The blocks take the top of the screen. The text arrives below them, on panels of the chapter's colour. */
+
+@media (max-aspect-ratio: 17/20) {
+  .beat {
+    max-width: none;
+    justify-content: flex-end;
+    min-height: 100svh;
+    padding-bottom: 6svh;
   }
-  .entranceInner {
-    gap: 32px var(--gap);
-    padding-top: 36px;
+  .tall .beat {
+    min-height: 110svh;
   }
-  .planBlock {
-    grid-column: 1 / -1;
+  .beat > * {
+    position: relative;
   }
-  /* On a phone the way to write comes straight after the title; the statement and plan follow. */
-  .plaque {
-    order: -1;
-    grid-row: 2;
-    padding-top: 0;
-    border-top: 0;
+  .beat {
+    background: linear-gradient(to bottom, transparent 46%, var(--world-bg) 60%);
   }
-  .titleBlock {
-    grid-row: 1;
+  .hero {
+    padding-top: 40svh;
   }
-  .statement {
-    font-size: 16px;
+  .hint {
+    top: 30svh;
   }
-  .plaqueLink {
-    width: 100%;
-    justify-content: center;
-  }
-  .roomHead {
+  .heroBottom {
     grid-template-columns: 1fr;
+    gap: 28px;
   }
-  .roomNo,
-  .roomName,
-  .catalogue .roomName,
-  .roomText {
+  .contact {
+    max-width: none;
+    justify-content: flex-end;
+    min-height: 100svh;
+    padding-bottom: 4svh;
+  }
+}
+
+@media (max-width: 860px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) 24px;
+    gap: 6px 16px;
+    padding: 18px 0;
+  }
+  .rowName {
     grid-column: 1;
   }
-  .roomNo {
-    font-size: 88px;
+  .rowText,
+  .rowMeta {
+    grid-column: 1;
   }
+  .rowArrow {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .rowsBlock,
+  .logGroup {
+    padding: 20px 18px 8px;
+    margin-inline: calc(-1 * var(--margin) + 8px);
+  }
+  .logRow {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .logId {
+    grid-column: 1 / -1;
+  }
+}
+
+/* With the scene off, the hero needs no room held for the name. */
+:global(html:not(.js)) .hero {
+  padding-top: 0;
+  min-height: 0;
+}
+
+:global(html:not(.js)) .hint {
+  display: none;
 }
