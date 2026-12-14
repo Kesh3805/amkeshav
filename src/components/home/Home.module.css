@@ -354,7 +354,7 @@
 .facts p {
   margin: 0;
   display: grid;
-  grid-template-columns: 5.2ch 1fr;
+  grid-template-columns: 5.75rem 1fr;
   align-items: baseline;
   gap: 16px;
   padding-bottom: 14px;
