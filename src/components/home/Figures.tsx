@@ -42,7 +42,6 @@ export function GstFigure() {
 /** Temporal Compute: 200 scenarios against EDF as a ring, 15 won, 15 tied, 170 lost. */
 export function TemporalFigure() {
   const R = 54;
-  const C = 2 * Math.PI * R;
   const parts = [
     { n: 15, cls: s.arcWin, label: "won" },
     { n: 15, cls: s.arcTie, label: "tied" },
@@ -55,22 +54,14 @@ export function TemporalFigure() {
         <svg viewBox="0 0 140 140" className={s.ringSvg}>
           <circle cx="70" cy="70" r={R} className={s.arcTrack} />
           {parts.map((p) => {
-            const len = (p.n / 200) * C;
-            const el = (
-              <circle
-                key={p.label}
-                data-draw
-                cx="70"
-                cy="70"
-                r={R}
-                className={p.cls}
-                strokeDasharray={`${len - 2} ${C}`}
-                strokeDashoffset={-at}
-                transform="rotate(-90 70 70)"
-              />
-            );
-            at += len;
-            return el;
+            // Each share is its own arc of the circle, so drawing it along its length stays inside its share.
+            const gap = 0.035;
+            const a0 = (at / 200) * 2 * Math.PI + gap / 2;
+            const a1 = ((at + p.n) / 200) * 2 * Math.PI - gap / 2;
+            at += p.n;
+            const pt = (a: number) => `${(70 + R * Math.sin(a)).toFixed(2)} ${(70 - R * Math.cos(a)).toFixed(2)}`;
+            const large = a1 - a0 > Math.PI ? 1 : 0;
+            return <path key={p.label} data-draw d={`M ${pt(a0)} A ${R} ${R} 0 ${large} 1 ${pt(a1)}`} className={p.cls} />;
           })}
         </svg>
         <p className={s.ringCentre}>
