@@ -1,37 +1,48 @@
 @import "tailwindcss";
 
 /*
-  The exhibition (the redesign of 10 Dec 2026). The site is a show of working systems: plaster walls, black lettering,
-  deep gallery green painted on the entrance and exit walls (plaster lettering there), brass for actions, grey plinths under the objects. One
-  type family, Archivo: its wide cut is the vinyl, its normal cut sets labels and reading. Monospace is for code only.
+  The studio (the rebuild of 14 Dec 2026). Warm white paper, near-black ink, one hot colour for actions and the figure
+  that matters, and night panels for the dark cards and the research log. Motion is a layer on top: every
+  component renders its finished state first, so the page reads with scripts off or reduced motion on.
+  One type family, Archivo, with its width axis; monospace for code and ids.
 
   Semantic tokens. Components reach for these; the older names are aliases kept so nothing breaks.
-    --surface / --surface-2   the plaster wall, and a recessed panel
-    --plinth                   the grey block an object stands on
-    --ink / --ink-2 / --muted text: primary, secondary, label metadata
+    --surface / --surface-2   the page, and a recessed panel
+    --card                     a raised white card
+    --plinth                   the grey block a figure stands on
+    --ink / --ink-2 / --muted text: primary, secondary, metadata
     --rule                     hairlines
-    --accent / --accent-ink    gallery green, and the plaster lettering set on it
-    --on-accent-2              secondary lettering on the green wall
-    --brass / --brass-ink      actions: muted brass with black lettering
+    --accent / --accent-ink    the dark walls (near-black) and the lettering set on them
+    --hot / --hot-ink          actions and the one figure per view that matters
+    --night*                   dark panels, their rules, lettering and metadata
     --status-pos / -neg / -open  verdicts: held, failed, open (every state also has a word)
     --plot-*                   series colours inside figures
 */
 
 :root {
-  --surface: #efece4;
-  --surface-2: #e5e1d6;
-  --plinth: #dcd7cb;
-  --ink: #121212;
-  --ink-rgb: 18, 18, 18;
-  --accent-rgb: 30, 58, 50;
-  --ink-2: #2c2a26;
-  --muted: #5e5a52;
-  --rule: #cfc9bb;
-  --accent: #1e3a32;
-  --accent-ink: #f2eee4;
-  /* Muted brass: the one colour for actions. Always carries black lettering. */
-  --brass: #b8893a;
-  --brass-ink: #121212;
+  --surface: #f5f4f0;
+  --surface-2: #ecebe6;
+  --plinth: #e3e1da;
+  --card: #ffffff;
+  --ink: #0b0b0c;
+  --ink-rgb: 11, 11, 12;
+  --accent-rgb: 11, 11, 12;
+  --ink-2: #2b2b2e;
+  --muted: #626268;
+  --rule: #dcdad3;
+  --accent: #0b0b0c;
+  --accent-ink: #f5f4f0;
+  /* Hot: the one colour, for actions and the figure that matters. Always carries black lettering. */
+  --hot: #ff5b1f;
+  --hot-ink: #0b0b0c;
+  --brass: var(--hot);
+  --brass-ink: var(--hot-ink);
+  /* The night panels: the dark cards and the research log. */
+  --night: #0b0b0c;
+  --night-2: #17171a;
+  --night-rule: #2a2a2f;
+  --night-ink: #f2f1ed;
+  --night-muted: #a09fa6;
   --on-accent-2: var(--accent-ink);
   --status-pos: #1f6b37;
   --status-neg: #b3261e;

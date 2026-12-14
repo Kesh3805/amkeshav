@@ -1,0 +1,285 @@
+/* Figures inside the homepage cards. They take their colours from the card's tone through currentColor. */
+
+/* GST */
+.gst {
+  display: grid;
+  gap: 18px;
+}
+.gstRow {
+  display: grid;
+  gap: 8px;
+}
+.gstLabel {
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--night-muted);
+}
+.gstLabel span {
+  font-family: var(--mono);
+  color: var(--night-ink);
+}
+.ticks {
+  display: grid;
+  grid-template-columns: repeat(50, minmax(0, 1fr));
+  gap: 3px;
+}
+.ticks span {
+  display: block;
+  height: 14px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--night-ink) 34%, transparent);
+}
+.ticks .hotTick {
+  background: var(--hot);
+  box-shadow: 0 0 18px 2px rgba(255, 91, 31, 0.55);
+}
+
+/* Ring */
+.ring {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 20px;
+  align-items: center;
+}
+.ringFig {
+  position: relative;
+  width: 148px;
+  aspect-ratio: 1;
+}
+.ringSvg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.ringSvg circle {
+  fill: none;
+  stroke-width: 16;
+}
+.arcTrack {
+  stroke: var(--surface-2);
+}
+.arcWin {
+  stroke: var(--hot);
+}
+.arcTie {
+  stroke: #f7b199;
+}
+.arcLoss {
+  stroke: var(--ink);
+}
+.ringCentre {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  line-height: 1.2;
+}
+.ringNum {
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.legend li::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  margin-right: 8px;
+  background: var(--ink);
+}
+.legend [data-k="win"]::before {
+  background: var(--hot);
+}
+.legend [data-k="tie"]::before {
+  background: #f7b199;
+}
+
+/* Bars */
+.bars {
+  display: grid;
+  gap: 16px;
+}
+.bar {
+  display: grid;
+  gap: 8px;
+}
+.barHead {
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.barNum {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.barTrack {
+  display: block;
+  height: 12px;
+  border-radius: 99px;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  overflow: hidden;
+}
+.barFill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: currentColor;
+  transform-origin: 0 50%;
+}
+.barHot {
+  background: var(--hot);
+}
+
+/* Graph */
+.graph {
+  width: 100%;
+}
+.graphSvg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.graphSvg text {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  fill: var(--night-muted);
+}
+.edge {
+  stroke: var(--night-ink);
+  stroke-opacity: 0.55;
+  stroke-width: 1.5;
+}
+.edgeRemoved {
+  stroke: var(--hot);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+.node_seed circle {
+  fill: var(--hot);
+}
+.node_seed text {
+  fill: var(--night-ink);
+  font-weight: 700;
+}
+.halo {
+  fill: none !important;
+  stroke: var(--hot);
+  stroke-opacity: 0.45;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .halo {
+    animation: halo 2.4s ease-out infinite;
+  }
+}
+@keyframes halo {
+  from {
+    scale: 0.55;
+    opacity: 1;
+  }
+  to {
+    scale: 1.6;
+    opacity: 0;
+  }
+}
+.node_impacted circle {
+  fill: var(--night-ink);
+}
+.node_changed circle {
+  fill: none;
+  stroke: var(--night-ink);
+  stroke-width: 1.5;
+}
+.node_removed circle {
+  fill: var(--night);
+  stroke: var(--hot);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 2;
+}
+.node_decoy circle {
+  fill: none;
+  stroke: var(--night-muted);
+  stroke-dasharray: 2 2;
+}
+.node_decoy text {
+  fill: color-mix(in srgb, var(--night-muted) 70%, transparent);
+}
+
+/* Experiment cells */
+.cellList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+.cell {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    translate 200ms var(--ease-out),
+    box-shadow 200ms ease;
+}
+.cell:hover,
+.cell:focus-visible {
+  translate: 0 -3px;
+}
+.cell[data-state="held"] {
+  background: var(--night-ink);
+  color: var(--night);
+}
+.cell[data-state="failed"] {
+  background: var(--hot);
+  color: var(--hot-ink);
+}
+.cell[data-state="failed"]:hover {
+  box-shadow: 0 10px 30px -8px rgba(255, 91, 31, 0.7);
+}
+.cell[data-state="open"] {
+  background: transparent;
+  color: var(--night-muted);
+  border: 1px dashed var(--night-rule);
+  border-color: color-mix(in srgb, var(--night-muted) 55%, transparent);
+}
+
+@media (max-width: 560px) {
+  .ring {
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
+  .ticks {
+    grid-template-columns: repeat(25, minmax(0, 1fr));
+  }
+}
