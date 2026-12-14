@@ -256,6 +256,10 @@
     background: none;
   }
 }
+/* Leave room under the footer so the dock never sits on its last line. */
+:global(body):has(.dockWrap) :global(footer) {
+  padding-bottom: calc(88px + env(safe-area-inset-bottom));
+}
 @media print {
   .dockWrap {
     display: none;
