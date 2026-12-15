@@ -10,10 +10,12 @@ import s from "./Field.module.css";
   box. It only draws while on screen and while the tab is visible, caps the pixel ratio, and with reduced motion
   paints a single still frame. Without WebGL (or without JS) the CSS behind it draws the same lines, flat.
 
-  `drive` lets a parent (the hero's scroll timeline) pull the field straight: drive.current.order goes 0 → 1.
+  `drive` lets a parent (the hero's scroll timeline) pull the field straight: drive.current.order goes 0 → 1. It
+  can also place the hot contour: drive.current.seam is its height from the foot of the box, 0 → 1, so the hero can
+  run the line exactly between the two lines of its title at any screen size.
 */
 
-export type FieldDrive = { order: number };
+export type FieldDrive = { order: number; seam?: number };
 
 const presets = {
   hero: { lines: 54, seam: 0.4, chaos: 1 },
@@ -60,7 +62,7 @@ export function Field({
       uMouse: { value: new THREE.Vector2(0.7, 0.35) },
       uMouseOn: { value: 0 },
       uOrder: { value: 0 },
-      uSeam: { value: preset.seam },
+      uSeam: { value: preset.seam as number },
       uLines: { value: preset.lines },
       uChaos: { value: preset.chaos },
       uBg: { value: css("--night", "#0b0b0c") },
@@ -99,12 +101,18 @@ export function Field({
       uniforms.uTime.value += dt;
       uniforms.uMouse.value.lerp(target, 1 - Math.pow(0.001, dt));
       uniforms.uMouseOn.value += (mouseOn - uniforms.uMouseOn.value) * (1 - Math.pow(0.02, dt));
-      if (drive) uniforms.uOrder.value = drive.current.order;
+      if (drive) {
+        uniforms.uOrder.value = drive.current.order;
+        if (drive.current.seam !== undefined) uniforms.uSeam.value = drive.current.seam;
+      }
       renderer.render(scene, camera);
       raf = requestAnimationFrame(frame);
     };
     const start = () => {
-      if (still) return void renderer.render(scene, camera);
+      if (still) {
+        if (drive?.current.seam !== undefined) uniforms.uSeam.value = drive.current.seam;
+        return void renderer.render(scene, camera);
+      }
       if (!raf) {
         last = performance.now();
         raf = requestAnimationFrame(frame);
@@ -140,8 +148,12 @@ export function Field({
     renderer.render(scene, camera);
     el.dataset.gl = "on";
     start();
+    // A still frame is painted once; paint it again after the fonts settle, when a parent may have moved the seam.
+    let alive = true;
+    if (still) document.fonts?.ready.then(() => requestAnimationFrame(() => alive && start()));
 
     return () => {
+      alive = false;
       cancelAnimationFrame(raf);
       io.disconnect();
       ro.disconnect();

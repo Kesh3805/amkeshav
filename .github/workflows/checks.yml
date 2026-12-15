@@ -1,0 +1,73 @@
+name: Checks
+
+# Every branch but main, and every pull request: the same gates as the deploy, then the browser suite. A second job
+# takes frames of the homepage's opening for review (the "hero-frames" artifact, and printed to its log). Deploys
+# only happen from main.
+on:
+  push:
+    branches-ignore: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm test
+      - run: pnpm build
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Browser suite
+        run: pnpm test:e2e
+
+  frames:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Frames of the opening
+        run: |
+          mkdir -p artifacts
+          node scripts/serve.mjs &
+          sleep 2
+          node scripts/hero-shots.mjs http://localhost:4310/ artifacts/hero | tee artifacts/hero-measure.txt
+      # The frames again, in the log, for readers that can reach the log but not the artifact store.
+      - name: Frames in the log
+        if: always()
+        run: |
+          for f in artifacts/hero/*.jpg; do
+            echo "@@BEGIN $(basename "$f")"
+            base64 -w 6000 "$f" | sed 's/^/@@ /'
+            echo "@@END"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hero-frames
+          path: artifacts/
+          retention-days: 14

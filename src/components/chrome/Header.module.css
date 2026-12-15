@@ -73,6 +73,19 @@
   letter-spacing: -0.02em;
 }
 
+/* While the homepage's masthead shows the name, the header keeps only its mark. */
+.name {
+  transition:
+    opacity 360ms var(--ease-out),
+    translate 520ms var(--ease-out),
+    clip-path 520ms var(--ease-out);
+}
+.header[data-name="hero"] .name {
+  opacity: 0;
+  translate: 0 0.45em;
+  clip-path: inset(0 0 100% 0);
+}
+
 .nav {
   justify-self: center;
 }
