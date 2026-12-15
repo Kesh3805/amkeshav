@@ -72,6 +72,10 @@
     "wght" var(--g, 800);
 }
 
+.glyph {
+  display: inline-block;
+}
+
 /* The full stop is the site's mark: the one hot square, sitting on the baseline. */
 .stop {
   flex: none;
@@ -271,9 +275,6 @@
 }
 
 @media (max-width: 900px) {
-  .title {
-    align-self: end;
-  }
   .lineAlt {
     margin-left: 0;
   }

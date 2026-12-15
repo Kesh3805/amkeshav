@@ -1,7 +1,8 @@
 name: Checks
 
-# Every branch but main, and every pull request: the same gates as the deploy, then the browser suite and frames
-# of the homepage's opening (uploaded as the "hero-frames" artifact) for review. Deploys only happen from main.
+# Every branch but main, and every pull request: the same gates as the deploy, then the browser suite. A second job
+# takes frames of the homepage's opening for review (the "hero-frames" artifact, and printed to its log). Deploys
+# only happen from main.
 on:
   push:
     branches-ignore: [main]
@@ -32,6 +33,23 @@ jobs:
       - run: pnpm test
       - run: pnpm build
       - run: pnpm exec playwright install --with-deps chromium
+      - name: Browser suite
+        run: pnpm test:e2e
+
+  frames:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm exec playwright install --with-deps chromium
       - name: Frames of the opening
         run: |
           mkdir -p artifacts
@@ -53,26 +71,3 @@ jobs:
           name: hero-frames
           path: artifacts/
           retention-days: 14
-      - name: Keyboard test into the work track, three times
-        continue-on-error: true
-        run: pnpm exec playwright test -g "a tab into a work panel" --project=desktop --repeat-each=3
-      - name: Browser suite
-        run: pnpm test:e2e
-
-  # The same keyboard test on main, three times, to tell a regression from a test that was already unsteady.
-  baseline:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-          lfs: true
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm build
-      - run: pnpm exec playwright install --with-deps chromium
-      - run: pnpm exec playwright test -g "a tab into a work panel" --project=desktop --repeat-each=3

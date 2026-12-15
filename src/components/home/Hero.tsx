@@ -165,7 +165,8 @@ export function Hero({ email, stack, loop }: { email: string; stack: string[]; l
           },
         });
         tl.to(drive.current, { order: 1, duration: 0.5 }, 0)
-          .to(q("[data-ch]"), { yPercent: -70, opacity: 0, stagger: 0.035, duration: 0.3 }, 0)
+          // The glyphs, not the letters: the letters' own rise is a CSS translate that GSAP must not take over.
+          .to(q("[data-glyph]"), { yPercent: -70, opacity: 0, stagger: 0.035, duration: 0.3 }, 0)
           .to(stopEl ?? [], { scale: 0, duration: 0.2 }, 0.12)
           .to(q("[data-hero-rule]"), { scaleX: 0, transformOrigin: "100% 50%", duration: 0.35 }, 0)
           .to(q("[data-hero-role]"), { y: -30, opacity: 0, duration: 0.3 }, 0)
@@ -200,7 +201,9 @@ export function Hero({ email, stack, loop }: { email: string; stack: string[]; l
             <span className={s.letters} aria-hidden="true" data-name-letters>
               {[...NAME].map((c, i) => (
                 <span key={i} className={s.ch} data-ch>
-                  {c}
+                  <span className={s.glyph} data-glyph>
+                    {c}
+                  </span>
                 </span>
               ))}
               <span className={s.stop} data-name-stop />
