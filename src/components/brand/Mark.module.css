@@ -1,0 +1,37 @@
+.mark {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+/* The square becomes a caret: narrow, tall, blinking, the way the old site's full stop became a cursor. */
+.square {
+  display: block;
+  width: 12px;
+  height: 12px;
+  background: var(--hot);
+  transition:
+    width 320ms var(--ease-out),
+    height 320ms var(--ease-out);
+}
+
+:global(a:hover) > .mark .square,
+:global(a:focus-visible) > .mark .square {
+  width: 3px;
+  height: 18px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :global(a:hover) > .mark .square {
+    animation: blink 1s steps(1) 320ms infinite;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}

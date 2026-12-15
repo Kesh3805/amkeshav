@@ -1,0 +1,145 @@
+/* Shared styles for the components written after React Bits. */
+
+/* ScrollReveal */
+.reveal {
+  margin: 0;
+}
+.word {
+  display: inline;
+  will-change: opacity, filter;
+}
+
+/* TextPressure: one span per letter, spread across the line so the word's width holds while letters trade it. */
+.pressure {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  font-family: var(--display);
+  font-weight: 800;
+  font-variation-settings: "wdth" 100, "wght" 800;
+  line-height: 0.8;
+  letter-spacing: -0.02em;
+  user-select: none;
+}
+.pressureChar {
+  display: inline-block;
+  font-variation-settings: inherit;
+}
+
+/* TargetCursor */
+.cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 200;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 200ms ease;
+  mix-blend-mode: difference;
+}
+.cursor[data-on="1"] {
+  opacity: 1;
+}
+.corner {
+  position: absolute;
+  left: -6px;
+  top: -6px;
+  width: 12px;
+  height: 12px;
+  border: 0 solid #fff;
+  border-radius: 1px;
+}
+.corner[data-k="tl"] {
+  border-top-width: 2px;
+  border-left-width: 2px;
+}
+.corner[data-k="tr"] {
+  border-top-width: 2px;
+  border-right-width: 2px;
+}
+.corner[data-k="br"] {
+  border-bottom-width: 2px;
+  border-right-width: 2px;
+}
+.corner[data-k="bl"] {
+  border-bottom-width: 2px;
+  border-left-width: 2px;
+}
+.cursorLabel {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  padding: 3px 7px;
+  background: #fff;
+  color: #000;
+  font: 600 11px/1.2 var(--mono);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity 160ms ease,
+    transform 160ms ease;
+}
+.cursorLabel[data-on="1"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* ClickSpark */
+.sparkHost {
+  position: relative;
+  display: inline-flex;
+}
+.spark {
+  position: absolute;
+  width: 2px;
+  height: 12px;
+  margin: -6px 0 0 -1px;
+  background: currentColor;
+  border-radius: 1px;
+  pointer-events: none;
+  transform: rotate(var(--a)) translateY(0);
+  animation: spark 520ms var(--ease-out) forwards;
+}
+@keyframes spark {
+  to {
+    transform: rotate(var(--a)) translateY(-30px) scaleY(0.2);
+    opacity: 0;
+  }
+}
+
+/* Grain */
+.grain {
+  position: fixed;
+  inset: -50%;
+  z-index: 150;
+  pointer-events: none;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 1.4 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  mix-blend-mode: overlay;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .grain {
+    animation: grain 900ms steps(6) infinite;
+  }
+}
+@keyframes grain {
+  0% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-6%, 4%);
+  }
+  40% {
+    transform: translate(5%, -7%);
+  }
+  60% {
+    transform: translate(-3%, 9%);
+  }
+  80% {
+    transform: translate(8%, 2%);
+  }
+}

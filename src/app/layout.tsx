@@ -4,6 +4,9 @@ import { Footer } from "@/components/chrome/Footer";
 import { Header } from "@/components/chrome/Header";
 import { Unfold } from "@/components/figures/Unfold";
 import { SiteMotion } from "@/components/motion/SiteMotion";
+import { SmoothScroll } from "@/components/motion/SmoothScroll";
+import { Grain } from "@/components/bits/Grain";
+import { TargetCursor } from "@/components/bits/TargetCursor";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -12,6 +15,7 @@ const archivo = Archivo({
   variable: "--font-archivo",
   subsets: ["latin"],
   axes: ["wdth"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
@@ -54,6 +58,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Footer />
         <Unfold />
         <SiteMotion />
+        <SmoothScroll />
+        <TargetCursor />
+        <Grain />
       </body>
     </html>
   );

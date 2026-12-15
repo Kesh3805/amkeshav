@@ -1,0 +1,106 @@
+.wrap {
+  display: grid;
+  gap: 14px;
+}
+
+.stage {
+  position: relative;
+  min-height: 280px;
+  aspect-ratio: 16 / 10;
+  max-height: 100%;
+  touch-action: pan-y;
+  outline-offset: 4px;
+}
+.wrap[data-ready="1"] .stage {
+  cursor: grab;
+}
+.wrap[data-ready="1"] .stage:active {
+  cursor: grabbing;
+}
+
+.flat {
+  transition: opacity 500ms ease;
+}
+.wrap[data-ready="1"] .flat {
+  opacity: 0;
+  pointer-events: none;
+}
+.wrap[data-ready="1"] .flat :global(svg) {
+  visibility: hidden;
+}
+
+.canvas {
+  position: absolute !important;
+  inset: 0;
+}
+
+.label {
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  text-align: center;
+  font-family: var(--mono);
+  color: var(--night-ink);
+}
+.label span {
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.label small {
+  font-size: 10px;
+  color: var(--night-muted);
+}
+.label[data-role="seed"] span {
+  color: var(--hot);
+  font-size: 12.5px;
+}
+.label[data-role="decoy"],
+.label[data-role="changed"] {
+  opacity: 0.7;
+}
+.label[data-role="removed"] span {
+  color: var(--hot);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 0 16px 0 12px;
+  border: 1px solid var(--night-rule);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--night-ink);
+  font: 600 14px/1 var(--sans);
+  cursor: pointer;
+}
+.toggle:hover {
+  border-color: var(--night-ink);
+}
+.toggleBox {
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+}
+.toggle[aria-pressed="true"] .toggleBox {
+  background: var(--hot);
+  border-color: var(--hot);
+}
+
+.hint {
+  margin: 0;
+  font-size: 13px;
+  color: var(--night-muted);
+}
