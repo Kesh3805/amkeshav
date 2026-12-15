@@ -251,7 +251,7 @@ test("every registered experiment is on the homepage", async ({ page }) => {
   const hrefs = await page
     .locator("#research a[href^='/research/#']")
     .evaluateAll((as) => new Set(as.map((a) => a.getAttribute("href"))).size);
-  expect(hrefs).toBe(25);
+  expect(hrefs).toBe(30);
 });
 
 test.describe("without JavaScript", () => {
