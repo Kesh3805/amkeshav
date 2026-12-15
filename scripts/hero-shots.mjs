@@ -61,11 +61,11 @@ for (const [label, viewport, mobile] of sizes) {
       const t0 = Date.now();
       for (const t of [250, 700, 1200, 1700, 2300, 3200]) {
         await page.waitForTimeout(Math.max(0, t - (Date.now() - t0)));
-        await page.screenshot({ path: `${out}/${tag}-intro-${String(t).padStart(4, "0")}ms.png` });
+        await page.screenshot({ path: `${out}/${tag}-intro-${String(t).padStart(4, "0")}ms.jpg`, type: "jpeg", quality: 80 });
       }
     }
     await page.waitForTimeout(reduced ? 800 : 4000);
-    await page.screenshot({ path: `${out}/${tag}.png` });
+    await page.screenshot({ path: `${out}/${tag}.jpg`, type: "jpeg", quality: 80 });
     console.log(tag, JSON.stringify(await measure(page)), errors.length ? `ERRORS ${errors.join(" | ")}` : "");
 
     if (!reduced && !mobile) {
@@ -74,21 +74,21 @@ for (const [label, viewport, mobile] of sizes) {
       if (box) {
         await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 12 });
         await page.waitForTimeout(900);
-        await page.screenshot({ path: `${out}/${tag}-hover.png` });
+        await page.screenshot({ path: `${out}/${tag}-hover.jpg`, type: "jpeg", quality: 80 });
       }
       await page.mouse.move(5, viewport.height - 5);
       // Part way through the scroll chapter, then past it.
       for (const f of [0.25, 1.1]) {
         await page.mouse.wheel(0, viewport.height * f);
         await page.waitForTimeout(1500);
-        await page.screenshot({ path: `${out}/${tag}-scroll-${f}.png` });
+        await page.screenshot({ path: `${out}/${tag}-scroll-${f}.jpg`, type: "jpeg", quality: 80 });
         console.log(`${tag} scroll ${f}`, JSON.stringify(await measure(page)));
       }
     }
     if (!reduced && mobile) {
       await page.evaluate(() => window.scrollTo(0, window.innerHeight * 0.9));
       await page.waitForTimeout(1200);
-      await page.screenshot({ path: `${out}/${tag}-scrolled.png` });
+      await page.screenshot({ path: `${out}/${tag}-scrolled.jpg`, type: "jpeg", quality: 80 });
       console.log(`${tag} scrolled`, JSON.stringify(await measure(page)));
     }
     await ctx.close();
@@ -100,7 +100,7 @@ for (const [label, viewport, mobile] of sizes) {
   const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, javaScriptEnabled: false });
   const page = await ctx.newPage();
   await page.goto(base, { waitUntil: "networkidle" });
-  await page.screenshot({ path: `${out}/desktop-1440x900-no-js.png` });
+  await page.screenshot({ path: `${out}/desktop-1440x900-no-js.jpg`, type: "jpeg", quality: 80 });
   await ctx.close();
 }
 

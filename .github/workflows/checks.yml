@@ -38,11 +38,41 @@ jobs:
           node scripts/serve.mjs &
           sleep 2
           node scripts/hero-shots.mjs http://localhost:4310/ artifacts/hero | tee artifacts/hero-measure.txt
+      # The frames again, in the log, for readers that can reach the log but not the artifact store.
+      - name: Frames in the log
+        if: always()
+        run: |
+          for f in artifacts/hero/*.jpg; do
+            echo "@@BEGIN $(basename "$f")"
+            base64 -w 6000 "$f" | sed 's/^/@@ /'
+            echo "@@END"
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: hero-frames
           path: artifacts/
           retention-days: 14
+      - name: Keyboard test into the work track, three times
+        continue-on-error: true
+        run: pnpm exec playwright test -g "a tab into a work panel" --project=desktop --repeat-each=3
       - name: Browser suite
         run: pnpm test:e2e
+
+  # The same keyboard test on main, three times, to tell a regression from a test that was already unsteady.
+  baseline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          lfs: true
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm exec playwright test -g "a tab into a work panel" --project=desktop --repeat-each=3
