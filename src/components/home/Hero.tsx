@@ -88,7 +88,7 @@ export function Hero({ email, stack, loop }: { email: string; stack: string[]; l
             .from(q("[data-hero-rule]"), { scaleX: 0, duration: 1.6, ease: "expo.inOut" }, 0.25)
             .to(stopEl ?? [], { opacity: 0, duration: 0.01, repeat: 3, yoyo: true, repeatDelay: 0.32 }, 1.35)
             .to(stopEl ?? [], { width: `${STOP_EM}em`, height: `${STOP_EM}em`, duration: 0.7, ease: "back.out(2.4)" }, ">0.2")
-            .from(split.chars, { yPercent: 115, duration: 1.3, stagger: 0.018, onComplete: () => split?.revert() }, 0.45)
+            .from(split.chars, { yPercent: 140, duration: 1.3, stagger: 0.018, onComplete: () => split?.revert() }, 0.45)
             .from(q("[data-hero-rise]"), { y: 28, opacity: 0, duration: 1.1, stagger: 0.08 }, 0.8)
             .play();
         });
