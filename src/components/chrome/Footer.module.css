@@ -1,75 +1,60 @@
 .footer {
-  margin-top: clamp(72px, 9vw, 128px);
-  background: var(--accent);
-  color: var(--accent-ink);
+  position: relative;
+  background: var(--night);
+  color: var(--night-ink);
+  overflow: hidden;
+}
+
+/* A hot hairline at the top edge, the field's seam carried to the end of every page. */
+.footer::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--hot) 20%, var(--hot) 80%, transparent);
+  opacity: 0.8;
 }
 
 .inner {
-  padding-top: clamp(56px, 7vw, 96px);
-  padding-bottom: 20px;
+  padding-top: clamp(56px, 8vw, 104px);
+  padding-bottom: 28px;
 }
 
-.footer a:focus-visible {
-  outline-color: var(--accent-ink);
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 28px var(--gap);
+  align-items: end;
 }
 
-/* The ask, in the same wide lettering as the show title on the entrance wall. */
-.write {
-  display: inline-block;
-  color: var(--accent-ink);
-  font-family: var(--display);
-  font-size: clamp(44px, 7vw, 104px);
-  font-weight: 800;
-  /* Opens to the wide cut as the exit wall comes into view (SiteMotion, data-widen). */
-  font-variation-settings: "wdth" var(--w, 125);
-  line-height: 0.98;
-  letter-spacing: -0.03em;
-  text-decoration: underline;
-  text-decoration-thickness: 0.06em;
-  text-underline-offset: 0.12em;
-  text-decoration-color: transparent;
-  transition: text-decoration-color 240ms var(--ease-out);
-}
-
-.write:hover,
-.write:focus-visible {
-  text-decoration-color: currentColor;
-}
-
-.address {
-  max-width: 62ch;
-  margin: 18px 0 0;
-  font-size: clamp(17px, 1.4vw, 19px);
-  line-height: 1.45;
+.ask {
+  margin: 0;
+  max-width: 34rem;
+  font-size: clamp(19px, 1.7vw, 24px);
+  line-height: 1.4;
+  color: var(--night-muted);
 }
 
 .mail {
-  color: inherit;
+  color: var(--night-ink);
   font-weight: 600;
   text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-}
-
-.mail:hover {
+  text-decoration-color: var(--hot);
   text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
 }
-
-.row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px 32px;
-  margin-top: clamp(48px, 6vw, 80px);
-  padding-top: 12px;
-  border-top: 2px solid var(--accent-ink);
+.mail:hover {
+  color: var(--hot);
 }
 
 .links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 28px;
+  justify-content: flex-end;
+  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -78,20 +63,51 @@
 .link {
   display: inline-flex;
   align-items: center;
+  gap: 6px;
   min-height: 44px;
-  color: inherit;
+  padding: 0 18px;
+  border: 1px solid var(--night-rule);
+  border-radius: 999px;
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 500;
   text-decoration: none;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease;
 }
-
 .link:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
+  background: var(--night-ink);
+  color: var(--night);
+  border-color: var(--night-ink);
 }
 
-.colophon {
+.word {
+  margin: clamp(40px, 6vw, 80px) 0 0;
+  font-size: clamp(64px, 18.4vw, 300px);
+  color: var(--night-ink);
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 24px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--night-rule);
+  font-size: 13px;
+  color: var(--night-muted);
+}
+.bottom p {
   margin: 0;
-  font-size: 14px;
-  color: var(--on-accent-2);
+}
+
+@media (max-width: 900px) {
+  .top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .links {
+    justify-content: flex-start;
+  }
 }

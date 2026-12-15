@@ -130,86 +130,58 @@ test.describe("reduced motion", () => {
     await expect(
       page.getByRole("heading", { name: showTitle, level: 1 }),
     ).toBeVisible();
-    await expect(page.locator("#entrance")).toContainText("by Keshav");
-    for (const name of [
-      "Production",
-      "Open source",
-      "Research",
-      "Independent",
-    ]) {
-      await expect(
-        page.getByRole("heading", { name, exact: true, level: 2 }),
-      ).toBeVisible();
-    }
+    // No pin, no sideways track: the six works stand as a plain column.
+    await expect(page.locator("#work [data-track]")).not.toHaveAttribute(
+      "data-track",
+      "on",
+    );
+    await expect(page.locator("#work [data-panel]")).toHaveCount(6);
+    await page.locator("#work [data-panel]").last().scrollIntoViewIfNeeded();
+    await expect(page.locator("#work [data-panel]").last()).toBeVisible();
     await expect(page.locator("a[href^='mailto:']").first()).toBeVisible();
   });
 });
 
-// The first screen is the entrance wall: the show's title, who it is by, the floor plan, and a way to write.
+// The first screen is the title on the field, and a way to write.
 for (const [width, height] of [
   [1440, 900],
   [390, 844],
 ]) {
-  test(`the first screen is the entrance wall at ${width}×${height}`, async ({
+  test(`the first screen holds the title and the ask at ${width}×${height}`, async ({
     page,
   }) => {
     await page.setViewportSize({ width, height });
     await page.goto("/", { waitUntil: "networkidle" });
-    const wall = page.locator("#entrance");
+    const hero = page.locator("section#top");
     await expect(
-      wall.getByRole("heading", { name: showTitle, level: 1 }),
+      hero.getByRole("heading", { name: showTitle, level: 1 }),
     ).toBeVisible();
-    await expect(wall).toContainText("by Keshav");
-    await expect(wall).not.toContainText(/\d\s?ms\b/);
-    await expect(
-      page.getByRole("navigation", { name: "Floor plan" }).getByRole("link"),
-    ).toHaveCount(4);
+    await expect(hero).not.toContainText(/\d\s?ms\b/);
     const mail = page.locator("a[href^='mailto:']").first();
     const bottom = await mail.evaluate((a) => a.getBoundingClientRect().bottom);
     expect(bottom).toBeLessThanOrEqual(height);
   });
 }
 
-test("the floor plan's rooms lead to the rooms, and every project hangs in its room", async ({
-  page,
-}) => {
+test("every project is linked from the homepage", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });
-  const plan = page.getByRole("navigation", { name: "Floor plan" });
-  for (const id of ["production", "open-source", "research", "independent"]) {
-    await expect(plan.locator(`a[href="#${id}"]`)).toHaveCount(1);
-    await expect(page.locator(`section#${id}`)).toHaveCount(1);
-  }
   for (const route of slugs("work")) {
     await expect(
       page.locator(`main a[href$="${route}"]`).first(),
       route,
     ).toBeAttached();
   }
-  const production = page.locator("section#production");
-  await expect(
-    production.locator('a[href$="/work/gst-platform/"]').first(),
-  ).toBeAttached();
-  await expect(
-    production.locator('a[href$="/work/cognitive-substrate/"]'),
-  ).toHaveCount(0);
 });
 
-// Nothing lies over the entrance wall: a tap on a room of the plan walks into that room.
-for (const [width, height] of [
-  [1440, 900],
-  [390, 844],
-]) {
-  test(`the floor plan takes a click at ${width}×${height}`, async ({ page }) => {
-    await page.setViewportSize({ width, height });
-    await page.goto("/", { waitUntil: "networkidle" });
-    await page
-      .getByRole("navigation", { name: "Floor plan" })
-      .getByRole("link", { name: /^Room 3, Research/ })
-      .click();
-    await expect(page).toHaveURL(/#research$/);
-    await expect(page.locator("section#research h2")).toBeInViewport();
-  });
-}
+test("a tab into a work panel off to the side brings it on screen", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/", { waitUntil: "networkidle" });
+  const last = page.locator("#work [data-panel]").last();
+  await last.locator("a").first().focus();
+  await expect(last.locator("a").first()).toBeInViewport();
+});
 
 test("the writing section is gone: no page, and nothing links to it", async ({
   page,
@@ -220,15 +192,22 @@ test("the writing section is gone: no page, and nothing links to it", async ({
   await expect(page.locator("a[href^='/writing']")).toHaveCount(0);
 });
 
-test("the header lights the room in view", async ({ page }) => {
+test("the header reads the surface under it", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/", { waitUntil: "networkidle" });
-  await page.locator("section#research h2").scrollIntoViewIfNeeded();
-  await page.mouse.wheel(0, 200);
-  await expect(page.locator("header[data-header]")).toContainText("Research");
-  await expect(
-    page.locator('header[data-header] a[href="#research"]'),
-  ).toBeVisible();
+  const header = page.locator("header[data-header]");
+  await expect(header).toHaveAttribute("data-tone", "night");
+  // Park each section just under the header, through Lenis when it runs.
+  const park = (sel: string) =>
+    page.evaluate((sel) => {
+      const y = document.querySelector(sel)!.getBoundingClientRect().top + window.scrollY - 8;
+      if (window.__lenis) window.__lenis.scrollTo(y, { immediate: true, force: true });
+      else window.scrollTo(0, y);
+    }, sel);
+  await park("#index");
+  await expect(header).toHaveAttribute("data-tone", "paper");
+  await park("#contact");
+  await expect(header).toHaveAttribute("data-tone", "hot");
 });
 
 test("the exp-009 instrument works from the keyboard", async ({ page }) => {
@@ -268,27 +247,25 @@ test("the work index lists every project", async ({ page }) => {
 
 test("every registered experiment is on the homepage", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });
-  await expect(page.locator("#research a[href^='/research/#']")).toHaveCount(
-    25,
-  );
+  // The grid and the list both open each record; count the records, not the links.
+  const hrefs = await page
+    .locator("#research a[href^='/research/#']")
+    .evaluateAll((as) => new Set(as.map((a) => a.getAttribute("href"))).size);
+  expect(hrefs).toBe(25);
 });
 
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
 
-  test("the homepage is complete: the entrance, every room, the exit wall", async ({
+  test("the homepage is complete: the title, every work, the log, the ask", async ({
     page,
   }) => {
     await page.goto("/");
     await expect(
       page.getByRole("heading", { name: showTitle, level: 1 }),
     ).toBeVisible();
-    for (const id of ["production", "open-source", "research", "independent"]) {
-      await expect(
-        page.locator(`section#${id} a[href^='/work/']`).first(),
-        id,
-      ).toBeVisible();
-    }
+    await expect(page.locator("#work [data-panel] a[href^='/work/']")).toHaveCount(6);
+    await expect(page.locator("#work [data-panel]").last()).toBeVisible();
     await expect(
       page.locator("body > footer a[href^='mailto:']").first(),
     ).toBeVisible();

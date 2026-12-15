@@ -1,0 +1,32 @@
+/* The field's box. Behind the canvas, CSS draws the same contour lines flat, so a reader without WebGL, without
+   scripts, or before the first frame still sees the sheet of lines and its one hot contour. */
+.field {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background:
+    linear-gradient(to bottom, transparent calc(60% - 1px), var(--hot) calc(60% - 1px), var(--hot) 60%, transparent 60%),
+    repeating-linear-gradient(to bottom, transparent 0 calc(100% / 54 - 1px), rgba(242, 241, 237, 0.09) calc(100% / 54 - 1px) calc(100% / 54)),
+    radial-gradient(120% 80% at 50% 60%, #141416 0%, var(--night) 70%);
+}
+
+.field[data-variant="band"] {
+  background:
+    linear-gradient(to bottom, transparent calc(70% - 1px), var(--hot) calc(70% - 1px), var(--hot) 70%, transparent 70%),
+    repeating-linear-gradient(to bottom, transparent 0 calc(100% / 34 - 1px), rgba(242, 241, 237, 0.08) calc(100% / 34 - 1px) calc(100% / 34)),
+    var(--night);
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+  opacity: 0;
+  transition: opacity 900ms var(--ease-out);
+}
+
+.field[data-gl="on"] .canvas {
+  opacity: 1;
+}

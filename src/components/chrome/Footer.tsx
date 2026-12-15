@@ -1,39 +1,44 @@
+import { TextPressure } from "@/components/bits/TextPressure";
 import { site } from "@/lib/site";
 import s from "./Footer.module.css";
 
-/* The exit wall: painted green again, like the entrance, with the one thing this site asks for set large. */
+/* The last wall on every page: the ask, the address, where else to find me, and the name set as wide as the page. */
 export function Footer() {
   return (
-    <footer id="site-footer" className={s.footer}>
+    <footer id="site-footer" className={s.footer} data-surface="night">
       <div className={`wrap ${s.inner}`}>
-        <a href={`mailto:${site.email}`} className={s.write} data-widen="125">
-          Write to Keshav
-        </a>
-        <p className={s.address}>
-          <a href={`mailto:${site.email}`} className={s.mail}>
-            {site.email}
-          </a>
-          . For a system that has to be right, or an experiment worth running.
-        </p>
-        <div className={s.row}>
+        <div className={s.top}>
+          <p className={s.ask}>
+            For a system that has to be right, or an experiment worth running:{" "}
+            <a href={`mailto:${site.email}`} className={s.mail} data-cursor="Email">
+              {site.email}
+            </a>
+          </p>
           <ul className={s.links}>
             <li>
               <a href={site.github} className={s.link}>
-                GitHub
+                GitHub <span aria-hidden="true">↗</span>
               </a>
             </li>
             <li>
               <a href={site.linkedin} className={s.link}>
-                LinkedIn
+                LinkedIn <span aria-hidden="true">↗</span>
               </a>
             </li>
             <li>
               <a href={site.ostrium} className={s.link}>
-                Ostrium Labs
+                Ostrium Labs <span aria-hidden="true">↗</span>
               </a>
             </li>
           </ul>
-          <p className={s.colophon}>Keshav, 2026. Set in Archivo. No cookies, no analytics.</p>
+        </div>
+        <p className={s.word}>
+          <TextPressure text="KESHAV" label="Keshav" />
+        </p>
+        <div className={s.bottom}>
+          <p>Keshav, 2026</p>
+          <p>Set in Archivo. Built with Next.js, GSAP, Lenis and three.js.</p>
+          <p>No cookies, no analytics.</p>
         </div>
       </div>
     </footer>

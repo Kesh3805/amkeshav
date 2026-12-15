@@ -1,33 +1,37 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { ClickSpark } from "@/components/bits/ClickSpark";
+import { ScrollReveal } from "@/components/bits/ScrollReveal";
+import { SplitReveal } from "@/components/bits/SplitReveal";
 import { stateOf, tallyOf } from "@/components/exhibition/Specimens";
 import { AnimatedNumber } from "@/components/kit/AnimatedNumber";
 import { Card } from "@/components/kit/Card";
 import { CopyButton } from "@/components/kit/CopyButton";
-import { Dock } from "@/components/kit/Dock";
-import { DotField } from "@/components/kit/DotField";
 import { HoverList } from "@/components/kit/HoverList";
 import { Magnetic } from "@/components/kit/Magnetic";
-import { Marquee } from "@/components/kit/Marquee";
 import { Scramble } from "@/components/kit/Scramble";
-import { SplitHeadline } from "@/components/kit/SplitHeadline";
 import { Tabs } from "@/components/kit/Tabs";
-import { TextLoop } from "@/components/kit/TextLoop";
+import { Graph3D } from "@/components/webgl/Graph3D";
 import { experimentAnchor, getPrograms, getWork, type WorkEntry } from "@/lib/content";
 import { roomsOf } from "@/lib/rooms";
 import { site } from "@/lib/site";
 import { Bars, ExperimentGrid, GraphFigure, GstFigure, TemporalFigure } from "./Figures";
+import { Hero } from "./Hero";
+import { WorkTrack } from "./WorkTrack";
 import s from "./Home.module.css";
 
 /*
-  The homepage (the rebuild of 14 Dec 2026). A dot-field hero, a strip of the numbers that matter, a bento of the
-  six works whose evidence can be drawn, each card drawing its own figure as it arrives, the research log as a
-  night panel with every experiment as a cell, the full index in tabs by room, and a contact wall.
+  The homepage, ascended (15 Dec 2026). Six chapters on one scroll:
 
-  The motion vocabulary is borrowed from open-source kits: Motion Primitives (text loop, magnetic, spotlight, tilt,
-  animated background, tabs, dock, scroll progress), Kokonut UI (dot field, widget cards), Bklit UI (the chart
-  shapes) and anime.js (split headline, scramble, drawing and staggers). Everything is written for this site,
-  renders finished first, and holds with scripts off or reduced motion on.
+  1. The opening: a WebGL contour field, one hot line between "has to be right" and "allowed to be wrong".
+  2. The habit: one paragraph that lights word by word, and the four numbers that carry it.
+  3. Selected work: six panels walked sideways, each with the figure that decided it; ReviewGraph's fixture in 3D.
+  4. The research log, as a night panel: every registered experiment as a cell.
+  5. The index: all fourteen works by room.
+  6. The ask, on the one hot wall.
+
+  Smooth scroll (Lenis), scroll chapters (GSAP ScrollTrigger), text effects written after React Bits, and three.js
+  for the field and the graph. Every piece renders finished first and holds with scripts off or reduced motion on.
 */
 
 const loop = [
@@ -46,26 +50,69 @@ function Status({ w, tone = "light" }: { w: WorkEntry; tone?: "light" | "night" 
   );
 }
 
-function CardHead({ w, room, tone }: { w: WorkEntry; room: string; tone?: "light" | "night" | "hot" }) {
-  return (
-    <div className={s.cardHead}>
-      <p className={s.eyebrow}>
-        {room}
-        {w.org ? ` · ${w.org}` : ""}
-      </p>
-      <Status w={w} tone={tone} />
-    </div>
-  );
-}
-
 function CaseLink({ w, children }: { w: WorkEntry; children?: ReactNode }) {
   return (
-    <Link href={`/work/${w.slug}/`} className={s.caseLink}>
+    <Link href={`/work/${w.slug}/`} className={s.caseLink} data-cursor="Read">
       {children ?? `Read the ${w.short} case`}
       <span aria-hidden="true" className={s.caseArrow}>
         →
       </span>
     </Link>
+  );
+}
+
+/** One panel of the work gallery: its number, room and state, the headline, the text, then the figure. */
+function Panel({
+  n,
+  of,
+  w,
+  room,
+  tone = "light",
+  id,
+  title,
+  text,
+  figure,
+  wide = false,
+}: {
+  n: number;
+  of: number;
+  w: WorkEntry;
+  room: string;
+  tone?: "light" | "night" | "hot";
+  id: string;
+  title: ReactNode;
+  text?: ReactNode;
+  figure: ReactNode;
+  wide?: boolean;
+}) {
+  return (
+    <li className={s.panel} data-panel data-wide={wide ? "1" : undefined}>
+      <div className={s.panelBody} data-panel-body>
+        <Card tone={tone} className={s.panelCard} labelledBy={id} tilt={2}>
+          <div className={s.panelGrid}>
+            <div className={s.panelText}>
+              <p className={s.panelNo} aria-hidden="true">
+                {String(n).padStart(2, "0")}
+                <span>/{String(of).padStart(2, "0")}</span>
+              </p>
+              <div className={s.cardHead}>
+                <p className={s.eyebrow}>
+                  {room}
+                  {w.org ? ` · ${w.org}` : ""}
+                </p>
+                <Status w={w} tone={tone} />
+              </div>
+              <h3 id={id} className={s.cardTitle}>
+                {title}
+              </h3>
+              {text && <div className={s.cardText}>{text}</div>}
+              <CaseLink w={w} />
+            </div>
+            <div className={s.panelFigure}>{figure}</div>
+          </div>
+        </Card>
+      </div>
+    </li>
   );
 }
 
@@ -94,216 +141,198 @@ export function Home() {
       state: stateOf(e.verdict),
     })),
   );
+  const SIX = 6;
 
   return (
     <>
-      {/* ------------------------------------------------------------ hero */}
-      <section id="top" className={s.hero} aria-labelledby="hero-title">
-        <DotField />
-        <div className={`wrap ${s.heroInner}`}>
-          <Link href="/work/frontier/" className={s.island}>
-            <span aria-hidden="true" className={s.islandPulse} />
-            <span className={s.islandKey}>Latest</span>
-            <span>FRONTIER: {fr.status.label.split(" · ")[0]}</span>
-            <span aria-hidden="true">→</span>
-          </Link>
+      <Hero latest={fr.status.label.split(" · ")[0]} email={site.email} stack={stack} loop={loop} />
 
-          <SplitHeadline
-            id="hero-title"
-            className={s.heroTitle}
-            lines={[{ text: "Has to be right." }, { text: "Allowed to be wrong.", className: s.heroTitleAlt }]}
-          />
-
-          <p className={s.heroLoop}>
-            Keshav builds <TextLoop items={loop} className={s.loopWord} />
+      {/* ------------------------------------------------------------ the habit */}
+      <section className={s.habit} aria-labelledby="habit-title" data-surface="paper">
+        <div className={`wrap ${s.habitInner}`}>
+          <p className={s.kicker} id="habit-title">
+            <Scramble on="view">One habit</Scramble>
           </p>
-          <p className={s.heroText}>
-            By day, backend systems that have to be right, in production at C1X. On my own time, experiments that are
-            allowed to be wrong, and I keep the ones that failed. It is one habit: write down what should happen,
-            then check.
-          </p>
-
-          <div className={s.heroActions}>
-            <Magnetic>
-              <a href="#work" className={s.btnPrimary}>
-                See the work <span aria-hidden="true">↓</span>
-              </a>
-            </Magnetic>
-            <Magnetic>
-              <a href={`mailto:${site.email}`} className={s.btnGhost}>
-                Write to me
-              </a>
-            </Magnetic>
-          </div>
-        </div>
-        <div className={s.heroStack}>
-          <Marquee
-            label="Tools I have shipped with"
-            items={stack.map((t) => (
-              <span key={t} className={s.chip}>
-                {t}
-              </span>
-            ))}
+          <ScrollReveal
+            className={s.habitText}
+            text="By day, backend systems that have to be right, in production at C1X. On my own time, experiments that are allowed to be wrong, and I keep the ones that failed. It is one habit: write down what should happen, then check."
           />
+          <dl className={s.stats}>
+            <div className={s.stat}>
+              <dt className={s.statLabel}>GST returns-status read at peak, down from over 3,000 ms</dt>
+              <dd className={`${s.statValue} ${s.statHot}`}>
+                <AnimatedNumber value={15} from={3000} prefix="<" suffix=" ms" />
+              </dd>
+            </div>
+            <div className={s.stat}>
+              <dt className={s.statLabel}>works, each saying how far it got</dt>
+              <dd className={s.statValue}>
+                <AnimatedNumber value={work.length} />
+              </dd>
+            </div>
+            <div className={s.stat}>
+              <dt className={s.statLabel}>experiments registered before they ran</dt>
+              <dd className={s.statValue}>
+                <AnimatedNumber value={tally.total} />
+              </dd>
+            </div>
+            <div className={s.stat}>
+              <dt className={s.statLabel}>of them failed, and are kept on the record</dt>
+              <dd className={s.statValue}>
+                <AnimatedNumber value={tally.failed} />
+              </dd>
+            </div>
+          </dl>
         </div>
       </section>
 
-      {/* ------------------------------------------------------------ numbers */}
-      <section className={s.numbers} aria-label="In numbers">
-        <div className={`wrap ${s.numbersInner}`}>
-          <div className={s.stat}>
-            <p className={s.statValue}>
-              <AnimatedNumber value={15} from={3000} prefix="<" suffix=" ms" />
-            </p>
-            <p className={s.statLabel}>GST returns-status read at peak, down from over 3,000 ms</p>
-          </div>
-          <div className={s.stat}>
-            <p className={s.statValue}>
-              <AnimatedNumber value={work.length} />
-            </p>
-            <p className={s.statLabel}>works, each saying how far it got</p>
-          </div>
-          <div className={s.stat}>
-            <p className={s.statValue}>
-              <AnimatedNumber value={tally.total} />
-            </p>
-            <p className={s.statLabel}>experiments registered before they ran</p>
-          </div>
-          <div className={s.stat}>
-            <p className={`${s.statValue} ${s.statHot}`}>
-              <AnimatedNumber value={tally.failed} />
-            </p>
-            <p className={s.statLabel}>of them failed, and are kept on the record</p>
-          </div>
-        </div>
-      </section>
-
-      {/* ------------------------------------------------------------ bento */}
-      <section id="work" className={s.work} aria-labelledby="work-title">
-        <div className="wrap">
+      {/* ------------------------------------------------------------ selected work */}
+      <WorkTrack
+        count={SIX}
+        head={
           <header className={s.sectionHead}>
             <p className={s.kicker}>
               <Scramble on="view">Selected work</Scramble>
             </p>
-            <h2 id="work-title" className={s.sectionTitle}>
-              Six works, <span className={s.dim}>each with the number that decided it.</span>
-            </h2>
+            <SplitReveal as="h2" id="work-title" className={s.sectionTitle} onScroll>
+              Six works, each with the number that decided it.
+            </SplitReveal>
           </header>
-
-          <div className={s.bento}>
-            <Card tone="night" className={`${s.cell} ${s.span8}`} labelledBy="c-gst">
-              <CardHead w={gst} room={roomOf(gst)} tone="night" />
-              <h3 id="c-gst" className={s.cardTitle}>
-                One read went from 3,000 ms to <span className={s.hot}>under 15.</span>
-              </h3>
-              <p className={s.cardText}>
-                Return status was derived from GSTR-1 and GSTR-3B on every read. Now each writer emits an event and a
-                projection keeps one row current, so the dashboard is one indexed SELECT at filing-deadline peak.
+        }
+      >
+        <Panel
+          n={1}
+          of={SIX}
+          w={gst}
+          room={roomOf(gst)}
+          tone="night"
+          id="c-gst"
+          wide
+          title={
+            <>
+              One read went from 3,000 ms to <span className={s.hot}>under 15.</span>
+            </>
+          }
+          text={
+            <p>
+              Return status was derived from GSTR-1 and GSTR-3B on every read. Now each writer emits an event and a
+              projection keeps one row current, so the dashboard is one indexed SELECT at filing-deadline peak.
+            </p>
+          }
+          figure={<GstFigure />}
+        />
+        <Panel
+          n={2}
+          of={SIX}
+          w={tc}
+          room={roomOf(tc)}
+          id="c-tc"
+          title={
+            <>
+              My scheduler lost <span className={s.hotText}>170 of 200.</span>
+            </>
+          }
+          text={<p>Registered against EDF with five gates before it ran. It passed none, and that is the headline.</p>}
+          figure={<TemporalFigure />}
+        />
+        <Panel
+          n={3}
+          of={SIX}
+          w={fr}
+          room={roomOf(fr)}
+          tone="hot"
+          id="c-fr"
+          title="The model said 92.9%. The clock said 6.4%."
+          text={<p>About 92% of a verification is fixed interpreter overhead that no ordering can save.</p>}
+          figure={
+            <Bars
+              rows={[
+                { label: "Saving the model predicted", value: 92.9, decimals: 1 },
+                { label: "Saving measured on the wall clock", value: 6.4, decimals: 1 },
+              ]}
+            />
+          }
+        />
+        <Panel
+          n={4}
+          of={SIX}
+          w={rg}
+          room={roomOf(rg)}
+          tone="night"
+          id="c-rg"
+          wide
+          title={
+            <>
+              A reviewer that may not say <span className={s.hot}>anything it can’t point at.</span>
+            </>
+          }
+          text={
+            <p>
+              It reads the repository as a graph before the diff. In the auth-bypass fixture it must find the route
+              with no guards three hops up, and must not flag the two decoys that share a name.
+            </p>
+          }
+          figure={
+            <Graph3D>
+              <GraphFigure />
+            </Graph3D>
+          }
+        />
+        <Panel
+          n={5}
+          of={SIX}
+          w={loams}
+          room={roomOf(loams)}
+          id="c-loams"
+          title="Your data, in your bucket, speaking the protocols you already use."
+          figure={
+            <div className={s.facts}>
+              <p>
+                <AnimatedNumber value={80} prefix="~" className={s.factNum} />
+                <span>crates in the Rust monorepo</span>
               </p>
-              <div className={s.figure}>
-                <GstFigure />
-              </div>
-              <CaseLink w={gst} />
-            </Card>
-
-            <Card className={`${s.cell} ${s.span4}`} labelledBy="c-tc">
-              <CardHead w={tc} room={roomOf(tc)} />
-              <h3 id="c-tc" className={s.cardTitle}>
-                My scheduler lost <span className={s.hotText}>170 of 200.</span>
-              </h3>
-              <p className={s.cardText}>Registered against EDF with five gates before it ran. It passed none, and that is the headline.</p>
-              <div className={s.figure}>
-                <TemporalFigure />
-              </div>
-              <CaseLink w={tc} />
-            </Card>
-
-            <Card tone="hot" className={`${s.cell} ${s.span4}`} labelledBy="c-fr">
-              <CardHead w={fr} room={roomOf(fr)} tone="hot" />
-              <h3 id="c-fr" className={s.cardTitle}>
-                The model said 92.9%. The clock said 6.4%.
-              </h3>
-              <p className={s.cardText}>About 92% of a verification is fixed interpreter overhead that no ordering can save.</p>
-              <div className={s.figure}>
-                <Bars
-                  rows={[
-                    { label: "Saving the model predicted", value: 92.9, decimals: 1 },
-                    { label: "Saving measured on the wall clock", value: 6.4, decimals: 1 },
-                  ]}
-                />
-              </div>
-              <CaseLink w={fr} />
-            </Card>
-
-            <Card tone="night" className={`${s.cell} ${s.span8}`} labelledBy="c-rg">
-              <CardHead w={rg} room={roomOf(rg)} tone="night" />
-              <h3 id="c-rg" className={s.cardTitle}>
-                A reviewer that may not say <span className={s.hot}>anything it can’t point at.</span>
-              </h3>
-              <p className={s.cardText}>
-                It reads the repository as a graph before the diff. In the auth-bypass fixture it must find the route
-                with no guards three hops up, and must not flag the two decoys that share a name.
+              <p>
+                <AnimatedNumber value={4} className={s.factNum} />
+                <span>wire protocols: Qdrant, Elasticsearch, Postgres, MySQL</span>
               </p>
-              <div className={s.figure}>
-                <GraphFigure />
-              </div>
-              <CaseLink w={rg} />
-            </Card>
-
-            <Card className={`${s.cell} ${s.span6}`} labelledBy="c-loams">
-              <CardHead w={loams} room={roomOf(loams)} />
-              <h3 id="c-loams" className={s.cardTitle}>
-                Your data, in your bucket, speaking the protocols you already use.
-              </h3>
-              <div className={s.facts}>
-                <p>
-                  <AnimatedNumber value={80} prefix="~" className={s.factNum} />
-                  <span>crates in the Rust monorepo</span>
-                </p>
-                <p>
-                  <AnimatedNumber value={4} className={s.factNum} />
-                  <span>wire protocols: Qdrant, Elasticsearch, Postgres, MySQL</span>
-                </p>
-                <p>
-                  <AnimatedNumber value={0} className={s.factNum} />
-                  <span>paid editions. Apache-2.0, no open core</span>
-                </p>
-              </div>
-              <CaseLink w={loams} />
-            </Card>
-
-            <Card className={`${s.cell} ${s.span6}`} labelledBy="c-ferite">
-              <CardHead w={ferite} room={roomOf(ferite)} />
-              <h3 id="c-ferite" className={s.cardTitle}>
-                A sha256 design, against the die it has to fit.
-              </h3>
-              <p className={s.cardText}>I built where people meet Ferite: the docs site, its deployment, and its brand.</p>
-              <div className={s.figure}>
-                <Bars
-                  unit=""
-                  max={268470}
-                  rows={[
-                    { label: "Generic gates for the sha256 design (Yosys)", value: 268470, hot: true },
-                    { label: "Cell budget of the target die", value: 24000, prefix: "~" },
-                  ]}
-                />
-              </div>
-              <CaseLink w={ferite} />
-            </Card>
-          </div>
-        </div>
-      </section>
+              <p>
+                <AnimatedNumber value={0} className={s.factNum} />
+                <span>paid editions. Apache-2.0, no open core</span>
+              </p>
+            </div>
+          }
+        />
+        <Panel
+          n={6}
+          of={SIX}
+          w={ferite}
+          room={roomOf(ferite)}
+          id="c-ferite"
+          title="A sha256 design, against the die it has to fit."
+          text={<p>I built where people meet Ferite: the docs site, its deployment, and its brand.</p>}
+          figure={
+            <Bars
+              unit=""
+              max={268470}
+              rows={[
+                { label: "Generic gates for the sha256 design (Yosys)", value: 268470, hot: true },
+                { label: "Cell budget of the target die", value: 24000, prefix: "~" },
+              ]}
+            />
+          }
+        />
+      </WorkTrack>
 
       {/* ------------------------------------------------------------ research log */}
-      <section id="research" className={s.log} aria-labelledby="log-title">
+      <section id="research" className={s.log} aria-labelledby="log-title" data-surface="night">
         <div className={`wrap ${s.logInner}`}>
           <div className={s.logIntro}>
             <p className={s.kicker}>
               <Scramble on="view">Research log</Scramble>
             </p>
-            <h2 id="log-title" className={s.sectionTitle}>
-              {tally.total} experiments, <span className={s.dim}>each registered before it ran.</span>
-            </h2>
+            <SplitReveal as="h2" id="log-title" className={s.sectionTitle} onScroll>
+              {`${tally.total} experiments, each registered before it ran.`}
+            </SplitReveal>
             <dl className={s.tally}>
               <div data-k="held">
                 <dt>Held</dt>
@@ -367,15 +396,15 @@ export function Home() {
       </section>
 
       {/* ------------------------------------------------------------ index */}
-      <section id="index" className={s.index} aria-labelledby="index-title">
+      <section id="index" className={s.index} aria-labelledby="index-title" data-surface="paper">
         <div className="wrap">
           <header className={s.sectionHead}>
             <p className={s.kicker}>
               <Scramble on="view">Index</Scramble>
             </p>
-            <h2 id="index-title" className={s.sectionTitle}>
-              All {work.length}, <span className={s.dim}>and how far each one got.</span>
-            </h2>
+            <SplitReveal as="h2" id="index-title" className={s.sectionTitle} onScroll>
+              {`All ${work.length}, and how far each one got.`}
+            </SplitReveal>
           </header>
           <Tabs
             label="Works by room"
@@ -411,23 +440,21 @@ export function Home() {
       </section>
 
       {/* ------------------------------------------------------------ contact */}
-      <section id="contact" className={s.contact} aria-labelledby="contact-title">
+      <section id="contact" className={s.contact} aria-labelledby="contact-title" data-surface="hot">
         <div className={`wrap ${s.contactInner}`}>
-          <h2 id="contact-title" className={s.contactTitle}>
-            {"Something that has to be right,".split(" ").map((w, i) => (
-              <span key={i} className={s.lift}>
-                {w}{" "}
-              </span>
-            ))}
-            <span className={s.contactAlt}>or worth being wrong about?</span>
-          </h2>
+          <p className={s.contactKicker}>Write to me</p>
+          <SplitReveal as="h2" id="contact-title" className={s.contactTitle} onScroll>
+            Something that has to be right, or worth being wrong about?
+          </SplitReveal>
           <div className={s.contactRow}>
             <Magnetic strength={0.25}>
-              <a href={`mailto:${site.email}`} className={s.mail}>
+              <a href={`mailto:${site.email}`} className={s.mail} data-cursor="Email">
                 {site.email}
               </a>
             </Magnetic>
-            <CopyButton value={site.email} label="Copy address" className={s.copy} />
+            <ClickSpark>
+              <CopyButton value={site.email} label="Copy address" className={s.copy} />
+            </ClickSpark>
           </div>
           <ul className={s.elsewhere}>
             <li>
@@ -442,16 +469,6 @@ export function Home() {
           </ul>
         </div>
       </section>
-
-      <Dock
-        items={[
-          { href: "#top", label: "Top", glyph: "↑" },
-          { href: "#work", label: "Work", glyph: "W" },
-          { href: "#research", label: "Research", glyph: "R" },
-          { href: "#index", label: "Index", glyph: "I" },
-          { href: "#contact", label: "Write", glyph: "@" },
-        ]}
-      />
     </>
   );
 }
