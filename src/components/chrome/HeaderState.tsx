@@ -5,7 +5,8 @@ import { useEffect } from "react";
 
 /*
   Keeps the header legible on any surface: it reads the [data-surface] section under it (night, hot, paper) and
-  takes that tone; it fills in once the page has moved; and it slides away while you scroll down, coming back the
+  takes that tone; it hands the name to the homepage's masthead while that is on screen; it fills in once the page
+  has moved; and it slides away while you scroll down, coming back the
   moment you scroll up or reach the top. Keyboard focus inside it always brings it back.
 */
 export function HeaderState() {
@@ -28,6 +29,11 @@ export function HeaderState() {
         if (r.top <= probe && r.bottom > probe) tone = sec.dataset.surface || "paper";
       }
       header.dataset.tone = tone;
+      // On the homepage the opening carries the name as its masthead; the header leaves its own name out until
+      // that one has gone by, so the name is never set twice on one screen.
+      const masthead = document.querySelector<HTMLElement>("[data-hero-name]");
+      const mr = masthead?.getBoundingClientRect();
+      header.dataset.name = masthead && mr && masthead.dataset.gone !== "1" && mr.bottom > h * 0.75 ? "hero" : "";
       header.dataset.filled = y > 8 ? "1" : "";
       const down = y > lastY + 4;
       const up = y < lastY - 4;

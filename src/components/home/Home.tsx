@@ -145,7 +145,7 @@ export function Home() {
 
   return (
     <>
-      <Hero latest={fr.status.label.split(" · ")[0]} email={site.email} stack={stack} loop={loop} />
+      <Hero email={site.email} stack={stack} loop={loop} />
 
       {/* ------------------------------------------------------------ the habit */}
       <section className={s.habit} aria-labelledby="habit-title" data-surface="paper">

@@ -5,7 +5,13 @@
   inset: 0;
   overflow: hidden;
   background:
-    linear-gradient(to bottom, transparent calc(60% - 1px), var(--hot) calc(60% - 1px), var(--hot) 60%, transparent 60%),
+    linear-gradient(
+      to bottom,
+      transparent calc(var(--seam-top, 60%) - 1px),
+      var(--hot) calc(var(--seam-top, 60%) - 1px),
+      var(--hot) var(--seam-top, 60%),
+      transparent var(--seam-top, 60%)
+    ),
     repeating-linear-gradient(to bottom, transparent 0 calc(100% / 54 - 1px), rgba(242, 241, 237, 0.09) calc(100% / 54 - 1px) calc(100% / 54)),
     radial-gradient(120% 80% at 50% 60%, #141416 0%, var(--night) 70%);
 }

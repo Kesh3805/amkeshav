@@ -17,6 +17,7 @@
 
 .inner {
   position: relative;
+  container-type: inline-size;
   min-height: max(100svh, 680px);
   display: grid;
   grid-template-rows: auto 1fr auto;
@@ -25,69 +26,140 @@
   padding-bottom: 136px;
 }
 
-.top {
+/*
+  The masthead: the name, a hairline, and the one line of who. The name is sized to fill its measure exactly
+  (the hero reads the word's width per em into --ratio once the face is in; 4.72 is that ratio for Archivo at
+  wdth 125, weight 800), and never taller than about a quarter of the screen.
+*/
+.masthead {
+  --name-size: min(calc(99.4cqi / var(--ratio, 4.72)), 27svh);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "name"
+    "rule"
+    "role";
+  row-gap: 14px;
   min-width: 0;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 16px;
 }
 
-.island {
-  min-width: 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  max-width: 100%;
-  min-height: 44px;
-  padding: 6px 16px 6px 6px;
-  border: 1px solid color-mix(in srgb, var(--night-ink) 16%, transparent);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--night) 55%, transparent);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  font-size: 14px;
-  font-weight: 500;
-  text-decoration: none;
-  transition: border-color 200ms ease;
-}
-.island:hover {
-  border-color: var(--hot);
-}
-.islandKey {
-  padding: 5px 10px;
-  border-radius: 999px;
-  background: var(--hot);
-  color: var(--hot-ink);
-  font-size: 12px;
-  font-weight: 700;
-}
-.islandText {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.name {
+  grid-area: name;
+  margin: 0;
+  font-family: var(--display);
+  font-size: var(--name-size);
+  font-weight: 800;
+  line-height: 0.82;
+  letter-spacing: -0.035em;
+  color: var(--night-ink);
   white-space: nowrap;
 }
-.pulse {
-  display: none;
+
+/* The letters' mask: they rise into it on load, and leave through its top as you scroll. */
+.letters {
+  display: inline-flex;
+  align-items: baseline;
+  overflow: hidden;
+  padding: 0.08em 0.02em 0.03em 0;
+  margin: -0.08em 0 -0.03em -0.035em;
+}
+
+.ch {
+  display: inline-block;
+  translate: 0 var(--rise);
+  font-variation-settings:
+    "wdth" var(--w, 125),
+    "wght" var(--g, 800);
+}
+
+/* The full stop is the site's mark: the one hot square, sitting on the baseline. */
+.stop {
+  flex: none;
+  width: 0.2em;
+  height: 0.2em;
+  margin-left: 0.06em;
+  background: var(--hot);
+}
+
+/* Shown and hidden only by the hero's own script: the letters wait under their mask and the stop is a caret. If
+   that script never runs, a late animation lets the letters up anyway. */
+@property --rise {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+@keyframes rise-anyway {
+  to {
+    --rise: 0%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :global(html.js) .ch {
+    --rise: 108%;
+    animation: rise-anyway 1ms linear 5s forwards;
+  }
+  :global(html.js) .stop {
+    width: 0.075em;
+    height: 0.74em;
+  }
+}
+
+.rule {
+  grid-area: rule;
+  display: block;
+  height: 1px;
+  background: color-mix(in srgb, var(--night-ink) 26%, transparent);
+  transform-origin: 0 50%;
 }
 
 .role {
+  grid-area: role;
   margin: 0;
-  text-align: right;
   font-size: 13px;
   font-weight: 500;
   line-height: 1.5;
   color: var(--night-muted);
 }
+.roleLine {
+  display: inline-block;
+}
+.roleLine + .roleLine::before {
+  content: "· ";
+}
 
-/* The title sits on the field's seam: "right" above the hot contour, "wrong" below it. */
+/* Wide screens: the name holds three quarters of the measure and the who stands beside it, on its baseline. */
+@media (min-width: 1101px) {
+  .masthead {
+    --name-size: min(calc(74cqi / var(--ratio, 4.72)), 25svh);
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "name role"
+      "rule rule";
+    align-items: end;
+    column-gap: 32px;
+    row-gap: 18px;
+  }
+  .role {
+    justify-self: end;
+    text-align: right;
+    padding-bottom: calc(var(--name-size) * 0.06);
+  }
+  .roleLine {
+    display: block;
+  }
+  .roleLine + .roleLine::before {
+    content: none;
+  }
+}
+
+/* The title sits on the field's seam: "right" above the hot contour, "wrong" below it. The hero measures where
+   the two lines part and runs the contour there. */
 .title {
+  grid-row: 2;
   margin: 0;
   align-self: center;
   font-family: var(--display);
-  font-size: clamp(50px, 9.4vw, 168px);
+  font-size: clamp(44px, min(6.4vw, 10.5svh), 116px);
   font-weight: 800;
   font-variation-settings: var(--wide);
   line-height: 0.9;
@@ -106,18 +178,6 @@
   font-variation-settings: "wdth" 100;
   letter-spacing: -0.035em;
   color: color-mix(in srgb, var(--night-ink) 86%, transparent);
-}
-
-@media (min-width: 901px) {
-  .title {
-    position: absolute;
-    left: var(--margin);
-    right: var(--margin);
-    top: 60%;
-    transform: translateY(-50%);
-    max-width: calc(var(--max));
-    margin-inline: auto;
-  }
 }
 
 .foot {
@@ -216,9 +276,6 @@
   }
   .lineAlt {
     margin-left: 0;
-  }
-  .role {
-    display: none;
   }
 }
 
