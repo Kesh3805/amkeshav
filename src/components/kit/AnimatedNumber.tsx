@@ -52,7 +52,7 @@ export function AnimatedNumber({
     const check = () => {
       raf = 0;
       const r = el.getBoundingClientRect();
-      const inside = r.bottom > 0 && r.top < window.innerHeight * 0.92 && r.right > 0 && r.left < window.innerWidth;
+      const inside = r.bottom > 0 && r.top < window.innerHeight - 8 && r.right > 0 && r.left < window.innerWidth;
       if (inside) setSeen(true);
     };
     const soon = () => {
