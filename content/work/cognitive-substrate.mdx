@@ -54,8 +54,8 @@ A Cargo workspace: `cs-core` (identity, scope, provenance, bitemporal time, even
 
 ## Experiments, including the ones that lost
 
-Changes to recall are preregistered and adopted only if they pass their gate, on seeded synthetic data. Lexical retrieval in a single round trip was adopted (nDCG@10 +0.35, p95 latency 1.08×). The same gain at 1.70× latency was not. HNSW was slower than exact search at every selectivity tested, so it was not adopted. Gap proposals were withdrawn after 54% of them turned out false.
+Changes to recall are preregistered and adopted only if they pass their gate, on seeded synthetic data. Lexical retrieval in a single round trip was adopted (nDCG@10 +0.35, p95 latency 1.08×). The same gain at 1.70× latency was not. HNSW was slower than exact search at every selectivity tested, so it was not adopted. Gap proposals were withdrawn after 54% of them turned out false. Adaptive budgets (009) were not adopted. Selective answering (010) was: no wrong answers among 423 answered. Causal evidence checks (011) were adopted, with 0.4% false support against 45.5%. Read-time counterfactual bounds (012) missed their sharpness gate, 0.78 against 0.80, and stay experimental.
 
 ## Where it stands
 
-Milestones M0 to M6.2 are built. Counterfactual replay is built behind an experimental endpoint. Bounded predictions are implemented and experimental, and their redesign is deferred until there is a real workload to test against. Every number here comes from synthetic, seeded data, and none from a production deployment. It is a clean-room rewrite of my earlier Layered Memory Architecture; no code was carried over.
+Milestones M0 to M6.3 are built. Replay as of another date is part of the core; what is experimental is the endpoint for counterfactual bounds. Bounded predictions are implemented on a branch and failed their gate in experiment 013, so they are not merged; the next step is a redesign under a new preregistration. Every number here comes from synthetic, seeded data, and none from a production deployment. It is a clean-room rewrite of my earlier Layered Memory Architecture; no code was carried over.

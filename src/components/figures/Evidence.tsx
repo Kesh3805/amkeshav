@@ -121,8 +121,9 @@ export function Exp009Figure({ no = "Figure 2", modelled, measured, ci }: { no?:
       label={`Bar chart, 0 to 100 percent. Modelled saving: ${p(modelled)} percent, drawn hatched. Measured saving: ${p(measured)} percent, 95% interval ${p(ci[0])} to ${p(ci[1])} percent.`}
       note={
         <>
-          The cost model charged per case run, so stopping early looked almost free. Timed on 1,257 candidates, about
-          92% of each verification is fixed start-up that stopping early can&apos;t skip.
+          The cost model charged per case run, so stopping early looked almost free. Timed on 1,257 candidates on
+          Windows, about 92% of each verification is fixed start-up that stopping early can&apos;t skip. A Linux repeat
+          (exp-009L) saved 33.6%, with 88% still fixed.
         </>
       }
       link={{ href: "/research/#frontier-exp-009", text: "Read the exp-009 record" }}

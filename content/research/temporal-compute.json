@@ -6,13 +6,13 @@
   "program": "Ostrium Temporal Compute",
   "question": "What computation is still useful when its value depends on when it finishes?",
   "questionSource": "README.md",
-  "summary": "A deterministic Rust simulator for jobs whose value depends on completion time, and a Python harness that drives a real renderer. Generation I asked which waiting job should run next and lost to EDF; it is retired. Generation II asks, given the intermediate state, which unit of computation is worth doing next — allocating render samples by marginal value.",
+  "summary": "A deterministic Rust simulator for jobs whose value depends on completion time, and Python harnesses that drive a real renderer and a language model's sampling. Generation I asked which waiting job should run next and lost to EDF. Later studies asked which unit of computation is worth doing next — render samples, and LLM samples — and none beat its baseline. The programme is closed.",
   "architecture": [
     "tc-core → tc-ir (TOML scenarios) → tc-scheduler (FIFO, fixed priority, EDF, temporal utility, utility density)",
     "tc-sim — deterministic, single-CPU, non-preemptive discrete events; JSONL traces and metrics; tc-cli",
     "Generation II — a Python harness driving PBRT-v4 on the CPU, pinned to one commit, with contracts and evidence under research/"
   ],
-  "maturity": "Generation I complete and negative; Generation II's primary experiment is preregistered and not run",
+  "maturity": "Closed. Generation I lost to EDF; the rendering, sampling and stopping studies that followed found no case where marginal-value allocation beat a strong baseline",
   "experiments": [
     {
       "id": "TC-0",
@@ -134,23 +134,85 @@
       "source": "docs/tc-r1/offline-gate-v2-result.md"
     },
     {
+      "id": "TC-IA1",
+      "title": "Information-aware allocation, synthetic",
+      "date": "2026-11-03",
+      "kind": "simulation",
+      "hypothesis": "Allocating rendering work by the future value of information, or by robust variance, beats competent cost-aware (Neyman-with-costs), variance-guided and MC-UCB allocation, especially when variance estimates are unreliable.",
+      "setup": "Exploratory, non-primary; no TC-R1 scene or outcome used. Synthetic lognormal + Bernoulli-spike fields, 64 regions, 12 scenes × 2 seeds per cell; a headroom sweep, a preregistered footprint experiment (E1) and a current-state oracle (E2).",
+      "baseline": "Plug-in cost-aware Neyman allocation",
+      "measurement": "Log-averaged relative MSE at matched rays",
+      "result": "Refuted: both preregistered kill criteria triggered. A true-variance oracle ties plug-in cost-aware Neyman (−0.2% ± 2.2%), and even a clairvoyant greedy policy gains nothing. Variance-guided and MC-UCB lose 2–10% to cost-aware throughout.",
+      "verdict": "refuted",
+      "limitations": "Synthetic, iid samples, ray-matched only, no rendering. The footprint model (E1) was later found unphysical for TC-R1's renderer; the kill decision stands on the independent-pixel runs. Record is on branch research/tc-ia1-council.",
+      "source": "research/tc-ia1-council branch: docs/tc-ia1/README.md"
+    },
+    {
+      "id": "TC-IA2",
+      "title": "Robust estimators where allocation could not help",
+      "date": "2026-11-03",
+      "kind": "simulation",
+      "hypothesis": "A frozen, biased-but-consistent per-pixel estimator reduces log-averaged relative MSE by ≥ 10% against the sample mean at matched rays.",
+      "setup": "Exploratory, non-primary. E1 (preregistered): 128×128 synthetic frames, 5 families × 24 paired units, checkpoints 32–512, six frozen estimators. E2 (preregistered): the winning winsorizer at 1,024 / 4,096 / 16,384, against the mean and a fixed 10× clamp.",
+      "baseline": "Sample mean; fixed 10× median clamp",
+      "measurement": "Log-averaged relative MSE; one-sided 2% non-inferiority at high budget",
+      "result": "Unbiased spatial control variates are ruled out for this renderer configuration (independent pixel errors). E1: cross-fitted winsorizers pass only in the p = 1e-3 and mixed families (13–18%); no broad claim. E2: high-budget stability is rejected (−12% against the mean at 16,384 spp in one family), while beating the fixed clamp survives. The study closed.",
+      "verdict": "mixed",
+      "limitations": "Synthetic testbed, single channel, 24 units per family, estimator overhead not charged. Record is on branch research/tc-ia1-council.",
+      "source": "research/tc-ia1-council branch: docs/tc-ia2/results/e2_score.txt"
+    },
+    {
       "id": "TC-R1",
       "title": "Marginal-value sample allocation (primary)",
-      "kind": "simulation",
-      "hypothesis": "A state-aware marginal-value controller allocates rendering work more efficiently than uniform sampling and a strong adaptive baseline.",
-      "setup": "Preregistered: 10 scenes × 8 seeds. Pass requires ≥ 10% relative-MSE reduction and ≥ 5% time benefit.",
+      "date": "2026-11-23",
+      "kind": "rendering",
+      "hypothesis": "A state-aware marginal-value controller allocates rendering work at least 10% more efficiently than uniform sampling, MC-UCB and variance-guided allocation.",
+      "setup": "Frozen execution on free GitHub-hosted runners: 240 unit jobs × 3 timing repeats (720), a frozen PBRT-v4 binary, references up to 2^21 spp, a 72-hour hard cap. Analysed by the frozen adapter, unchanged.",
       "baseline": "Uniform, amended MC-UCB, amended variance-guided",
       "measurement": "Relative MSE at equal cost; wall time",
-      "result": "Not run. The next-step review found the controller collapses to variance-guided under equal cost, and projects 1,800–4,200 single-worker hours per pass.",
-      "verdict": "not-run",
-      "limitations": "No outcomes, references or freeze tag exist yet.",
-      "source": "docs/tc-r1/preregistration.md"
+      "result": "INCONCLUSIVE. 717 of 720 units completed; the same unit failed a native estimator-consistency check in every repeat, and the protocol forbids analysing an incomplete run. No comparative number exists. The prospective ceiling of the cost lever, about 6% against the 10% bar, is the only quantitative statement. Images were bit-identical across repeats for every completed unit.",
+      "verdict": "inconclusive",
+      "limitations": "An estimator defect on one frame of the hardest scene family, not an infrastructure failure. No reruns and no TC-R2, by prior decision. Result is on branch research/tc-r1-execution, not main.",
+      "source": "research/tc-r1-execution branch: research/tc-r1/execution-result/README.md"
+    },
+    {
+      "id": "TC-01-HG",
+      "title": "Stage 0 headroom audit: LLM self-consistency stopping",
+      "date": "2026-11-21",
+      "kind": "offline",
+      "hypothesis": "Two-sided, token-aware stopping leaves ≥ 20% headroom over a tuned agreement stopper (Adaptive-Consistency τ = 0.95).",
+      "setup": "Preregistered before data. Public reasoning traces read by HTTP range requests: 192,000 rows = 20 models × 120 problems × 80 samples, no unit excluded. Three numeric gates.",
+      "baseline": "Adaptive-Consistency τ = 0.95",
+      "measurement": "Token headroom at matched accuracy; observability (AUROC); dynamic share",
+      "result": "FAIL on all three gates. Headroom 56.3%, but its 95% CI [−85.6%, 66.5%] misses the 20% bar. Hopeless questions are predictable (AUROC 0.907 from 4 samples), but abandoning them saves 10.8% of tokens, and half of that is a static decision (dynamic share 5.5 points against a 10-point bar).",
+      "effect": {
+        "estimate": 56.3,
+        "low": -85.6,
+        "high": 66.5,
+        "unit": "% headroom",
+        "label": "G1 headroom (gate: lower bound ≥ 20%)"
+      },
+      "verdict": "fail",
+      "limitations": "An audit, not a controller study. The pre-data amendment A1 put the target at an unstable endpoint, which widens G1's interval; it was kept. Record is on branch research/tc-hp1.",
+      "source": "research/tc-hp1 branch: docs/tc-01-hg/result.md"
+    },
+    {
+      "id": "TC-HP1",
+      "title": "Can the Stage 0 gate predict adaptive-compute wins?",
+      "date": "2026-11-22",
+      "kind": "offline",
+      "hypothesis": "The Stage 0 headroom decomposition predicts which published adaptive-compute methods beat their strongest baseline: win/lose labels agree on ≥ 5 of 6 held-out pairs and Spearman ≥ 0.6.",
+      "setup": "Preregistered; predictions committed before realized outcomes were computed. Six held-out method/benchmark pairs (self-consistency stoppers on MATH and GSM8K, abandonment, online vs static routing under drift).",
+      "baseline": "—",
+      "measurement": "Label agreement; Spearman(predicted, realized gain)",
+      "result": "FAIL: 4 of 6 labels agree, Spearman −0.54. Hindsight headroom is about 90% for every sampling-stopping problem, so it does not discriminate; two of the four agreements were mechanical. The preregistered decision closes the programme.",
+      "verdict": "fail",
+      "limitations": "Six pairs. That base accuracy predicts the outcome was observed after the fact and is not claimed. Record is on branch research/tc-hp1.",
+      "source": "research/tc-hp1 branch: docs/tc-hp1/result.md"
     }
   ],
   "next": [
-    "Deterministic charged-ray cost and a common time cap",
-    "A persistent renderer worker and a bounded local measurement",
-    "Host selection, then the execution freeze — before any primary run"
+    "Merge the result branches into main and publish the closing report, which is still a draft"
   ],
   "reproduce": [
     "cargo test --workspace --all-features",

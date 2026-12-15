@@ -212,6 +212,27 @@
       "source": "results/exp-009/README.md"
     },
     {
+      "id": "exp-009L",
+      "title": "Does the measured cost hold on a second host?",
+      "date": "2026-11-04",
+      "kind": "deterministic",
+      "hypothesis": "exp-009's finding, that a verification is mostly fixed per-call overhead and early stop saves little, holds on Linux.",
+      "setup": "exp-009 part M repeated on a GitHub-hosted Linux runner (AMD EPYC 7763, 4 vCPU): the same 1,257 held-out DSL candidates and suite v2, 2 modes × 3 repetitions, 7,542 timed verifications. Protocol frozen before any Linux timing.",
+      "baseline": "exp-009 on Windows (fixed cost 120.5 ms, 6.4% saving)",
+      "measurement": "Fixed cost per call; fixed share of a full verification; measured early-stop saving on failing candidates",
+      "result": "Partial. A verification is still mostly fixed overhead: 25.2 ms fixed + 0.017 ms per case, a fixed share of 0.88 against Windows' 0.92. But early stop saves 33.6% on failing candidates, not 6.4%; most of that comes from overlapping the verifier's expected-output work with child start-up, not from stopping. The modelled saving is still 92.9%. All 1,257 verdicts and charges matched Windows.",
+      "effect": {
+        "estimate": 33.6,
+        "low": 32.9,
+        "high": 34.1,
+        "unit": "% saved",
+        "label": "measured early-stop saving on Linux (model said 92.9%)"
+      },
+      "verdict": "mixed",
+      "limitations": "Two hosts, one a shared cloud VM. It measured exp-009's harness (bad09c9), not later verifier changes. The pipelining-versus-stopping split is post hoc. The author's own predicted decision, host-specific, was wrong.",
+      "source": "results/exp-009L/README.md"
+    },
+    {
       "id": "exp-010",
       "title": "Does the picture survive measured cost?",
       "date": "2026-11-04",
@@ -277,16 +298,23 @@
     {
       "id": "exp-013",
       "title": "Which tail of the hint prior causes the loss?",
-      "date": "2026-11-04",
+      "date": "2026-12-11",
       "kind": "measured cost",
       "hypothesis": "Pulling extreme hints (≥ 0.9 or ≤ 0.1) half-way to 0.5 moves attempts off dead tasks and onto solvable ones, and raises solves without losing the scarce-budget gain.",
-      "setup": "A 2 × 2 of tempered Thompson (high tail, low tail), with round-robin, hinted and unhinted Thompson: 1,800 runs planned, Holm-corrected.",
+      "setup": "A 2 × 2 of tempered Thompson (high tail, low tail), with round-robin and hinted and unhinted Thompson: 1,800 audited campaigns, 6 policies × 100 fresh seeds × 3 budgets (330, 1,320, 2,640 CU), measured charge, Holm-corrected. A second Linux host reproduced every run byte-identically.",
       "baseline": "Round-robin and hinted Thompson",
       "measurement": "Δ true solves",
-      "result": "Not run. The protocol is frozen.",
-      "verdict": "not-run",
-      "limitations": "—",
-      "source": "research/preregistration/exp-013/protocol.md"
+      "result": "7 of 8 predictions held. The moderate-budget loss replicated a fourth time (−0.84 at 1,320 CU). Tempering the low tail adds +0.50 solves (Holm) and cuts attempts on high-hint dead tasks by about 45 a run; tempering the high tail adds +0.09, CI including zero. Both together recover +0.59 but stay −0.25 [−0.49, −0.02] behind round-robin. The scarce-budget gain survives (+2.3 to +2.7 at 330 CU). 0 false solves in 1,800 runs.",
+      "effect": {
+        "estimate": 0.5,
+        "low": 0.22,
+        "high": 0.79,
+        "unit": "solves",
+        "label": "low-tail tempering, 1,320 CU (Holm 97.5%)"
+      },
+      "verdict": "mixed",
+      "limitations": "Pilot: a non-LLM DSL search worker on project-written tasks, a V1 verifier with no sandbox. Windows measured-cost constants charged on a Linux host. One tempering factor (0.5) and one catalog; the 0.9 / 0.1 thresholds were chosen knowing this catalog's hints. A December 2026 critique in the repo reads the low tail as mostly an artefact of the hint estimator.",
+      "source": "results/exp-013/README.md"
     },
     {
       "id": "stage-2",
@@ -316,8 +344,8 @@
     }
   ],
   "next": [
-    "Run exp-013: find which tail of the hint prior causes the moderate-budget loss",
-    "Measure a warm-interpreter verifier",
+    "Measure the warm verifier, now built: pre-spawned single-use interpreter children, aimed at the fixed overhead exp-009 found",
+    "Test a better hint estimate under a new preregistration, after the December critique found one that narrows the moderate-budget loss with nothing tuned",
     "Stage 2 — the first model-backed study, once a provider, model and spending cap are chosen"
   ],
   "reproduce": [

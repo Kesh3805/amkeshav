@@ -3,23 +3,25 @@ title: Temporal Compute
 short: Temporal Compute
 slug: temporal-compute
 kind: research
-role: Author — Rust simulator, Python rendering harness, preregistration
-summary: What computation is still worth doing when its value depends on when it finishes? The first scheduler lost to EDF and failed all five of its gates.
+role: Author — Rust simulator, Python rendering and sampling harnesses, preregistration
+summary: What computation is still worth doing when its value depends on when it finishes? Six registered studies later, none beat a strong baseline, and the programme is closed.
 status:
-  label: Generation I negative · Generation II registered, not run
+  label: Closed · six studies, none beat a strong baseline
   tone: negative
 plate: tally
 order: 5
 featured: true
-stack: [Rust, Python, PBRT-v4, TOML scenarios, JSONL traces]
+stack: [Rust, Python, PBRT-v4, GitHub Actions, TOML scenarios, JSONL traces]
 research: temporal-compute
 facts:
   - value: '−5.07%'
     label: total utility against EDF, 200 scenarios
   - value: '15 / 15 / 170'
     label: wins / ties / losses
-  - value: '0 / 5'
-    label: registered gates passed
+  - value: '0 / 6'
+    label: studies that beat a strong baseline
+  - value: '717 / 720'
+    label: render units completed in TC-R1, so no verdict
 links:
   - label: Source on GitHub
     href: https://github.com/Kesh3805/temporal-compute
@@ -29,34 +31,36 @@ links:
 
 ## What it does
 
-A deterministic Rust simulator for jobs whose value depends on completion time, and a Python harness that drives a real renderer — PBRT-v4 on the CPU, pinned to one commit.
+A deterministic Rust simulator for jobs whose value depends on completion time, a Python harness that drives a real renderer (PBRT-v4 on the CPU, pinned to one commit), and replay code for a language model's sampling.
 
 ## Why it exists
 
-Deadlines are a crude model of value. A satellite image that arrives an hour late isn't worthless; it's worth less. Generation I asked whether scheduling on that utility curve beats scheduling on deadlines.
+Deadlines are a crude model of value. A satellite image that arrives an hour late isn't worthless; it's worth less. The programme asked whether a controller that watches intermediate results and spends effort by marginal value per cost beats schedulers and allocators that commit up front.
 
 ## What happened
 
-The protocol was frozen before the run: 200 synthetic Earth-observation scenarios, 9,600 jobs, 15,882 runs, five registered gates. The temporal-utility scheduler scored **524,509 against EDF's 552,525 — 5.07% worse**. 15 wins, 15 ties, 170 losses. All twelve sensitivity variants negative. All five gates failed.
+**Scheduling (TC-S1).** The protocol was frozen before the run: 200 synthetic Earth-observation scenarios, 9,600 jobs, 15,882 runs, five registered gates. The temporal-utility scheduler scored **524,509 against EDF's 552,525 — 5.07% worse**. 15 wins, 15 ties, 170 losses. All twelve sensitivity variants negative. All five gates failed. Temporal utility let 1,203 cloud jobs expire unstarted. EDF let 37.
 
-The detail that explains it: temporal utility let 1,203 cloud jobs expire unstarted. EDF let 37.
+**Rendering (TC-IA1, TC-IA2, TC-R1).** Two exploratory studies on synthetic fields found nothing to win: a true-variance oracle tied plug-in cost-aware Neyman allocation (−0.2% ± 2.2%), and robust estimators helped only in narrow cases. The primary study, TC-R1, ran on free GitHub-hosted runners: 717 of 720 units completed, and one unit failed a consistency check in every repeat. The protocol forbids analysing an incomplete run, so it is **inconclusive** and has no comparative number. The only quantitative statement is a prospective ceiling of about 6% against the 10% bar.
 
-Generation I is retired. Generation II asks a narrower question — given the intermediate state of a render, which unit of computation is worth doing next — and allocates render samples by marginal value.
+**Sampling (TC-01-HG, TC-HP1).** On public reasoning traces, 20 models × 120 problems × 80 samples, hopeless questions were predictable (AUROC 0.91), but abandoning them saved 10.8% of tokens, and half of that was a decision known before running. All three gates failed. A follow-up tested whether the headroom audit could predict which published methods win: 4 of 6 labels agreed and Spearman was −0.54. Failed, and that closed the programme.
+
+## Why it failed the same way each time
+
+Where returns are smooth and concave (render error, deadline order), the best allocation is already a closed-form rule like EDF or Neyman, and a generic controller can at best converge to it while paying for noise. Where the headroom was large (LLM sampling), it came from knowing a question's difficulty up front, not from feedback during the run.
 
 ## How it's built
 
 - `tc-core → tc-ir` (TOML scenarios) `→ tc-scheduler`: FIFO, fixed priority, EDF, temporal utility, utility density.
 - `tc-sim`: deterministic, single-CPU, non-preemptive discrete events with JSONL traces.
-- Generation II: a Python harness with contracts and evidence under `research/`.
+- A Python rendering harness with contracts and evidence under `research/`, run as deterministic paired jobs on GitHub Actions; images were bit-identical across repeats.
 
 ## Tradeoffs and honesty
 
-- No simulation parameter in Generation I is a measured mission quantity. The negative result is real, but it's a result about the simulator.
-- An offline gate found the Generation II controller differs from the variance-guided baseline mainly through a noisy term. Whether that's a meaningful test of the hypothesis is an open question I haven't closed.
+- No simulation parameter in TC-S1 is a measured mission quantity. The negative result is real, but it's a result about the simulator.
+- TC-IA1 and TC-IA2 were exploratory and did not use TC-R1's scenes; their registered parts are marked as such in the log.
+- Every study was frozen before data and reported as classified. Nothing was rerun or tuned after outcomes.
 
 ## Where it stands
 
-Two generations, two statuses:
-
-- **Generation I — closed, negative.** −5.07% against EDF, 0 of 5 gates passed. Retired.
-- **Generation II — open, not run.** The controller code exists; TC-R1, the primary experiment, is preregistered and **not run**. It sits behind an [integration gate](https://github.com/Kesh3805/temporal-compute/blob/main/docs/tc-r1/integration-gate.md): the checkpoint rule is settled by amendment, all 30 scene assets parse, and the amended baselines are competent on synthetic fields. The dedicated CPU host is not selected, so host validation, the integrated dry-run and the execution freeze are all still ahead. A review projected 1,800–4,200 single-worker hours per pass.
+**Closed, negative.** The general claim, that a marginal-value controller beats competent domain allocators, is withdrawn. What stays useful is a cheap kill test — compare the strongest baseline with static and dynamic oracles on a pilot before building anything — which says *no* well and *yes* badly. The later results live on research branches; merging them into `main` and the closing report are still to come.

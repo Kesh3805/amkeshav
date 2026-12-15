@@ -14,9 +14,11 @@ describe("content", () => {
     expect(new Set(work.map((w) => w.slug)).size).toBe(work.length);
   });
 
-  it("scopes Ferite to the docs site and brand", () => {
-    const ferite = work.find((w) => w.slug === "ferite")!;
-    expect(ferite.role).toMatch(/Not the Rust toolchain/);
+  it("describes Ostrium Labs projects without per-person git contributions", () => {
+    for (const w of work.filter((x) => x.kind === "open-source")) {
+      const text = `${w.role} ${w.summary} ${w.body}`;
+      expect(text, w.slug).not.toMatch(/docs? site|documentation site|brand system|stylesheet|My part/i);
+    }
   });
 
   it("does not resurrect the old PR reviewer", () => {

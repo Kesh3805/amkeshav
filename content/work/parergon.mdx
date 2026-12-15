@@ -1,0 +1,65 @@
+---
+title: Parergon
+short: Parergon
+slug: parergon
+kind: independent
+role: Author — product, design and verification; built with AI coding agents
+period: Dec 2026
+summary: A TypeScript SDK that turns streamed AI answers into native, accessible UI. The model names components and points at data the host trusts; it never gets to send a figure of its own.
+status:
+  label: Working SDK and live demo · not on npm yet
+  tone: partial
+order: 9
+stack: [TypeScript, React, Vite, Vitest, fast-check, Playwright, axe-core, Standard Schema, GitHub Pages]
+facts:
+  - value: '38.5 KB'
+    label: core + React, gzipped, against a 45 KB budget
+  - value: '6.9 ms'
+    label: React commit p95 while an answer streams
+  - value: '30'
+    label: built-in components, each passing axe in light and dark
+links:
+  - label: The showcase, live
+    href: https://kesh3805.github.io/parergon/
+  - label: Studio — devtools and the component catalog
+    href: https://kesh3805.github.io/parergon/studio/
+  - label: Source on GitHub
+    href: https://github.com/Kesh3805/parergon
+maturity:
+  - name: Core engine — protocol, JSON Pointer bindings, patch subset, streaming reducer and store, replay
+    status: built
+    evidence: zero runtime dependencies; unit and property tests
+  - name: React renderer — 30 components, per-node error boundaries, sanitized Markdown, SVG charts with table fallbacks
+    status: built
+    evidence: axe reports no violations on all 30 catalog examples
+  - name: Studio and showcase
+    status: built
+    evidence: deployed to GitHub Pages only when CI passes
+  - name: npm release
+    status: planned
+    evidence: package names are placeholders until the first release
+  - name: Adapters for other agent-UI protocols, other frameworks
+    status: planned
+    evidence: deferred in the decision log
+---
+
+## What it does
+
+Chat products increasingly want an agent's answer to arrive as real interface — cards, figures, charts, tables, forms — instead of a wall of Markdown. The risk is obvious: a model that can draw a chart can also draw a chart of numbers it made up.
+
+Parergon lets the model choose *how* to present an answer, and not *what the numbers are*. It names components from a catalog the host registers, and binds their values to data the host already trusts. A component can require a binding, so a model cannot fill a figure in by itself. Anything that fails validation is refused, and the reader sees "Part of this answer could not be shown." rather than something wrong.
+
+## How it's built
+
+- **`@parergon/core`** has no runtime dependencies. It carries its own JSON Pointer bindings and a subset of JSON Patch, a pure reducer behind a thin store, and sequence numbers so events that arrive out of order wait for the gap and duplicates are ignored.
+- **Values have states**, not just values: present, null, missing, loading, suppressed or invalid. A sum over no numbers is null, never zero.
+- **`@parergon/react`** renders 30 components with an error boundary per node, sanitized lazy Markdown with maths as MathML, and first-party SVG charts that fall back to tables. Arrival motion never counts a number up, because an animated figure is briefly a wrong one.
+- Host actions need confirmation, and themes are checked for contrast.
+
+## Evidence
+
+Seven of the nine product metrics are met and recorded in the repository's traceability matrix: 38.50 KB for core and React against a 45 KB budget; a reducer p95 of 0.7 ms and a React commit p95 of 6.9 ms on a 300-event stream (42 ms with the CPU slowed four times); every invalid fixture refused; no axe violations on the chat, the devtools and all 30 catalog examples, though no person has checked it with a screen reader. The other two are recorded as not measured, because they need people — human-labelled presentation cases and outside developers.
+
+## Where it stands
+
+The SDK works and both apps are live; they replay recorded answers, so no model is called. It isn't published to npm, nobody outside the project has reviewed it, and there's no manual screen-reader check or visual-regression suite yet.

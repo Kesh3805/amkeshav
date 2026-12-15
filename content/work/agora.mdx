@@ -1,0 +1,70 @@
+---
+title: AGORA
+short: AGORA
+slug: agora
+kind: independent
+role: Author — design, specification and verification; built with AI coding agents
+period: Dec 2026
+summary: A C++20 lab for exchange matching engines. Three fast order books must reproduce a deliberately simple reference event for event, and a crash-safe journal is tested against real process kills. Simulation only.
+status:
+  label: Milestones M1–M3 of 10 built · M0 partial
+  tone: partial
+order: 7
+stack: [C++20, CMake, Ninja, Python, GitHub Actions]
+facts:
+  - value: '485,170'
+    label: events identical across 4 engines, 64 seeds
+  - value: '40 / 40'
+    label: real process kills recovered, no acknowledged command lost
+  - value: '~60× slower'
+    label: the sparse book on one workload, kept as a negative result
+links:
+  - label: Source on GitHub
+    href: https://github.com/Kesh3805/agora
+  - label: What is built and what isn't
+    href: https://github.com/Kesh3805/agora/blob/main/IMPLEMENTATION_STATUS.md
+maturity:
+  - name: Reference exchange — price-time priority; GTC, IOC, FOK, bounded market; cancel, replace, sessions, idempotent retries
+    status: built
+    evidence: handwritten trace tests, seeded property tests, an independent event auditor
+  - name: Pool-based order books with dense, sparse and hashed price indexes
+    status: built
+    evidence: checked event for event against the reference; 360 of 360 benchmark runs valid
+  - name: Checksummed journal, snapshots, crash recovery and checked replay
+    status: built
+    evidence: 40 of 40 process kills recovered; power loss is simulated, not a real power cut
+  - name: Market-data feed, order management and risk, agents, Python and CLI, Studio
+    status: planned
+    evidence: milestones M4–M10 not started
+---
+
+## What it does
+
+A matching engine is easy to make fast and hard to make fast *and* right. AGORA separates the two. A reference order book, written to be obviously correct rather than quick, defines what every command must produce. Three pooled, allocation-free order books — with dense, sparse and hashed price indexes — have to produce exactly the same events and the same final state, and an independent auditor checks every event stream.
+
+It is simulation only: no real orders, no exchange connectivity, no claim of profitability.
+
+## How it's built
+
+- **Integer prices and quantities**, in ticks and lots, with checked arithmetic proven safe when an instrument is registered.
+- **A portable random-number generator**, because the standard library's distributions differ between compilers and a seed has to mean the same run everywhere.
+- **One writer per exchange**, with the order book behind an interface, so the reference and the fast books are interchangeable.
+- **A CRC-checked journal** with snapshots, recovery and replay that is itself checked against the reference.
+- No third-party dependencies. CI runs GCC and Clang on Linux, macOS on ARM, sanitizers, and a mutation workflow.
+
+## Evidence
+
+- On 64 seeds of 4,000 commands each, four engines produced identical output: 485,170 events and 45,176 trades.
+- 40 of 40 deliberately injected bugs were caught in CI.
+- On a rented four-core Linux VM, the dense pooled book ran 3.2 to 9.8 times the reference book's speed across the workloads, and 2.0 to 4.7 times for the whole exchange.
+- Durability has a price, and it's written down: journaling without a sync runs at about a sixth of in-memory speed, and one fsync per command manages about 6,500 commands a second.
+
+The negative result is on the same page: the sparse pooled book was about 60 times slower than the reference on one workload.
+
+## Limits
+
+Most timings come from a noisy shared laptop and a rented VM, so only ranges that don't overlap are claimed. Power loss is simulated, not tested on a real power cut. There is no self-trade prevention yet, and the journal trusts its own local files.
+
+## Where it stands
+
+Milestones M1 to M3 are built and M0 is partly built. The market-data feed, order management and risk, agents, tooling and Studio are planned and not started.
