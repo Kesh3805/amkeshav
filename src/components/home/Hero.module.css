@@ -281,8 +281,12 @@
 }
 
 @media (max-width: 560px) {
+  /* Sized so "Has to be right." holds one line across the phone's measure (it sets about 8.8em wide). */
   .title {
-    font-size: clamp(40px, 12.4vw, 60px);
+    font-size: min(60px, calc((100vw - 2 * var(--margin)) / 9));
+  }
+  .line {
+    white-space: nowrap;
   }
   .lineAlt {
     font-size: 0.86em;

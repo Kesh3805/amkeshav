@@ -440,6 +440,10 @@
 .logIntro .kicker {
   margin-bottom: -8px;
 }
+/* The intro sits in the narrower column, so its title is set to keep "experiments," whole on one line. */
+.logIntro .sectionTitle {
+  font-size: clamp(36px, 3.6vw, 60px);
+}
 .tally {
   margin: 0;
   display: grid;
