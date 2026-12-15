@@ -158,39 +158,65 @@
 }
 
 /* Jump links to each program. */
+/* The two programs as a ruled index across the page: name large, count in mono, an arrow that drops on hover. */
 .jump {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: clamp(48px, 6vw, 80px);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 0 var(--gap);
+  margin-bottom: clamp(56px, 7vw, 104px);
 }
 
 .jumpLink {
+  position: relative;
   display: grid;
-  gap: 2px;
-  min-width: 14rem;
-  padding: 16px 20px;
-  background: var(--plinth);
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 6px 16px;
+  padding: 18px 0 22px;
+  border-top: 2px solid var(--ink);
   text-decoration: none;
-  transition:
-    background-color 180ms ease,
-    color 180ms ease;
 }
-
-.jumpLink:hover,
-.jumpLink:focus-visible {
-  background: var(--accent);
-  color: var(--accent-ink);
+.jumpLink::before {
+  content: "";
+  position: absolute;
+  inset: -2px 0 auto;
+  height: 2px;
+  background: var(--hot);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 420ms var(--ease-out);
+}
+.jumpLink::after {
+  content: "↓";
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  align-self: center;
+  font-size: 22px;
+  transition: translate 260ms var(--ease-out), color 200ms ease;
+}
+.jumpLink:hover::before,
+.jumpLink:focus-visible::before {
+  transform: scaleX(1);
+}
+.jumpLink:hover::after,
+.jumpLink:focus-visible::after {
+  translate: 0 4px;
+  color: var(--hot-text);
 }
 
 .jumpName {
-  font-size: 19px;
+  font-family: var(--display);
+  font-size: clamp(26px, 3vw, 44px);
   font-weight: 800;
   font-variation-settings: var(--wide);
+  line-height: 1;
+  letter-spacing: -0.035em;
 }
 
 .jumpCount {
-  font-size: 14px;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--muted);
 }
 
 .fields {

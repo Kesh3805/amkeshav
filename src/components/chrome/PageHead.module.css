@@ -28,6 +28,17 @@
   pointer-events: none;
 }
 
+/* A page that is only its head fills the screen and meets the footer's night with no strip of paper between. */
+.band[data-tall="1"] {
+  display: grid;
+  align-items: end;
+  min-height: min(88svh, 900px);
+  margin-bottom: 0;
+}
+.band[data-tall="1"]::after {
+  display: none;
+}
+
 .head {
   position: relative;
   z-index: 1;

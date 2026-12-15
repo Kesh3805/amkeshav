@@ -199,13 +199,43 @@
   height: 100%;
 }
 
+/* A plate: square-shouldered, ruled, figure-first. The card's spotlight stays; the tilt and the pill chrome go. */
+.panelCard {
+  border-radius: 6px;
+}
+
 .panelGrid {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  gap: clamp(24px, 4vw, 56px);
+  grid-template-rows: auto minmax(0, 1fr);
+  column-gap: clamp(28px, 4vw, 64px);
   height: 100%;
-  padding: clamp(24px, 3vw, 44px);
+  padding: 0 clamp(24px, 3vw, 44px) clamp(24px, 3vw, 44px);
+}
+
+/* The strip across the top: number, room, state. One line of mono, ruled underneath. */
+.panelTop {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 8px 22px;
+  margin: 0 0 clamp(24px, 3.4vw, 44px);
+  padding: 18px 0 16px;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  font-family: var(--mono);
+  font-size: 12.5px;
+  line-height: 1.3;
+}
+.panelNo {
+  margin: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.panelOf {
+  margin-left: 2px;
+  opacity: 0.45;
 }
 
 .panelText {
@@ -214,32 +244,13 @@
   min-width: 0;
 }
 
-.panelNo {
-  margin: 0 0 auto;
-  padding-bottom: 28px;
-  font-family: var(--display);
-  font-size: clamp(56px, 6vw, 96px);
-  font-weight: 800;
-  font-variation-settings: var(--wide);
-  line-height: 0.85;
-  letter-spacing: -0.05em;
-  font-variant-numeric: tabular-nums;
-}
-.panelNo span {
-  font-size: 0.3em;
-  letter-spacing: 0;
-  opacity: 0.45;
-  vertical-align: top;
-  margin-left: 4px;
-}
-
 .panelFigure {
   display: grid;
   align-content: center;
   min-width: 0;
 }
 
-/* Wide screens with motion: the panels stand in one row that the pinned section carries sideways. */
+/* Wide screens with motion: the plates stand in one row that the pinned section carries sideways. */
 @media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
   .work[data-track="on"] {
     padding-bottom: 0;
@@ -250,6 +261,16 @@
     padding-top: calc(var(--header) + 8px);
     padding-bottom: 40px;
   }
+  .work[data-track="on"] .workHead {
+    align-items: flex-end;
+  }
+  /* Pinned, the heading gives the room to the plates: one tighter line instead of a wall. */
+  .work[data-track="on"] .sectionHead {
+    max-width: 44rem;
+  }
+  .work[data-track="on"] .sectionTitle {
+    font-size: clamp(30px, 3.4vw, 52px);
+  }
   .work[data-track="on"] .workMeter {
     display: flex;
   }
@@ -257,73 +278,54 @@
     display: flex;
     width: max-content;
     max-width: none;
-    gap: 28px;
+    gap: 24px;
     margin: 0;
     padding-inline: var(--margin) 12vw;
   }
   .work[data-track="on"] .panel {
     flex: none;
-    width: min(760px, 62vw);
-    height: min(64vh, 600px);
+    width: min(720px, 58vw);
+    height: min(66vh, 620px);
   }
   .work[data-track="on"] .panel[data-wide="1"] {
-    width: min(1060px, 78vw);
+    width: min(1100px, 80vw);
   }
   .work[data-track="on"] .panel:not([data-wide]) .panelGrid {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto 1fr;
+    grid-template-rows: auto auto minmax(0, 1fr);
   }
-  .work[data-track="on"] .panel:not([data-wide]) .panelNo {
-    position: absolute;
-    right: clamp(24px, 3vw, 44px);
-    top: clamp(24px, 3vw, 44px);
-    padding: 0;
+  .work[data-track="on"] .panel:not([data-wide]) .panelFigure {
+    margin-top: 20px;
   }
-  .work[data-track="on"] .panel:not([data-wide]) .cardHead {
-    flex-direction: column;
-    align-items: flex-start;
-    padding-right: 10rem;
+  .work[data-track="on"] .panel:not([data-wide]) .caseLink {
+    margin-top: 16px;
   }
 }
 
-.cardHead {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px 12px;
-  margin-bottom: 18px;
-}
 .eyebrow {
   margin: 0;
-  font-size: 13px;
-  font-weight: 600;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   opacity: 0.7;
 }
 
+/* A state, as a mark and a word; no pill. */
 .status {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 12px;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 12.5px;
   font-weight: 600;
   line-height: 1.3;
-  background: rgba(var(--ink-rgb), 0.06);
   max-width: 100%;
-}
-.status[data-card="night"] {
-  background: rgba(255, 255, 255, 0.08);
-}
-.status[data-card="hot"] {
-  background: rgba(0, 0, 0, 0.1);
 }
 .statusDot {
   flex: none;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
+  width: 8px;
+  height: 8px;
   background: var(--status-pos);
 }
 .status[data-tone="partial"] .statusDot {
@@ -335,23 +337,30 @@
 .status[data-card="night"][data-tone="built"] .statusDot {
   background: #4fd27a;
 }
+.status[data-card="hot"] .statusDot {
+  background: var(--hot-ink);
+}
+.status[data-card="hot"][data-tone="negative"] .statusDot {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--hot-ink);
+}
 
 .cardTitle {
   margin: 0;
   font-family: var(--display);
-  font-size: clamp(24px, 2.4vw, 36px);
-  font-weight: 750;
-  font-variation-settings: "wdth" 108;
-  line-height: 1.06;
-  letter-spacing: -0.03em;
+  font-size: clamp(26px, 2.6vw, 42px);
+  font-weight: 780;
+  font-variation-settings: "wdth" 112;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
   text-wrap: balance;
-  max-width: 24ch;
+  max-width: 20ch;
 }
 .cardText p {
-  margin: 14px 0 0;
+  margin: 16px 0 0;
   font-size: 15.5px;
   line-height: 1.55;
-  opacity: 0.8;
+  opacity: 0.78;
   max-width: 46ch;
 }
 
@@ -438,10 +447,11 @@
   gap: 10px;
 }
 .tally div {
-  padding: 14px 16px;
-  border-radius: 16px;
-  background: var(--night-2);
-  border: 1px solid var(--night-rule);
+  padding: 14px 0 0;
+  border-top: 1px solid var(--night-rule);
+}
+.tally [data-k="failed"] {
+  border-top-color: var(--hot);
 }
 .tally dt {
   font-size: 13px;
@@ -512,8 +522,8 @@
 .logState {
   font-size: 12px;
   font-weight: 700;
-  padding: 3px 9px;
-  border-radius: 999px;
+  padding: 3px 8px;
+  border-radius: 3px;
   border: 1px solid var(--night-rule);
   color: var(--night-muted);
 }
@@ -700,10 +710,10 @@
   }
   .panelGrid {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
   }
-  .panelNo {
-    font-size: 48px;
-    padding-bottom: 20px;
+  .panelFigure {
+    margin-top: 28px;
   }
   .logInner {
     grid-template-columns: 1fr;
@@ -720,6 +730,12 @@
 }
 
 @media (max-width: 600px) {
+  .panelTop {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .panelTop .status {
+    grid-column: 1 / -1;
+  }
   .stats {
     grid-template-columns: minmax(0, 1fr);
   }
