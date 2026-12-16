@@ -42,7 +42,22 @@ for (const [size, viewport, mobile] of sizes) {
         }, viewport.height);
         await page.waitForTimeout(1500);
       }
-      await page.screenshot({ path: `${out}/${size}-${name}-${String(i).padStart(2, "0")}.jpg`, type: "jpeg", quality: 55 });
+      const file = `${out}/${size}-${name}-${String(i).padStart(2, "0")}.jpg`;
+      try {
+        await page.screenshot({ path: file, type: "jpeg", quality: 55, timeout: 15000 });
+      } catch (e) {
+        // A frame that never settles is itself a finding: say where the page was and what was still running.
+        const at = await page
+          .evaluate(() => ({
+            y: Math.round(window.scrollY),
+            animations: document.getAnimations().length,
+            curtain: document.querySelectorAll("[class*='curtain']").length,
+            tone: document.querySelector("[data-header]")?.getAttribute("data-tone"),
+          }))
+          .catch(() => "unreachable");
+        console.log(`STALL ${size} ${name} ${i}`, String(e).split("\n")[0], JSON.stringify(at));
+        await page.screenshot({ path: file, type: "jpeg", quality: 55, timeout: 15000, animations: "disabled" }).catch(() => {});
+      }
     }
     const m = await page.evaluate(() => ({
       overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth,
