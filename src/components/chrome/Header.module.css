@@ -90,59 +90,105 @@
   justify-self: center;
 }
 
+/* The three rooms as a ruled row of words, each with its number; the room you are in is underlined in hot. */
 .links {
   display: flex;
-  gap: 2px;
+  gap: clamp(20px, 2.4vw, 36px);
   margin: 0;
-  padding: 4px;
+  padding: 0;
   list-style: none;
-  border: 1px solid color-mix(in srgb, var(--h-ink) 14%, transparent);
-  border-radius: 999px;
 }
 
 .link {
   position: relative;
   display: inline-flex;
-  align-items: center;
-  min-height: 38px;
-  padding: 0 16px;
-  border-radius: 999px;
-  font-size: 14.5px;
-  font-weight: 500;
+  align-items: baseline;
+  gap: 7px;
+  min-height: 44px;
+  padding-top: 13px;
+  font-family: var(--display);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
   color: var(--h-ink-2);
   text-decoration: none;
-  transition:
-    color 160ms ease,
-    background-color 200ms ease;
+  transition: color 160ms ease;
+}
+
+.link::before {
+  content: attr(data-n);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: color-mix(in srgb, var(--h-ink) 48%, transparent);
+  transition: color 160ms ease;
+}
+
+.link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  height: 2px;
+  background: var(--hot);
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
+  transition: transform 420ms var(--ease-out);
 }
 
 .link:hover {
   color: var(--h-ink);
-  background: color-mix(in srgb, var(--h-ink) 8%, transparent);
+}
+.link:hover::after {
+  transform: scaleX(1);
+  transform-origin: 0 50%;
 }
 
 .link[aria-current="page"] {
-  color: var(--h-bg);
-  background: var(--h-ink);
-  font-weight: 600;
+  color: var(--h-ink);
+}
+.link[aria-current="page"]::before {
+  color: var(--hot);
+}
+.link[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+.header[data-tone="hot"] .link::after {
+  background: var(--hot-ink);
+}
+.header[data-tone="hot"] .link[aria-current="page"]::before {
+  color: var(--hot-ink);
 }
 
+/* The one thing the site asks for: a squared hot plate, its arrow lifting on hover while ink fills from below. */
 .write {
   position: relative;
   justify-self: end;
   display: inline-flex;
   align-items: center;
-  min-height: 42px;
-  padding: 0 20px;
-  border-radius: 999px;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 16px 0 18px;
+  border-radius: 3px;
   overflow: hidden;
   background: var(--hot);
   color: var(--hot-ink);
-  font-size: 14.5px;
-  font-weight: 600;
+  font-family: var(--display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.005em;
   white-space: nowrap;
   text-decoration: none;
   isolation: isolate;
+  transition: color 200ms ease;
+}
+
+.writeArrow {
+  display: inline-block;
+  font-size: 14px;
+  transition: transform 380ms var(--ease-out);
 }
 
 /* On hover the button fills with ink from below. */
@@ -160,6 +206,9 @@
 }
 .write:hover::after {
   transform: none;
+}
+.write:hover .writeArrow {
+  transform: translate(2px, -2px);
 }
 .header[data-tone="hot"] .write {
   background: var(--ink);
@@ -183,21 +232,27 @@
   .name {
     font-size: 19px;
   }
+  .links {
+    gap: 22px;
+  }
   .link {
-    min-height: 34px;
-    padding: 0 13px;
-    font-size: 14px;
+    min-height: 40px;
+    padding-top: 10px;
+    font-size: 14.5px;
+  }
+  .link::after {
+    bottom: 6px;
   }
   .write {
-    min-height: 40px;
-    padding: 0 16px;
+    min-height: 42px;
+    padding: 0 13px 0 15px;
     font-size: 14px;
   }
 }
 
 @media (max-width: 360px) {
-  .link {
-    padding: 0 10px;
+  .links {
+    gap: 16px;
   }
 }
 

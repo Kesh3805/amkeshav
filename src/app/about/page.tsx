@@ -133,24 +133,13 @@ export default function AboutPage() {
           <Materials />
         </section>
 
-        <section className={`${s.block} ${s.wide}`} aria-labelledby="a-contact">
+        <section className={`${s.block} ${s.wide}`} aria-labelledby="a-contact" data-contact-wall>
           <h2 id="a-contact" className={s.h}>
             Contact
           </h2>
           <p className={s.contact}>
             <a href={`mailto:${site.email}`} className={`link ${s.mail}`}>
               {site.email}
-            </a>
-          </p>
-          <p className={s.elsewhere}>
-            <a href={site.github} className="link">
-              GitHub
-            </a>
-            <a href={site.linkedin} className="link">
-              LinkedIn
-            </a>
-            <a href={site.ostrium} className="link">
-              Ostrium Labs
             </a>
           </p>
         </section>

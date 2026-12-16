@@ -20,6 +20,9 @@ export function Header() {
         </nav>
         <a href={`mailto:${site.email}`} className={s.write} data-cursor="Email">
           <span>Write to me</span>
+          <span className={s.writeArrow} aria-hidden="true">
+            ↗
+          </span>
         </a>
       </div>
       <span className={s.progress} aria-hidden="true" />

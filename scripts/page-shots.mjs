@@ -53,4 +53,18 @@ for (const [size, viewport, mobile] of sizes) {
     await ctx.close();
   }
 }
+// A page change: from the homepage to Work by the header link, caught while the curtain lifts and once it has gone.
+for (const [size, viewport, mobile] of sizes) {
+  const ctx = await b.newContext({ viewport, deviceScaleFactor: 1, isMobile: mobile, hasTouch: mobile });
+  const page = await ctx.newPage();
+  await page.goto(base, { waitUntil: "networkidle" });
+  await page.waitForTimeout(2000);
+  await page.locator('header[data-header] nav a[href$="/work/"]').click();
+  for (const ms of [120, 360, 900]) {
+    await page.waitForTimeout(ms - (ms === 120 ? 0 : ms === 360 ? 120 : 360));
+    await page.screenshot({ path: `${out}/${size}-nav-${String(ms).padStart(4, "0")}ms.jpg`, type: "jpeg", quality: 55 });
+  }
+  console.log(`${size} nav`, page.url());
+  await ctx.close();
+}
 await b.close();

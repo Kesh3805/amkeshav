@@ -8,13 +8,14 @@ export function NavLinks({ items }: { items: readonly { label: string; href: str
   const pathname = usePathname();
   return (
     <ul className={s.links}>
-      {items.map((item) => {
+      {items.map((item, i) => {
         const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
         return (
           <li key={item.href}>
             <Link
               href={`${item.href}/`}
               className={s.link}
+              data-n={String(i + 1).padStart(2, "0")}
               aria-current={active ? "page" : undefined}
             >
               {item.label}

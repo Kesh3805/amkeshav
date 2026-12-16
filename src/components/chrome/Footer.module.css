@@ -37,6 +37,11 @@
   color: var(--night-muted);
 }
 
+/* The page above already asked (its contact wall); the footer only files the address. */
+:global(body:has([data-contact-wall])) .askLead {
+  display: none;
+}
+
 .mail {
   color: var(--night-ink);
   font-weight: 600;

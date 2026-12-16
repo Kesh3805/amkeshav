@@ -670,24 +670,6 @@
 .copy:hover {
   background: rgba(0, 0, 0, 0.08);
 }
-.elsewhere {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 28px;
-  margin: 12px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.elsewhere a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 0.25em;
-}
-
 /* ------------------------------------------------------------ narrow screens */
 
 @media (max-width: 1100px) {

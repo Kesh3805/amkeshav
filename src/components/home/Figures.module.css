@@ -3,38 +3,69 @@
 /* GST */
 .gst {
   display: grid;
-  gap: 18px;
+  gap: clamp(18px, 2.2vw, 28px);
 }
 .gstRow {
   display: grid;
-  gap: 8px;
+  gap: 10px;
 }
-.gstLabel {
+.gstHead {
   margin: 0;
   display: flex;
+  align-items: baseline;
   justify-content: space-between;
-  font-size: 13px;
-  font-weight: 600;
+  gap: 16px;
+  border-top: 1px solid color-mix(in srgb, var(--night-ink) 18%, transparent);
+  padding-top: 10px;
+}
+.gstWhen {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--night-muted);
 }
-.gstLabel span {
-  font-family: var(--mono);
+.gstNum {
+  font-family: var(--display);
+  font-variation-settings: var(--wide);
+  font-weight: 800;
+  font-size: clamp(24px, 2.4vw, 38px);
+  line-height: 1;
+  letter-spacing: -0.02em;
   color: var(--night-ink);
+}
+.gstHot {
+  color: var(--hot);
+}
+.gstScale {
+  margin: 2px 0 0;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--night-muted);
+}
+.tickBlock {
+  display: grid;
+  gap: 3px;
 }
 .ticks {
   display: grid;
   grid-template-columns: repeat(50, minmax(0, 1fr));
   gap: 3px;
+  transform-origin: 0 50%;
 }
 .ticks span {
   display: block;
-  height: 14px;
-  border-radius: 2px;
-  background: color-mix(in srgb, var(--night-ink) 34%, transparent);
+  height: 13px;
+  border-radius: 1.5px;
+  background: color-mix(in srgb, var(--night-ink) 38%, transparent);
+}
+.empty span {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--night-ink) 12%, transparent);
 }
 .ticks .hotTick {
   background: var(--hot);
-  box-shadow: 0 0 18px 2px rgba(255, 91, 31, 0.55);
+  box-shadow: 0 0 16px 2px rgba(255, 91, 31, 0.55);
 }
 
 /* Ring */

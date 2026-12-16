@@ -448,7 +448,7 @@ export function Home() {
       </section>
 
       {/* ------------------------------------------------------------ contact */}
-      <section id="contact" className={s.contact} aria-labelledby="contact-title" data-surface="hot">
+      <section id="contact" className={s.contact} aria-labelledby="contact-title" data-surface="hot" data-contact-wall>
         <div className={`wrap ${s.contactInner}`}>
           <p className={s.contactKicker}>Write to me</p>
           <SplitReveal as="h2" id="contact-title" className={s.contactTitle} onScroll>
@@ -464,17 +464,6 @@ export function Home() {
               <CopyButton value={site.email} label="Copy address" className={s.copy} />
             </ClickSpark>
           </div>
-          <ul className={s.elsewhere}>
-            <li>
-              <a href={site.github}>GitHub</a>
-            </li>
-            <li>
-              <a href={site.linkedin}>LinkedIn</a>
-            </li>
-            <li>
-              <a href={site.ostrium}>Ostrium Labs</a>
-            </li>
-          </ul>
         </div>
       </section>
     </>
