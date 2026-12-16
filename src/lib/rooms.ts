@@ -15,7 +15,7 @@ export const rooms = [
     id: "open-source",
     name: "Open source",
     kind: "open-source",
-    text: "Tools maintained in the open with Ostrium Labs. Here the code is the exhibit, and the parts I did not build are named as such.",
+    text: "Tools built in the open at Ostrium Labs, where I am one of the maintainers. Here the project is the exhibit.",
   },
   {
     id: "research",

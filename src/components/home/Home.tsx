@@ -27,7 +27,7 @@ import s from "./Home.module.css";
   2. The habit: one paragraph that lights word by word, and the four numbers that carry it.
   3. Selected work: six panels walked sideways, each with the figure that decided it; ReviewGraph's fixture in 3D.
   4. The research log, as a night panel: every registered experiment as a cell.
-  5. The index: all fourteen works by room.
+  5. The index: every work, by room.
   6. The ask, on the one hot wall.
 
   Smooth scroll (Lenis), scroll chapters (GSAP ScrollTrigger), text effects written after React Bits, and three.js
@@ -36,7 +36,7 @@ import s from "./Home.module.css";
 
 const loop = [
   "GST filing for accounting firms",
-  "a Rust data platform, in the open",
+  "a Rust search engine, in the open",
   "a reviewer that reads code as a graph",
   "experiments that are allowed to fail",
 ];
@@ -251,7 +251,7 @@ export function Home() {
           tone="hot"
           id="c-fr"
           title="The model said 92.9%. The clock said 6.4%."
-          text={<p>About 92% of a verification is fixed interpreter overhead that no ordering can save.</p>}
+          text={<p>That was on Windows; a Linux repeat measured 33.6%. On both, most of a verification is fixed overhead that no ordering can save.</p>}
           figure={
             <Bars
               rows={[
@@ -292,16 +292,16 @@ export function Home() {
           w={loams}
           room={roomOf(loams)}
           id="c-loams"
-          title="Your data, in your bucket, speaking the protocols you already use."
+          title="Search over your own storage, for the clients you already use."
           figure={
             <div className={s.facts}>
               <p>
-                <AnimatedNumber value={80} prefix="~" className={s.factNum} />
-                <span>crates in the Rust monorepo</span>
+                <AnimatedNumber value={60} prefix="~" className={s.factNum} />
+                <span>crates in the Rust workspace</span>
               </p>
               <p>
-                <AnimatedNumber value={4} className={s.factNum} />
-                <span>wire protocols: Qdrant, Elasticsearch, Postgres, MySQL</span>
+                <AnimatedNumber value={2} className={s.factNum} />
+                <span>compatible APIs, Qdrant and Elasticsearch, plus Arrow Flight SQL</span>
               </p>
               <p>
                 <AnimatedNumber value={0} className={s.factNum} />
@@ -317,7 +317,7 @@ export function Home() {
           room={roomOf(ferite)}
           id="c-ferite"
           title="A sha256 design, against the die it has to fit."
-          text={<p>I built where people meet Ferite: the docs site, its deployment, and its brand.</p>}
+          text={<p>Ferite publishes the result that goes against it: its hash and cipher designs need seven to eleven times the die’s cell budget.</p>}
           figure={
             <Bars
               unit=""

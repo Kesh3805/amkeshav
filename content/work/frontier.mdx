@@ -5,9 +5,9 @@ slug: frontier
 kind: research
 org: Ostrium Labs
 role: Author — Rust control plane, Python verifier layer, experiment design
-summary: Does choosing which attempt runs next get more independently verified results out of a fixed compute budget? Thirteen experiments run; several said no.
+summary: Does choosing which attempt runs next get more independently verified results out of a fixed compute budget? Fifteen experiments run, exp-013 and a Linux repeat included; several said no.
 status:
-  label: 13 experiments run, exp-013 frozen · model-backed study not run
+  label: 15 experiments run · model-backed study not run
   tone: partial
 plate: intervals
 order: 4
@@ -15,10 +15,10 @@ featured: true
 stack: [Rust, Python, Thompson sampling, Bootstrap CIs, Docker]
 research: frontier
 facts:
-  - value: '6.4%'
-    label: measured saving — the model had said 92.9%
-  - value: '~92%'
-    label: of a verification's cost is fixed interpreter overhead
+  - value: '6.4% / 33.6%'
+    label: measured saving on Windows / Linux — the model had said 92.9%
+  - value: '0.92 / 0.88'
+    label: share of a verification's cost that is fixed overhead, Windows / Linux
   - value: '+2.47 / −0.93'
     label: adaptive allocation against round-robin under measured cost, at a scarce and a moderate budget
 links:
@@ -53,6 +53,8 @@ exp-008 showed that charging a failed verification only up to its first failing 
 
 That one result invalidated the earlier modelled savings until they were re-run under measured costs. It's on the page because that's the point of running it.
 
+exp-009L repeated it on a Linux runner. Overhead still dominated — a fixed share of 0.88 against 0.92 — but early stop saved **33.6%**, not 6.4%, and most of that came from overlapping work with interpreter start-up rather than from stopping. The size of the saving is host-specific; the overhead finding isn't.
+
 ## Re-run under measured cost
 
 exp-010 re-priced everything at the cost exp-009 measured: 7,500 audited campaigns. Two things moved.
@@ -60,7 +62,9 @@ exp-010 re-priced everything at the cost exp-009 measured: 7,500 audited campaig
 - **The strong verifier's yield cost was mostly a charge artefact:** −3.93 solves under per-case charges, −0.55 under measured ones. It still caught every false solve: 0 in 5,400 runs, against 70 in 2,100 with the weak suite.
 - **Adaptive allocation won where budget was scarce and lost where it wasn't.** Hinted Thompson sampling beat round-robin by **+2.47** solves at 330 CU and on dependency tasks at both budgets, but **lost by −0.93** at 1,320 CU and −0.66 at 2,640. Nobody predicted the loss.
 
-exp-011 and exp-012 replicated the loss on fresh seeds and tested two explanations: a biased cost estimate, and pricing each novel candidate. Neither removed it, and the evidence now points at the hint prior. exp-013, which tempers each tail of that prior separately, is frozen and not yet run.
+exp-011 and exp-012 replicated the loss on fresh seeds and tested two explanations: a biased cost estimate, and pricing each novel candidate. Neither removed it, and the evidence pointed at the hint prior.
+
+exp-013 tempered each tail of that prior separately, over 1,800 audited campaigns. The loss came back a fourth time, **−0.84** at 1,320 CU. Softening the pessimistic low tail gained **+0.50** solves [0.22, 0.79]; softening the optimistic high tail gained +0.09, an interval that includes zero. With both softened the gap to round-robin narrowed to −0.25 but didn't close, and the scarce-budget gain survived. A critique written afterwards, and not preregistered, reads the low tail as mostly an artefact of how the hint is estimated, and notes that an outside paper already reports the core single-step finding.
 
 ## Tradeoffs
 
@@ -69,4 +73,4 @@ exp-011 and exp-012 replicated the loss on fresh seeds and tested two explanatio
 
 ## Where it stands
 
-Simulation and deterministic-task pilots complete, the last three under measured cost. Every result so far comes from a non-LLM search worker on project-written tasks; no model-backed study has run, because it needs a model, a provider and a spending cap. Next is exp-013.
+Simulation and deterministic-task pilots complete, the last four under measured cost. A warm verifier, which pre-spawns single-use interpreter children to cut the fixed overhead, is built and not yet measured. Every result so far comes from a non-LLM search worker on project-written tasks; no model-backed study has run, because it needs a model, a provider and a spending cap.

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 const timeline = [
   { when: "May 2026 — now", what: "Software Engineer, C1X Inc. (jpteam)", note: "Full-time" },
-  { when: "Aug 2025 — Apr 2026", what: "Software Engineering Intern, C1X Inc. (jpteam)", note: "Internship" },
+  { when: "Aug 2025 — May 2026", what: "Software Engineering Intern, C1X Inc. (jpteam)", note: "Internship" },
 ];
 
 
@@ -51,10 +51,14 @@ export default function AboutPage() {
               pull-request reviewer built on a code graph
             </Link>
             , a{" "}
-            <Link href="/work/bara" className="link">
-              memory architecture
+            <Link href="/work/agora" className="link">
+              lab for exchange matching engines
             </Link>{" "}
-            where retrieval is a decision rather than a reflex, and co-maintaining{" "}
+            where the fast order books must match a simple one event for event, an{" "}
+            <Link href="/work/parergon" className="link">
+              SDK that turns streamed AI answers into interface
+            </Link>{" "}
+            without letting the model invent a figure, and co-maintaining{" "}
             <Link href="/work/loams" className="link">
               Loams
             </Link>{" "}
@@ -92,18 +96,22 @@ export default function AboutPage() {
           </h2>
           <ul className={s.now}>
             <li>
-              <strong>ReviewGraph</strong> — the deterministic half is built. Next is the evidence verifier, which has to
-              exist before the system is allowed to publish a finding on its own.
+              <strong>AGORA</strong> — the reference exchange, the pooled order books and the crash-safe journal are built.
+              Next is the market-data feed.
             </li>
             <li>
-              <strong>FRONTIER</strong> — re-running the allocation comparisons under measured costs, after exp-009 showed
-              most of a verification is fixed overhead.
+              <strong>Parergon</strong> — the SDK and its live demo work. Next is a first release, and people from outside
+              the project to try it.
             </li>
             <li>
-              <strong>Temporal Compute</strong> — Generation II is registered and waiting on its execution freeze.
+              <strong>FRONTIER</strong> — exp-013 found the moderate-budget loss in the pessimistic tail of the hint prior.
+              Softening it narrowed the gap to round-robin without closing it.
+            </li>
+            <li>
+              <strong>Temporal Compute</strong> — closed. Six studies, and none beat a strong baseline.
             </li>
           </ul>
-          <p className="label">As of 28 October 2026</p>
+          <p className="label">As of 15 December 2026</p>
         </section>
 
         <section className={s.block} aria-labelledby="a-time">
@@ -121,7 +129,7 @@ export default function AboutPage() {
             <li>
               <span className="label">Ongoing</span>
               <span>Co-maintainer, Ostrium Labs</span>
-              <span className={s.note}>Loams · Ferite docs and brand</span>
+              <span className={s.note}>Loams · Ferite</span>
             </li>
           </ol>
         </section>

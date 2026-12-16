@@ -26,7 +26,7 @@ Next.js 16 static export on GitHub Pages at amkeshav.me (basePath from `BASE_PAT
 
 ## Capabilities and Constraints
 
-- All 14 projects keep a case page (`content/work`). Groups: professional (jpteam / C1X Inc.), independent, open source (Ostrium Labs), research.
+- Every project keeps a case page (`content/work`). Groups: professional (jpteam / C1X Inc.), independent, open source (Ostrium Labs), research.
 - The research log keeps all registered experiments and their recorded verdicts, including refuted and failed ones.
 - Figure 1 (the belief-revision trace replay) and the five essays are not required to survive the redesign; open decision whether they stay, move or go.
 - Undecided: whether the phosphor dot field, the generated project plates and the footer archive image stay. The critique of 2026-12-09 flagged them as generic.
@@ -34,7 +34,7 @@ Next.js 16 static export on GitHub Pages at amkeshav.me (basePath from `BASE_PAT
 ## Brand Commitments
 
 - Name: Keshav. Domain amkeshav.me. Contact: email, GitHub (Kesh3805), LinkedIn.
-- Voice: plain, first person, specific; claims are scoped exactly (for example, on Ferite he did not write the Rust toolchain).
+- Voice: plain, first person, specific; claims are scoped exactly. Ostrium Labs projects are described as projects, with no per-person contribution claims.
 - Keshav has rejected, as too generic or "slop": a light type-led homepage (31 Oct 2026), a cinematic "Infinite Index" homepage, an illustrated field guide, a LaTeX report look, and the dark phosphor "field report" (Dec 2026). He liked Making Software, Immersive Garden, Non-Objective: Time, Odd Works, Nothin' and OXMAN; found Rauno and Teenage Engineering too playful. He wants the site to be ambitious.
 
 ## Evidence on Hand

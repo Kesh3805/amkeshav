@@ -121,8 +121,9 @@ export function Exp009Figure({ no = "Figure 2", modelled, measured, ci }: { no?:
       label={`Bar chart, 0 to 100 percent. Modelled saving: ${p(modelled)} percent, drawn hatched. Measured saving: ${p(measured)} percent, 95% interval ${p(ci[0])} to ${p(ci[1])} percent.`}
       note={
         <>
-          The cost model charged per case run, so stopping early looked almost free. Timed on 1,257 candidates, about
-          92% of each verification is fixed start-up that stopping early can&apos;t skip.
+          The cost model charged per case run, so stopping early looked almost free. Timed on 1,257 candidates on
+          Windows, about 92% of each verification is fixed start-up that stopping early can&apos;t skip. A Linux repeat
+          (exp-009L) saved 33.6%, with 88% still fixed.
         </>
       }
       link={{ href: "/research/#frontier-exp-009", text: "Read the exp-009 record" }}
@@ -158,7 +159,7 @@ export function Exp009Figure({ no = "Figure 2", modelled, measured, ci }: { no?:
   );
 }
 
-/** GST: the read path before and after, drawn from the write-up (names are the post's, simplified). */
+/** GST: the read path before and after, simplified, with names that aren't the employer's. */
 export function ReadPathDiagram() {
   return (
     <figure className={s.diagram} data-unfold>
@@ -215,8 +216,8 @@ export function ReadPathDiagram() {
         </section>
       </div>
       <figcaption className={s.diagramCap}>
-        Read path, simplified from the write-up; names are the post&apos;s, not the employer&apos;s. Overlapping
-        handlers for one key can still write out of order, and the post says how to close that.
+        Read path, simplified; the names are mine, not the employer&apos;s. An older write can&apos;t land over a newer
+        one, and a check every 30 minutes repairs any row whose event was missed.
       </figcaption>
     </figure>
   );
