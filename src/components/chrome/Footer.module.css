@@ -50,36 +50,43 @@
   color: var(--hot);
 }
 
+/* Elsewhere, as a short ruled list in the display cut: no pills, the arrow travels on hover. */
 .links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 8px;
+  display: grid;
   margin: 0;
   padding: 0;
   list-style: none;
+  border-bottom: 1px solid var(--night-rule);
 }
 
 .link {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  padding: 0 18px;
-  border: 1px solid var(--night-rule);
-  border-radius: 999px;
-  font-size: 15px;
-  font-weight: 500;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 56px;
+  border-top: 1px solid var(--night-rule);
+  font-family: var(--display);
+  font-size: clamp(20px, 1.9vw, 28px);
+  font-weight: 750;
+  font-variation-settings: var(--semi);
+  letter-spacing: -0.02em;
   text-decoration: none;
-  transition:
-    background-color 200ms ease,
-    color 200ms ease,
-    border-color 200ms ease;
+  transition: color 200ms ease;
 }
-.link:hover {
-  background: var(--night-ink);
-  color: var(--night);
-  border-color: var(--night-ink);
+.link span {
+  font-family: var(--sans);
+  font-size: 0.8em;
+  font-weight: 400;
+  transition: translate 300ms var(--ease-out);
+}
+.link:hover,
+.link:focus-visible {
+  color: var(--hot);
+}
+.link:hover span,
+.link:focus-visible span {
+  translate: 4px -4px;
 }
 
 .word {
@@ -106,8 +113,5 @@
 @media (max-width: 900px) {
   .top {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .links {
-    justify-content: flex-start;
   }
 }

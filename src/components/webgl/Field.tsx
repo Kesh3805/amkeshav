@@ -12,7 +12,9 @@ import s from "./Field.module.css";
 
   `drive` lets a parent (the hero's scroll timeline) pull the field straight: drive.current.order goes 0 → 1. It
   can also place the hot contour: drive.current.seam is its height from the foot of the box, 0 → 1, so the hero can
-  run the line exactly between the two lines of its title at any screen size.
+  run the line exactly between the two lines of its title at any screen size. A page head passes `seamTo` instead,
+  a selector for the element in its band whose top edge the hot contour should run along, so the line becomes that
+  head's rule and never crosses its text.
 */
 
 export type FieldDrive = { order: number; seam?: number };
@@ -30,13 +32,44 @@ function css(name: string, fallback: string) {
 export function Field({
   variant = "hero",
   drive,
+  seamTo,
   className = "",
 }: {
   variant?: keyof typeof presets;
   drive?: { current: FieldDrive };
+  /** A selector, looked up in the field's parent, for the element whose top edge the hot contour runs along. */
+  seamTo?: string;
   className?: string;
 }) {
   const box = useRef<HTMLDivElement>(null);
+  const seam = useRef<number | null>(null);
+  const repaint = useRef<(() => void) | null>(null);
+
+  // Place the hot contour on the parent's rule: the CSS lines get it as --seam-top, the shader as uSeam.
+  useEffect(() => {
+    const el = box.current;
+    const host = el?.parentElement;
+    if (!el || !host || !seamTo) return;
+    const place = () => {
+      const t = host.querySelector<HTMLElement>(seamTo);
+      if (!t) return;
+      const r = el.getBoundingClientRect();
+      const top = (t.getBoundingClientRect().top - r.top) / r.height;
+      if (!(top > 0 && top < 1)) return;
+      seam.current = 1 - top;
+      el.style.setProperty("--seam-top", `${(top * 100).toFixed(3)}%`);
+      repaint.current?.();
+    };
+    place();
+    const ro = new ResizeObserver(place);
+    ro.observe(host);
+    let alive = true;
+    document.fonts?.ready.then(() => alive && place());
+    return () => {
+      alive = false;
+      ro.disconnect();
+    };
+  }, [seamTo]);
 
   useEffect(() => {
     const el = box.current;
@@ -105,12 +138,14 @@ export function Field({
         uniforms.uOrder.value = drive.current.order;
         if (drive.current.seam !== undefined) uniforms.uSeam.value = drive.current.seam;
       }
+      if (seam.current !== null) uniforms.uSeam.value = seam.current;
       renderer.render(scene, camera);
       raf = requestAnimationFrame(frame);
     };
     const start = () => {
       if (still) {
         if (drive?.current.seam !== undefined) uniforms.uSeam.value = drive.current.seam;
+        if (seam.current !== null) uniforms.uSeam.value = seam.current;
         return void renderer.render(scene, camera);
       }
       if (!raf) {
@@ -144,6 +179,9 @@ export function Field({
       document.addEventListener("visibilitychange", onVis);
     }
 
+    // A placed seam repaints a still frame at once; a moving field picks it up on its next frame.
+    repaint.current = () => still && start();
+    if (seam.current !== null) uniforms.uSeam.value = seam.current;
     // Paint once straight away so the canvas never shows black, then fade it in over the CSS lines.
     renderer.render(scene, camera);
     el.dataset.gl = "on";
@@ -154,6 +192,7 @@ export function Field({
 
     return () => {
       alive = false;
+      repaint.current = null;
       cancelAnimationFrame(raf);
       io.disconnect();
       ro.disconnect();

@@ -18,7 +18,13 @@
 
 .field[data-variant="band"] {
   background:
-    linear-gradient(to bottom, transparent calc(70% - 1px), var(--hot) calc(70% - 1px), var(--hot) 70%, transparent 70%),
+    linear-gradient(
+      to bottom,
+      transparent calc(var(--seam-top, 70%) - 1px),
+      var(--hot) calc(var(--seam-top, 70%) - 1px),
+      var(--hot) var(--seam-top, 70%),
+      transparent var(--seam-top, 70%)
+    ),
     repeating-linear-gradient(to bottom, transparent 0 calc(100% / 34 - 1px), rgba(242, 241, 237, 0.08) calc(100% / 34 - 1px) calc(100% / 34)),
     var(--night);
 }

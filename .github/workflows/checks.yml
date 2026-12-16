@@ -1,7 +1,7 @@
 name: Checks
 
 # Every branch but main, and every pull request: the same gates as the deploy, then the browser suite. A second job
-# takes frames of the homepage's opening for review (the "hero-frames" artifact, and printed to its log). Deploys
+# takes frames of the homepage's opening and of every page, desktop and phone, for review (the "hero-frames" artifact, and printed to its log). Deploys
 # only happen from main.
 on:
   push:
@@ -56,11 +56,17 @@ jobs:
           node scripts/serve.mjs &
           sleep 2
           node scripts/hero-shots.mjs http://localhost:4310/ artifacts/hero | tee artifacts/hero-measure.txt
+      - name: Frames of every page
+        if: always()
+        run: |
+          node scripts/serve.mjs &
+          sleep 2
+          node scripts/page-shots.mjs http://localhost:4310/ artifacts/pages | tee artifacts/pages-measure.txt
       # The frames again, in the log, for readers that can reach the log but not the artifact store.
       - name: Frames in the log
         if: always()
         run: |
-          for f in artifacts/hero/*.jpg; do
+          for f in artifacts/hero/*.jpg artifacts/pages/*.jpg; do
             echo "@@BEGIN $(basename "$f")"
             base64 -w 6000 "$f" | sed 's/^/@@ /'
             echo "@@END"

@@ -61,7 +61,10 @@ function CaseLink({ w, children }: { w: WorkEntry; children?: ReactNode }) {
   );
 }
 
-/** One panel of the work gallery: its number, room and state, the headline, the text, then the figure. */
+/**
+ * One plate of the work gallery. A ruled strip across the top carries its number, room and state, like the line
+ * under a museum plate; below it the headline and text sit beside the figure that decided the work.
+ */
 function Panel({
   n,
   of,
@@ -88,20 +91,25 @@ function Panel({
   return (
     <li className={s.panel} data-panel data-wide={wide ? "1" : undefined}>
       <div className={s.panelBody} data-panel-body>
-        <Card tone={tone} className={s.panelCard} labelledBy={id} tilt={2}>
+        <Card tone={tone} className={s.panelCard} labelledBy={id} tilt={0}>
           <div className={s.panelGrid}>
-            <div className={s.panelText}>
-              <p className={s.panelNo} aria-hidden="true">
+            <div className={s.panelTop}>
+              <p className={s.panelNo}>
+                <span className="sr-only">Work </span>
                 {String(n).padStart(2, "0")}
-                <span>/{String(of).padStart(2, "0")}</span>
+                <span className={s.panelOf}>
+                  <span className="sr-only"> of </span>
+                  <span aria-hidden="true">/</span>
+                  {String(of).padStart(2, "0")}
+                </span>
               </p>
-              <div className={s.cardHead}>
-                <p className={s.eyebrow}>
-                  {room}
-                  {w.org ? ` · ${w.org}` : ""}
-                </p>
-                <Status w={w} tone={tone} />
-              </div>
+              <p className={s.eyebrow}>
+                {room}
+                {w.org ? ` · ${w.org}` : ""}
+              </p>
+              <Status w={w} tone={tone} />
+            </div>
+            <div className={s.panelText}>
               <h3 id={id} className={s.cardTitle}>
                 {title}
               </h3>

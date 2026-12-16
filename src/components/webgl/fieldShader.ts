@@ -98,7 +98,8 @@ export const fragment = /* glsl */ `
     float lens = exp(-md * md * 14.0) * uMouseOn;
 
     float y = uv.y + warp * amp + lens * 0.018 * sin(md * 48.0 - uTime * 2.4);
-    float f = y * uLines;
+    // Contours are counted from the seam, so the hot one sits exactly at uSeam rather than at the nearest line.
+    float f = (y - uSeam) * uLines;
 
     // Thin anti-aliased lines at every whole contour.
     float d = abs(fract(f) - 0.5);
@@ -106,9 +107,8 @@ export const fragment = /* glsl */ `
     float line = smoothstep(w * 1.6, 0.0, abs(d - 0.5));
 
     // One contour is the seam: hot, with a slow pulse travelling along it.
-    float seamIdx = floor(uSeam * uLines + 0.5);
     float idx = floor(f + 0.5);
-    float isSeam = 1.0 - step(0.5, abs(idx - seamIdx));
+    float isSeam = 1.0 - step(0.5, abs(idx));
     float pulse = 0.55 + 0.45 * sin(p.x * 3.2 - uTime * 0.9);
 
     // Brightness: quiet above, a little busier below, brighter in the lens.

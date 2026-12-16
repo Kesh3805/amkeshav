@@ -19,7 +19,7 @@ export default function WorkPage() {
   const byRoom = roomsOf(work);
   return (
     <>
-      <PageHead title="Work" note={`Checklist of the exhibition: ${work.length} works in ${byRoom.length} rooms`}>
+      <PageHead title="Work" note={`${work.length} works in ${byRoom.length} rooms`}>
         <p>Production systems at C1X Inc. (jpteam), open source with Ostrium Labs, two research programs, and projects of my own.</p>
         <p>Every entry says what I did and what I did not. Where something is not finished, its page says how far it got.</p>
       </PageHead>

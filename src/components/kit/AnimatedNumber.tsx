@@ -1,12 +1,14 @@
 "use client";
 
-import { useInView, useMotionValue, useMotionValueEvent, useSpring } from "motion/react";
-import { useEffect, useRef } from "react";
+import { useMotionValue, useMotionValueEvent, useSpring } from "motion/react";
+import { useEffect, useRef, useState } from "react";
 import { motionOK } from "./useMotionOK";
 
 /*
   A number that counts to its value the first time it comes into view. The finished value is in the markup, so
   without scripts or with reduced motion it simply reads. After Motion Primitives' Animated Number (MIT).
+  "In view" is checked against where the number actually is on screen, transforms included, both by an observer and
+  on scroll, so a number carried in sideways by the pinned work track starts counting when it arrives.
 */
 export function AnimatedNumber({
   value,
@@ -24,7 +26,7 @@ export function AnimatedNumber({
   className?: string;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const seen = useInView(ref, { once: true, margin: "0px 0px -10% 0px" });
+  const [seen, setSeen] = useState(false);
   const fmt = (n: number) =>
     prefix + n.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) + suffix;
   const mv = useMotionValue(value);
@@ -43,6 +45,29 @@ export function AnimatedNumber({
     ref.current.textContent = fmt(from);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || seen) return;
+    let raf = 0;
+    const check = () => {
+      raf = 0;
+      const r = el.getBoundingClientRect();
+      const inside = r.bottom > 0 && r.top < window.innerHeight - 8 && r.right > 0 && r.left < window.innerWidth;
+      if (inside) setSeen(true);
+    };
+    const soon = () => {
+      if (!raf) raf = requestAnimationFrame(check);
+    };
+    const io = new IntersectionObserver(soon);
+    io.observe(el);
+    window.addEventListener("scroll", soon, { passive: true });
+    soon();
+    return () => {
+      cancelAnimationFrame(raf);
+      io.disconnect();
+      window.removeEventListener("scroll", soon);
+    };
+  }, [seen]);
   useEffect(() => {
     if (seen) mv.set(value);
   }, [seen, value, mv]);

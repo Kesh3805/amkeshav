@@ -105,15 +105,12 @@
   display: grid;
   gap: 24px;
 }
+/* Tabs as a ruled row of words; the selected one is underlined by a hot bar that slides between them. */
 .tabList {
-  display: inline-flex;
+  display: flex;
   flex-wrap: wrap;
-  gap: 4px;
-  justify-self: start;
-  padding: 5px;
-  border-radius: 999px;
-  background: var(--surface-2);
-  border: 1px solid var(--rule);
+  gap: 0 clamp(20px, 2.6vw, 36px);
+  border-bottom: 1px solid var(--rule);
 }
 .tabList[hidden] {
   display: none;
@@ -124,23 +121,29 @@
   border: 0;
   background: none;
   font: inherit;
-  font-size: var(--t-small);
-  font-weight: 600;
+  font-family: var(--display);
+  font-size: clamp(17px, 1.5vw, 21px);
+  font-weight: 750;
+  font-variation-settings: var(--semi);
+  letter-spacing: -0.015em;
   color: var(--muted);
-  padding: 10px 16px;
+  padding: 12px 0 14px;
   min-height: 44px;
-  border-radius: 999px;
+  border-radius: 0;
   cursor: pointer;
   transition: color 200ms ease;
 }
+.tab:hover {
+  color: var(--ink);
+}
 .tab[aria-selected="true"] {
-  color: var(--accent-ink);
+  color: var(--ink);
 }
 .tabPill {
   position: absolute;
-  inset: 0;
-  border-radius: 999px;
-  background: var(--ink);
+  inset: auto 0 -1px;
+  height: 3px;
+  background: var(--hot);
 }
 .tabText {
   position: relative;
