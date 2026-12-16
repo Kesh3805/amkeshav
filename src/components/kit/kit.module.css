@@ -1,4 +1,4 @@
-/* The motion kit: cards, lists, tabs, dock, marquee, headline, dot field. Tokens from globals.css. */
+/* The motion kit: cards, lists, tabs, dock, headline, dot field. Tokens from globals.css. */
 
 /* ------------------------------------------------------------ card */
 
@@ -265,46 +265,6 @@
 }
 @media print {
   .dockWrap {
-    display: none;
-  }
-}
-
-/* ------------------------------------------------------------ marquee */
-
-.marquee {
-  display: flex;
-  overflow: hidden;
-  -webkit-mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-  mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-}
-.marqueeTrack {
-  display: flex;
-  flex: none;
-  gap: 10px;
-  margin: 0;
-  padding: 0 10px 0 0;
-  list-style: none;
-  animation: marquee var(--speed) linear infinite;
-}
-.marquee:hover .marqueeTrack {
-  animation-play-state: paused;
-}
-@keyframes marquee {
-  to {
-    translate: -100% 0;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .marquee {
-    -webkit-mask: none;
-    mask: none;
-  }
-  .marqueeTrack {
-    flex-wrap: wrap;
-    flex: 1;
-    animation: none;
-  }
-  .marqueeTrack[aria-hidden] {
     display: none;
   }
 }

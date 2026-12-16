@@ -1,7 +1,7 @@
 /*
   The field: a sheet of contour lines, one of them hot. Above the hot line the contours run straight ("has to be
-  right"); below it they are pushed around by layered noise ("allowed to be wrong"). uOrder pulls the whole sheet
-  straight as the reader scrolls, and the pointer drags a small lens through it.
+  right"); below it they are pushed around by layered noise ("allowed to be wrong"), and the pointer drags a
+  small lens through it.
 
   One full-screen triangle, one fragment shader, no textures. Simplex noise after Ashima Arts / Stefan Gustavson
   (MIT).
@@ -22,7 +22,6 @@ export const fragment = /* glsl */ `
   uniform float uTime;
   uniform vec2 uMouse;
   uniform float uMouseOn;
-  uniform float uOrder;
   uniform float uSeam;
   uniform float uLines;
   uniform float uChaos;
@@ -90,7 +89,7 @@ export const fragment = /* glsl */ `
     // Layered, domain-warped noise. Only the region below the seam is allowed to move much.
     vec2 q = vec2(snoise(vec3(p * 1.3, t)), snoise(vec3(p * 1.3 + 7.1, t)));
     float warp = snoise(vec3(p * 2.1 + q * 1.4, t * 1.4)) + 0.35 * snoise(vec3(p * 5.0 - q, t * 2.0));
-    float amp = mix(0.0025, 0.16 * uChaos, below) * (1.0 - uOrder);
+    float amp = mix(0.0025, 0.16 * uChaos, below);
 
     // The pointer's lens: a soft ring of ripples where the reader points.
     vec2 m = vec2(uMouse.x * aspect, uMouse.y);
@@ -116,7 +115,7 @@ export const fragment = /* glsl */ `
     vec3 col = uBg;
     // A faint warm bloom under the seam, so the hot line sits in its own light.
     float bloom = exp(-pow((uv.y - uSeam) * 5.0, 2.0)) * 0.08;
-    col += uHot * bloom * (1.0 - uOrder * 0.6);
+    col += uHot * bloom;
     col = mix(col, uInk, line * shade * (1.0 - isSeam));
     col = mix(col, uHot, line * isSeam * pulse);
 

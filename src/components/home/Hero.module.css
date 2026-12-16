@@ -23,7 +23,7 @@
   grid-template-rows: auto 1fr auto;
   gap: 32px;
   padding-top: calc(var(--header) + 28px);
-  padding-bottom: 136px;
+  padding-bottom: 112px;
 }
 
 /*
@@ -119,13 +119,17 @@
 .role {
   grid-area: role;
   margin: 0;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 500;
-  line-height: 1.5;
+  line-height: 1.4;
   color: var(--night-muted);
 }
 .roleLine {
   display: inline-block;
+}
+.roleLine:first-child {
+  font-weight: 700;
+  color: var(--night-ink);
 }
 .roleLine + .roleLine::before {
   content: "· ";
@@ -151,32 +155,56 @@
   .roleLine {
     display: block;
   }
+  .roleLine:first-child {
+    font-size: 24px;
+    font-variation-settings: var(--semi);
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+  }
   .roleLine + .roleLine::before {
     content: none;
   }
 }
 
-/* The title sits on the field's seam: "right" above the hot contour, "wrong" below it. The hero measures where
-   the two lines part and runs the contour there. */
-.title {
+/*
+  The statement sits on the wall's seam: "right" above the hot strip, "wrong" below it, each beside a note that
+  says what it stands for. Wide screens mirror the two halves across the line; narrow ones stack them. The hero
+  measures where the halves part and runs the strip there.
+*/
+.statement {
+  --line-size: min(10.9cqi, 12svh);
+  --seam-gap: 44px;
+  position: relative;
   grid-row: 2;
-  margin: 0;
-  align-self: center;
+  align-self: start;
+  margin-top: clamp(20px, 5svh, 64px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "right"
+    "right-note"
+    "wrong"
+    "wrong-note";
+}
+.title {
+  display: contents;
   font-family: var(--display);
-  font-size: clamp(44px, min(6.4vw, 10.5svh), 116px);
+  font-size: var(--line-size);
   font-weight: 800;
   font-variation-settings: var(--wide);
   line-height: 0.9;
   letter-spacing: -0.04em;
 }
 .line {
+  grid-area: right;
   display: block;
   width: fit-content;
+  white-space: nowrap;
   will-change: transform, filter;
 }
 .lineAlt {
-  margin-top: 0.16em;
-  margin-left: auto;
+  grid-area: wrong;
+  margin-top: var(--seam-gap);
   font-style: italic;
   font-weight: 300;
   font-variation-settings: "wdth" 100;
@@ -184,40 +212,97 @@
   color: color-mix(in srgb, var(--night-ink) 86%, transparent);
 }
 
+.note {
+  grid-area: right-note;
+  max-width: 25rem;
+  margin-top: 16px;
+  font-size: 17px;
+  line-height: 1.45;
+  color: color-mix(in srgb, var(--night-ink) 78%, transparent);
+}
+.noteAlt {
+  grid-area: wrong-note;
+}
+.note p {
+  margin: 0;
+  text-wrap: balance;
+}
+/* Small text clears the steel just around it. */
+.note {
+  text-shadow:
+    0 0 3px var(--night),
+    0 0 6px var(--night),
+    0 0 10px var(--night),
+    0 0 16px var(--night);
+}
+.note a {
+  color: var(--night-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--night-ink) 45%, transparent);
+  text-underline-offset: 0.22em;
+  transition:
+    color 180ms ease,
+    text-decoration-color 180ms ease;
+}
+.note a:hover {
+  color: var(--hot);
+  text-decoration-color: currentColor;
+}
+
+@media (min-width: 1101px) {
+  .statement {
+    --line-size: min(7.4cqi, 12svh);
+    --seam-gap: 0.42em;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-areas: none;
+    align-self: center;
+    margin-top: 0;
+    column-gap: var(--gap);
+  }
+  .line {
+    grid-area: 1 / 1 / 2 / 9;
+  }
+  .lineAlt {
+    grid-area: 2 / 5 / 3 / 13;
+    justify-self: end;
+  }
+  .note {
+    grid-area: 1 / 9 / 2 / 13;
+    align-self: end;
+    justify-self: end;
+    margin: 0 0 0.35em;
+  }
+  .noteAlt {
+    grid-area: 2 / 1 / 3 / 5;
+    align-self: start;
+    justify-self: start;
+    margin: calc(var(--line-size) * 0.42 + 0.45em) 0 0;
+  }
+}
+
 .foot {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
+  align-items: center;
+  justify-content: flex-start;
   gap: 24px 32px;
   grid-row: 3;
 }
 
-.loop {
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 0.35em;
-  max-width: 40rem;
-  font-size: clamp(18px, 1.6vw, 22px);
-  font-weight: 500;
-  color: var(--night-muted);
+@media (min-width: 1101px) {
+  .foot {
+    justify-content: flex-end;
+  }
 }
-.loopWord {
-  min-width: 0;
-  max-width: 100%;
-  color: var(--night-ink);
-  font-weight: 600;
-}
-
 .actions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
 }
 
-.primary,
-.ghost {
+.primary {
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -239,63 +324,21 @@
 .primary:hover {
   background: var(--night-ink);
 }
-.ghost {
-  border: 1px solid color-mix(in srgb, var(--night-ink) 30%, transparent);
-  color: var(--night-ink);
-}
-.ghost:hover {
-  border-color: var(--night-ink);
-  background: color-mix(in srgb, var(--night-ink) 10%, transparent);
-}
-
-.stack {
-  overflow: hidden;
-  max-height: 2.2em;
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 58px;
-  color: var(--night-muted);
-}
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  padding: 0 4px;
-  font-family: var(--mono);
-  font-size: 12.5px;
-  white-space: nowrap;
-}
-.chip::after {
-  content: "";
-  width: 4px;
-  height: 4px;
-  background: var(--hot);
-  opacity: 0.7;
-}
-
-@media (max-width: 900px) {
-  .lineAlt {
-    margin-left: 0;
-  }
-}
-
 @media (max-width: 560px) {
-  /* Sized so "Has to be right." holds one line across the phone's measure (it sets about 8.8em wide). */
-  .title {
-    font-size: min(60px, calc((100vw - 2 * var(--margin)) / 9));
+  .inner {
+    gap: 28px;
+    padding-bottom: 72px;
   }
-  .line {
-    white-space: nowrap;
+  .statement {
+    --seam-gap: 36px;
   }
-  .lineAlt {
-    font-size: 0.86em;
+  .note {
+    font-size: 16px;
   }
-  .loop {
-    font-size: 17px;
+  .note {
+    margin-top: 12px;
   }
-  .primary,
-  .ghost {
+  .primary {
     min-height: 50px;
     padding: 0 22px;
     font-size: 15px;

@@ -6,21 +6,15 @@ import { fragment, vertex } from "./fieldShader";
 import s from "./Field.module.css";
 
 /*
-  The contour field behind the homepage's opening and every page head. Plain three.js, one shader, sized to its
+  The contour field behind every inner page's head. Plain three.js, one shader, sized to its
   box. It only draws while on screen and while the tab is visible, caps the pixel ratio, and with reduced motion
   paints a single still frame. Without WebGL (or without JS) the CSS behind it draws the same lines, flat.
 
-  `drive` lets a parent (the hero's scroll timeline) pull the field straight: drive.current.order goes 0 → 1. It
-  can also place the hot contour: drive.current.seam is its height from the foot of the box, 0 → 1, so the hero can
-  run the line exactly between the two lines of its title at any screen size. A page head passes `seamTo` instead,
-  a selector for the element in its band whose top edge the hot contour should run along, so the line becomes that
-  head's rule and never crosses its text.
+  A page head passes `seamTo`, a selector for the element in its band whose top edge the hot contour should run
+  along, so the line becomes that head's rule and never crosses its text.
 */
 
-export type FieldDrive = { order: number; seam?: number };
-
 const presets = {
-  hero: { lines: 54, seam: 0.4, chaos: 1 },
   band: { lines: 34, seam: 0.3, chaos: 0.7 },
 } as const;
 
@@ -30,13 +24,11 @@ function css(name: string, fallback: string) {
 }
 
 export function Field({
-  variant = "hero",
-  drive,
+  variant = "band",
   seamTo,
   className = "",
 }: {
   variant?: keyof typeof presets;
-  drive?: { current: FieldDrive };
   /** A selector, looked up in the field's parent, for the element whose top edge the hot contour runs along. */
   seamTo?: string;
   className?: string;
@@ -83,7 +75,7 @@ export function Field({
     } catch {
       return; // No WebGL: the CSS lines stay.
     }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, variant === "hero" ? 1.75 : 1.5));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
     const canvas = renderer.domElement;
     canvas.className = s.canvas;
     canvas.setAttribute("aria-hidden", "true");
@@ -94,7 +86,6 @@ export function Field({
       uTime: { value: 12.0 },
       uMouse: { value: new THREE.Vector2(0.7, 0.35) },
       uMouseOn: { value: 0 },
-      uOrder: { value: 0 },
       uSeam: { value: preset.seam as number },
       uLines: { value: preset.lines },
       uChaos: { value: preset.chaos },
@@ -134,17 +125,12 @@ export function Field({
       uniforms.uTime.value += dt;
       uniforms.uMouse.value.lerp(target, 1 - Math.pow(0.001, dt));
       uniforms.uMouseOn.value += (mouseOn - uniforms.uMouseOn.value) * (1 - Math.pow(0.02, dt));
-      if (drive) {
-        uniforms.uOrder.value = drive.current.order;
-        if (drive.current.seam !== undefined) uniforms.uSeam.value = drive.current.seam;
-      }
       if (seam.current !== null) uniforms.uSeam.value = seam.current;
       renderer.render(scene, camera);
       raf = requestAnimationFrame(frame);
     };
     const start = () => {
       if (still) {
-        if (drive?.current.seam !== undefined) uniforms.uSeam.value = drive.current.seam;
         if (seam.current !== null) uniforms.uSeam.value = seam.current;
         return void renderer.render(scene, camera);
       }
@@ -204,7 +190,7 @@ export function Field({
       canvas.remove();
       delete el.dataset.gl;
     };
-  }, [variant, drive]);
+  }, [variant]);
 
   return <div ref={box} className={`${s.field} ${className}`} data-variant={variant} aria-hidden="true" />;
 }

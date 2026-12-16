@@ -1,10 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { useRef } from "react";
 import { Magnetic } from "@/components/kit/Magnetic";
-import { Marquee } from "@/components/kit/Marquee";
-import { TextLoop } from "@/components/kit/TextLoop";
-import { Field, type FieldDrive } from "@/components/webgl/Field";
+import type { State } from "@/components/exhibition/Specimens";
+import { Torsion, type TorsionDrive } from "@/components/webgl/Torsion";
 import { DESKTOP_MOTION, gsap, MOTION_OK, SplitText, useGSAP } from "@/lib/gsap";
 import s from "./Hero.module.css";
 
@@ -14,20 +14,23 @@ const STOP_EM = 0.2;
 
 /*
   The opening. The name across the top like a masthead, set in Archivo's widest cut and finished with the site's
-  hot square as its full stop. Under it a night sheet of contour lines in WebGL, one of them hot, run exactly
-  between the two lines of the title: straight above it, turbulent below, the way the title reads.
+  hot square as its full stop. Behind it a wall of steel blades in WebGL, one per registered experiment, with a hot
+  strip run exactly between the two lines of the title: flush above it, free to twist below, the way the title
+  reads. Each half of the title stands beside what it means, mirrored across that strip: the production work above,
+  the experiments below.
 
   On load the name opens out of its condensed cut letter by letter while a caret rides at its end, blinks twice
   and settles into the square; the title rises out of its mask. A mouse thins the letters it passes over, the
   way the second line of the title is set light. As you scroll, the name lifts away, the two lines of the title
-  part, the field is pulled straight, and the paper of the next chapter slides up over it.
+  part, the wall closes except for the experiments that failed, and the paper of the next chapter slides up over it.
 
-  Everything here is in the markup finished. Reduced motion gets a still frame and no pin; no WebGL gets the same
-  lines drawn in CSS, with the hot one in the same place.
+  Everything here is in the markup finished. Reduced motion gets a still frame and no pin; no WebGL gets the wall
+  closed, drawn in CSS, with the strip in the same place.
 */
-export function Hero({ email, stack, loop }: { email: string; stack: string[]; loop: string[] }) {
+export function Hero({ states }: { states: State[] }) {
+  const failed = states.filter((x) => x === "failed").length;
   const root = useRef<HTMLElement>(null);
-  const drive = useRef<FieldDrive>({ order: 0 });
+  const drive = useRef<TorsionDrive>({ order: 0, open: 1, seam: 0.43 });
 
   useGSAP(
     () => {
@@ -50,14 +53,21 @@ export function Hero({ email, stack, loop }: { email: string; stack: string[]; l
         if (px > 0 && w > 0) masthead.style.setProperty("--ratio", (w / px + STOP_EM).toFixed(4));
       };
 
-      // The hot contour runs between the two lines of the title, wherever the layout puts them.
+      // The hot strip runs between the two halves of the title, wherever the layout puts them. On a narrow
+      // screen the first half's note sits under its line, so the note's foot is the edge to clear. Offsets, not
+      // rects: the intro and the scroll chapter move these boxes, and the line must not move with them.
+      const noteA = q("[data-hero-note=a]")[0] as HTMLElement | undefined;
+      const statement = q("[data-hero-statement]")[0] as HTMLElement | undefined;
       const seam = () => {
-        if (!lineA || !lineB) return;
+        if (!lineA || !lineB || !statement) return;
         const h = hero.getBoundingClientRect();
         if (h.height <= 0) return;
-        const mid = (lineA.getBoundingClientRect().bottom + lineB.getBoundingClientRect().top) / 2 - h.top;
+        const foot = (el: HTMLElement) => el.offsetTop + el.offsetHeight;
+        const above = Math.max(foot(lineA), noteA ? foot(noteA) : 0);
+        const mid = statement.getBoundingClientRect().top - h.top + (above + lineB.offsetTop) / 2;
         const top = Math.min(0.92, Math.max(0.08, mid / h.height));
         drive.current.seam = 1 - top;
+        q("[data-torsion]")[0]?.dispatchEvent(new Event("seam"));
         field?.style.setProperty("--seam-top", `${(top * 100).toFixed(2)}%`);
       };
 
@@ -78,6 +88,9 @@ export function Hero({ email, stack, loop }: { email: string; stack: string[]; l
         const chars = q("[data-ch]");
         const intro = gsap.timeline({ defaults: { ease: "expo.out" }, paused: true });
 
+        // The wall stands closed until the title is up, then the blades turn.
+        drive.current.open = 0;
+
         // CSS holds the letters below their mask until this runs (see .ch); then they open from the condensed cut.
         document.fonts.ready.then(() => {
           if (!live || !hero.isConnected) return;
@@ -89,6 +102,7 @@ export function Hero({ email, stack, loop }: { email: string; stack: string[]; l
             .to(stopEl ?? [], { opacity: 0, duration: 0.01, repeat: 3, yoyo: true, repeatDelay: 0.32 }, 1.35)
             .to(stopEl ?? [], { width: `${STOP_EM}em`, height: `${STOP_EM}em`, duration: 0.7, ease: "back.out(2.4)" }, ">0.2")
             .from(split.chars, { yPercent: 140, duration: 1.3, stagger: 0.018, onComplete: () => split?.revert() }, 0.45)
+            .to(drive.current, { open: 1, duration: 2.6, ease: "expo.inOut" }, 0.5)
             .from(q("[data-hero-rise]"), { y: 28, opacity: 0, duration: 1.1, stagger: 0.08 }, 0.8)
             .play();
         });
@@ -132,6 +146,7 @@ export function Hero({ email, stack, loop }: { email: string; stack: string[]; l
         return () => {
           live = false;
           intro.kill();
+          drive.current.open = 1;
           split?.revert();
           cancelAnimationFrame(raf);
           hero.removeEventListener("pointermove", onMove);
@@ -164,7 +179,8 @@ export function Hero({ email, stack, loop }: { email: string; stack: string[]; l
             },
           },
         });
-        tl.to(drive.current, { order: 1, duration: 0.5 }, 0)
+        // The wall closes first, while the paper has yet to cover it.
+        tl.to(drive.current, { order: 1, duration: 0.2 }, 0)
           // The glyphs, not the letters: the letters' own rise is a CSS translate that GSAP must not take over.
           .to(q("[data-glyph]"), { yPercent: -70, opacity: 0, stagger: 0.035, duration: 0.3 }, 0)
           .to(stopEl ?? [], { scale: 0, duration: 0.2 }, 0.12)
@@ -191,7 +207,7 @@ export function Hero({ email, stack, loop }: { email: string; stack: string[]; l
   return (
     <section ref={root} id="top" className={s.hero} aria-labelledby="hero-title" data-surface="night">
       <div className={s.fieldWrap} data-hero-field>
-        <Field variant="hero" drive={drive} />
+        <Torsion states={states} drive={drive} />
       </div>
 
       <div className={`wrap ${s.inner}`}>
@@ -220,43 +236,38 @@ export function Hero({ email, stack, loop }: { email: string; stack: string[]; l
           </p>
         </div>
 
-        <h1 id="hero-title" className={s.title} data-hero-title>
-          <span className={s.line} data-hero-line="a">
-            Has to be right.
-          </span>{" "}
-          <span className={`${s.line} ${s.lineAlt}`} data-hero-line="b">
-            Allowed to be wrong.
-          </span>
-        </h1>
+        <div className={s.statement} data-hero-statement>
+          <h1 id="hero-title" className={s.title} data-hero-title>
+            <span className={s.line} data-hero-line="a">
+              Has to be right.
+            </span>{" "}
+            <span className={`${s.line} ${s.lineAlt}`} data-hero-line="b">
+              Allowed to be wrong.
+            </span>
+          </h1>
+          <div className={s.note} data-hero-note="a" data-hero-fade>
+            <p data-hero-rise>
+              The backend systems I build at C1X. Right now that’s{" "}
+              <Link href="/work/gst-platform/">GST filing for accounting firms</Link>.
+            </p>
+          </div>
+          <div className={`${s.note} ${s.noteAlt}`} data-hero-note="b" data-hero-fade>
+            <p data-hero-rise>
+              The experiments I run on my own time. {states.length} registered so far, {failed} failed, and{" "}
+              <Link href="/research/">every one is on the record</Link>.
+            </p>
+          </div>
+        </div>
 
         <div className={s.foot} data-hero-fade>
-          <p className={s.loop} data-hero-rise>
-            I build <TextLoop items={loop} className={s.loopWord} />
-          </p>
           <div className={s.actions} data-hero-rise>
             <Magnetic>
               <a href="#work" className={s.primary} data-cursor="Scroll">
                 See the work <span aria-hidden="true">↓</span>
               </a>
             </Magnetic>
-            <Magnetic>
-              <a href={`mailto:${email}`} className={s.ghost} data-cursor="Email">
-                Write to me
-              </a>
-            </Magnetic>
           </div>
         </div>
-      </div>
-
-      <div className={s.stack} data-hero-fade>
-        <Marquee
-          label="Tools I have shipped with"
-          items={stack.map((t) => (
-            <span key={t} className={s.chip}>
-              {t}
-            </span>
-          ))}
-        />
       </div>
     </section>
   );
