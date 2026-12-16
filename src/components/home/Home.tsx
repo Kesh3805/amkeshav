@@ -448,7 +448,7 @@ export function Home() {
       </section>
 
       {/* ------------------------------------------------------------ contact */}
-      <section id="contact" className={s.contact} aria-labelledby="contact-title" data-surface="hot" data-contact-wall>
+      <section id="contact" className={s.contact} aria-labelledby="contact-title" data-surface="hot">
         <div className={`wrap ${s.contactInner}`}>
           <p className={s.contactKicker}>Write to me</p>
           <SplitReveal as="h2" id="contact-title" className={s.contactTitle} onScroll>

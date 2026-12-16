@@ -133,7 +133,7 @@ export default function AboutPage() {
           <Materials />
         </section>
 
-        <section className={`${s.block} ${s.wide}`} aria-labelledby="a-contact" data-contact-wall>
+        <section className={`${s.block} ${s.wide}`} aria-labelledby="a-contact">
           <h2 id="a-contact" className={s.h}>
             Contact
           </h2>
