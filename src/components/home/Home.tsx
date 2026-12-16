@@ -23,7 +23,7 @@ import s from "./Home.module.css";
 /*
   The homepage, ascended (15 Dec 2026). Six chapters on one scroll:
 
-  1. The opening: a WebGL contour field, one hot line between "has to be right" and "allowed to be wrong".
+  1. The opening: a WebGL wall of blades, one per experiment, a hot strip between "has to be right" and "allowed to be wrong".
   2. The habit: one paragraph that lights word by word, and the four numbers that carry it.
   3. Selected work: six panels walked sideways, each with the figure that decided it; ReviewGraph's fixture in 3D.
   4. The research log, as a night panel: every registered experiment as a cell.
@@ -33,13 +33,6 @@ import s from "./Home.module.css";
   Smooth scroll (Lenis), scroll chapters (GSAP ScrollTrigger), text effects written after React Bits, and three.js
   for the field and the graph. Every piece renders finished first and holds with scripts off or reduced motion on.
 */
-
-const loop = [
-  "GST filing for accounting firms",
-  "a Rust search engine, in the open",
-  "a reviewer that reads code as a graph",
-  "experiments that are allowed to fail",
-];
 
 function Status({ w, tone = "light" }: { w: WorkEntry; tone?: "light" | "night" | "hot" }) {
   return (
@@ -137,7 +130,6 @@ export function Home() {
   const rg = by("reviewgraph");
   const loams = by("loams");
   const ferite = by("ferite");
-  const stack = [...new Set(work.flatMap((w) => w.stack))];
   let n = 0;
   const experiments = programs.flatMap((p) =>
     p.experiments.map((e) => ({
@@ -153,7 +145,7 @@ export function Home() {
 
   return (
     <>
-      <Hero email={site.email} stack={stack} loop={loop} />
+      <Hero states={experiments.map((e) => e.state)} />
 
       {/* ------------------------------------------------------------ the habit */}
       <section className={s.habit} aria-labelledby="habit-title" data-surface="paper">

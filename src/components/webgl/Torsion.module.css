@@ -1,0 +1,29 @@
+/* The wall's box. Behind the canvas, CSS draws it closed: upright blades and the hot strip, so a reader without
+   WebGL, without scripts, or before the first frame still sees the wall and its seam. */
+.torsion {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background:
+    linear-gradient(
+      to bottom,
+      transparent calc(var(--seam-top, 57%) - 2px),
+      var(--hot) calc(var(--seam-top, 57%) - 2px) calc(var(--seam-top, 57%) + 1px),
+      transparent calc(var(--seam-top, 57%) + 1px)
+    ),
+    linear-gradient(to bottom, var(--night) var(--seam-top, 57%), transparent 100%),
+    repeating-linear-gradient(to right, #26262a 0, #131315 calc(100% / 30 - 1px), var(--night) calc(100% / 30));
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+  opacity: 0;
+  transition: opacity 700ms var(--ease-out);
+}
+.torsion[data-gl="on"] .canvas {
+  opacity: 1;
+}

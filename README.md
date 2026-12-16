@@ -54,7 +54,7 @@ See [docs/PROCESS.md](docs/PROCESS.md) for references, decisions and verificatio
 ## Motion stack (the "ascend" redesign)
 
 - **Lenis** drives the scroll and feeds **GSAP ScrollTrigger** from one ticker (`src/components/motion/SmoothScroll.tsx`).
-- **WebGL**: the hero and every page head draw a contour field in a raw three.js shader (`src/components/webgl/Field.tsx`); a CSS drawing stands in without WebGL. The ReviewGraph panel is a lazy **react-three-fiber** scene over the flat SVG figure.
+- **WebGL**: the hero is a wall of steel blades, one per registered experiment, twisted by how each one ended (`src/components/webgl/Torsion.tsx`); every page head draws a contour field (`src/components/webgl/Field.tsx`). Both are raw three.js shaders with a CSS drawing standing in without WebGL. The ReviewGraph panel is a lazy **react-three-fiber** scene over the flat SVG figure.
 - **React Bits-style pieces** live in `src/components/bits/` (scroll reveal, split reveal, text pressure, target cursor, click spark, grain), written for this site.
 - **Rive**: the header mark plays `public/rive/mark.riv` (state machine `Mark`, boolean input `hover`) when that file exists; until then it is the hot square.
 - Reduced motion turns off Lenis, the pins, the cursor and the shader's movement; everything reads with every effect off.
