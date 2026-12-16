@@ -159,7 +159,7 @@ export function Exp009Figure({ no = "Figure 2", modelled, measured, ci }: { no?:
   );
 }
 
-/** GST: the read path before and after, drawn from the write-up (names are the post's, simplified). */
+/** GST: the read path before and after, simplified, with names that aren't the employer's. */
 export function ReadPathDiagram() {
   return (
     <figure className={s.diagram} data-unfold>
@@ -216,8 +216,8 @@ export function ReadPathDiagram() {
         </section>
       </div>
       <figcaption className={s.diagramCap}>
-        Read path, simplified from the write-up; names are the post&apos;s, not the employer&apos;s. Overlapping
-        handlers for one key can still write out of order, and the post says how to close that.
+        Read path, simplified; the names are mine, not the employer&apos;s. An older write can&apos;t land over a newer
+        one, and a check every 30 minutes repairs any row whose event was missed.
       </figcaption>
     </figure>
   );
