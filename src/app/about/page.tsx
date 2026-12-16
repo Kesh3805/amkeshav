@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 const timeline = [
   { when: "May 2026 — now", what: "Software Engineer, C1X Inc. (jpteam)", note: "Full-time" },
-  { when: "Aug 2025 — Apr 2026", what: "Software Engineering Intern, C1X Inc. (jpteam)", note: "Internship" },
+  { when: "Aug 2025 — May 2026", what: "Software Engineering Intern, C1X Inc. (jpteam)", note: "Internship" },
 ];
 
 
