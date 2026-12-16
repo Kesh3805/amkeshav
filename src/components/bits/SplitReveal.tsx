@@ -34,7 +34,7 @@ export function SplitReveal({
         let split: SplitText | undefined;
         document.fonts.ready.then(() => {
           if (!el.isConnected) return;
-          split = SplitText.create(el, { type: "lines,chars", mask: "lines", linesClass: "split-line" });
+          split = SplitText.create(el, { type: "lines,words,chars", mask: "lines", linesClass: "split-line" });
           gsap.from(split.chars, {
             yPercent: 110,
             rotate: 4,

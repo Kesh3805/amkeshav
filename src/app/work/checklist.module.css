@@ -5,8 +5,8 @@
 .roomName {
   display: flex;
   align-items: baseline;
-  gap: 16px;
-  margin: 0 0 20px;
+  gap: 18px;
+  margin: 0 0 24px;
   font-family: var(--display);
   font-size: var(--t-title);
   font-weight: 800;
@@ -16,7 +16,12 @@
 }
 
 .roomNo {
-  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 0.42em;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--hot-text);
+  translate: 0 -0.5em;
 }
 
 .table {
@@ -48,8 +53,30 @@
   position: relative;
 }
 
-.table tbody tr:hover {
-  background: var(--surface-2);
+/* A hot rule grows down the left of the row the pointer is on, and the row's text steps right to make room. */
+.table tbody tr > :first-child {
+  position: relative;
+  transition: padding-left 320ms var(--ease-out);
+}
+.table tbody tr > :first-child::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: -1px;
+  width: 3px;
+  background: var(--hot);
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+  transition: transform 320ms var(--ease-out);
+}
+@media (hover: hover) {
+  .table tbody tr:hover > :first-child {
+    padding-left: 18px;
+  }
+  .table tbody tr:hover > :first-child::before {
+    transform: scaleY(1);
+  }
 }
 
 .no {
@@ -65,9 +92,12 @@
 
 .title {
   display: block;
-  font-size: 19px;
-  font-weight: 700;
+  font-family: var(--display);
+  font-size: clamp(19px, 1.7vw, 24px);
+  font-weight: 760;
   font-variation-settings: var(--semi);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
   text-decoration: none;
 }
 
@@ -78,8 +108,9 @@
   inset: 0;
 }
 
-.title:hover {
-  color: var(--accent);
+.title:hover,
+.title:focus-visible {
+  color: var(--hot-text);
 }
 
 .summary {
@@ -90,7 +121,9 @@
 }
 
 .medium {
-  font-style: italic;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.5;
   color: var(--ink-2);
 }
 
