@@ -58,17 +58,30 @@ export function WorkTrack({ head, count, children }: { head: ReactNode; count: n
 
         // Keyboard: if focus lands in a panel that is off to the side, scroll the page so the track brings it in.
         const st = move.scrollTrigger!;
-        const onFocus = (e: FocusEvent) => {
-          const p = (e.target as HTMLElement).closest<HTMLElement>("[data-panel]");
-          if (!p) return;
+        const bring = (target: Element | null) => {
+          const p = target?.closest<HTMLElement>("[data-panel]");
+          if (!p || !section.contains(p)) return;
           const x = p.offsetLeft - (window.innerWidth - p.offsetWidth) / 2;
           const y = st.start + Math.max(0, Math.min(distance(), x));
           if (window.__lenis) window.__lenis.scrollTo(y, { immediate: true });
           else window.scrollTo(0, y);
         };
+        const onFocus = (e: FocusEvent) => bring(e.target as Element);
         section.addEventListener("focusin", onFocus);
+        // Focus can land before the track is set up (the panels were still a column then) or before a refresh
+        // moves where the pin starts; either way the focused panel would end up off to the side. Bring it in
+        // again once the track is ready and after every refresh, for keyboard focus only (a link focused by a click
+        // shouldn't pull the page back on a resize).
+        const onRefresh = () => {
+          const a = document.activeElement;
+          if (a && a !== document.body && a.matches(":focus-visible")) bring(a);
+        };
+        ScrollTrigger.addEventListener("refresh", onRefresh);
+        const first = requestAnimationFrame(onRefresh);
 
         return () => {
+          cancelAnimationFrame(first);
+          ScrollTrigger.removeEventListener("refresh", onRefresh);
           section.removeEventListener("focusin", onFocus);
           delete section.dataset.track;
         };

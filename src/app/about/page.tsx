@@ -150,17 +150,6 @@ export default function AboutPage() {
               {site.email}
             </a>
           </p>
-          <p className={s.elsewhere}>
-            <a href={site.github} className="link">
-              GitHub
-            </a>
-            <a href={site.linkedin} className="link">
-              LinkedIn
-            </a>
-            <a href={site.ostrium} className="link">
-              Ostrium Labs
-            </a>
-          </p>
         </section>
       </div>
     </>

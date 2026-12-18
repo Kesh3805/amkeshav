@@ -1,5 +1,4 @@
 import Link from "next/link";
-import type { CSSProperties } from "react";
 import { AnimatedNumber } from "@/components/kit/AnimatedNumber";
 import { Draw } from "@/components/kit/Draw";
 import { Scramble } from "@/components/kit/Scramble";
@@ -12,28 +11,41 @@ import s from "./Figures.module.css";
   are after Bklit UI's charts (MIT), drawn here in plain SVG and CSS so they cost no chart library.
 */
 
-/** GST: one returns-status read at peak load, 200 slices of 15 ms before, one after. */
+/** GST: one returns-status read at peak load, 200 slices of 15 ms before, one after. The same 200-slot scale
+    is drawn twice, so the after row's one hot mark stands against 199 empty places. */
 export function GstFigure() {
-  const ticks = Array.from({ length: 200 });
+  const rows = Array.from({ length: 4 });
+  const slots = Array.from({ length: 50 });
   return (
     <Draw className={s.gst} label="Before: more than 200 slices of 15 milliseconds, over 3,000 ms. After: less than one slice, under 15 ms.">
       <div className={s.gstRow}>
-        <p className={s.gstLabel}>
-          Before <span>3,000 ms+</span>
+        <p className={s.gstHead}>
+          <span className={s.gstWhen}>Before</span>
+          <span className={s.gstNum}>3,000 ms+</span>
         </p>
-        <div className={s.ticks}>
-          {ticks.map((_, i) => (
-            <span key={i} data-pop style={{ "--i": i } as CSSProperties} />
+        <div className={s.tickBlock}>
+          {rows.map((_, r) => (
+            <div key={r} className={s.ticks} data-grow="x">
+              {slots.map((_, i) => (
+                <span key={i} />
+              ))}
+            </div>
           ))}
         </div>
       </div>
       <div className={s.gstRow}>
-        <p className={s.gstLabel}>
-          After <span>&lt;15 ms</span>
+        <p className={s.gstHead}>
+          <span className={s.gstWhen}>After</span>
+          <span className={`${s.gstNum} ${s.gstHot}`}>&lt;15 ms</span>
         </p>
-        <div className={s.ticks}>
-          <span data-pop className={s.hotTick} />
+        <div className={s.tickBlock}>
+          {rows.map((_, r) => (
+            <div key={r} className={`${s.ticks} ${s.empty}`}>
+              {slots.map((_, i) => (r === 0 && i === 0 ? <span key={i} data-pop className={s.hotTick} /> : <span key={i} />))}
+            </div>
+          ))}
         </div>
+        <p className={s.gstScale}>One mark is 15 ms</p>
       </div>
     </Draw>
   );

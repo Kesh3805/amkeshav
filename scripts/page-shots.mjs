@@ -42,7 +42,22 @@ for (const [size, viewport, mobile] of sizes) {
         }, viewport.height);
         await page.waitForTimeout(1500);
       }
-      await page.screenshot({ path: `${out}/${size}-${name}-${String(i).padStart(2, "0")}.jpg`, type: "jpeg", quality: 55 });
+      const file = `${out}/${size}-${name}-${String(i).padStart(2, "0")}.jpg`;
+      try {
+        await page.screenshot({ path: file, type: "jpeg", quality: 55, timeout: 15000 });
+      } catch (e) {
+        // A frame that never settles is itself a finding: say where the page was and what was still running.
+        const at = await page
+          .evaluate(() => ({
+            y: Math.round(window.scrollY),
+            animations: document.getAnimations().length,
+            curtain: document.querySelectorAll("[class*='curtain']").length,
+            tone: document.querySelector("[data-header]")?.getAttribute("data-tone"),
+          }))
+          .catch(() => "unreachable");
+        console.log(`STALL ${size} ${name} ${i}`, String(e).split("\n")[0], JSON.stringify(at));
+        await page.screenshot({ path: file, type: "jpeg", quality: 55, timeout: 15000, animations: "disabled" }).catch(() => {});
+      }
     }
     const m = await page.evaluate(() => ({
       overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -52,5 +67,19 @@ for (const [size, viewport, mobile] of sizes) {
     console.log(`${size} ${name}`, JSON.stringify(m), errors.length ? `ERRORS ${errors.join(" | ")}` : "");
     await ctx.close();
   }
+}
+// A page change: from the homepage to Work by the header link, caught while the curtain lifts and once it has gone.
+for (const [size, viewport, mobile] of sizes) {
+  const ctx = await b.newContext({ viewport, deviceScaleFactor: 1, isMobile: mobile, hasTouch: mobile });
+  const page = await ctx.newPage();
+  await page.goto(base, { waitUntil: "networkidle" });
+  await page.waitForTimeout(2000);
+  await page.locator('header[data-header] nav a[href$="/work/"]').click();
+  for (const ms of [120, 360, 900]) {
+    await page.waitForTimeout(ms - (ms === 120 ? 0 : ms === 360 ? 120 : 360));
+    await page.screenshot({ path: `${out}/${size}-nav-${String(ms).padStart(4, "0")}ms.jpg`, type: "jpeg", quality: 55 });
+  }
+  console.log(`${size} nav`, page.url());
+  await ctx.close();
 }
 await b.close();

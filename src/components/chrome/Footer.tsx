@@ -1,15 +1,17 @@
 import { TextPressure } from "@/components/bits/TextPressure";
 import { site } from "@/lib/site";
+import { FooterAsk } from "./FooterAsk";
 import s from "./Footer.module.css";
 
-/* The last wall on every page: the ask, the address, where else to find me, and the name set as wide as the page. */
+/* The last wall on every page: the ask, the address, where else to find me, and the name set as wide as the page.
+   On a page that ends with its own contact wall, the footer drops its ask and keeps only the address and links. */
 export function Footer() {
   return (
     <footer id="site-footer" className={s.footer} data-surface="night">
       <div className={`wrap ${s.inner}`}>
         <div className={s.top}>
           <p className={s.ask}>
-            For a system that has to be right, or an experiment worth running:{" "}
+            <FooterAsk />
             <a href={`mailto:${site.email}`} className={s.mail} data-cursor="Email">
               {site.email}
             </a>

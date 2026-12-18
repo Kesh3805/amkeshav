@@ -1,0 +1,26 @@
+.curtain {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .curtain {
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    display: block;
+    background: var(--night);
+    border-bottom: 2px solid var(--hot);
+    pointer-events: none;
+    animation: lift 760ms var(--ease-out) 40ms both;
+  }
+}
+
+@keyframes lift {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(calc(-100% - 4px));
+    visibility: hidden;
+  }
+}

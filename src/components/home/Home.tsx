@@ -456,17 +456,6 @@ export function Home() {
               <CopyButton value={site.email} label="Copy address" className={s.copy} />
             </ClickSpark>
           </div>
-          <ul className={s.elsewhere}>
-            <li>
-              <a href={site.github}>GitHub</a>
-            </li>
-            <li>
-              <a href={site.linkedin}>LinkedIn</a>
-            </li>
-            <li>
-              <a href={site.ostrium}>Ostrium Labs</a>
-            </li>
-          </ul>
         </div>
       </section>
     </>

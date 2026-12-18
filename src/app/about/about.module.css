@@ -117,13 +117,6 @@
   }
 }
 
-.elsewhere {
-  display: flex;
-  gap: 8px 24px;
-  flex-wrap: wrap;
-  font-size: var(--t-small);
-}
-
 @media (max-width: 1100px) {
   .block,
   .block:nth-child(odd):not(.wide),
