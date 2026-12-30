@@ -3,14 +3,9 @@ import { Archivo, JetBrains_Mono } from "next/font/google";
 import { Footer } from "@/components/chrome/Footer";
 import { Header } from "@/components/chrome/Header";
 import { Unfold } from "@/components/figures/Unfold";
-import { SiteMotion } from "@/components/motion/SiteMotion";
-import { SmoothScroll } from "@/components/motion/SmoothScroll";
-import { Grain } from "@/components/bits/Grain";
-import { TargetCursor } from "@/components/bits/TargetCursor";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-// The exhibition's one family: Archivo, with its width axis, so the wide cut can be the vinyl lettering.
 const archivo = Archivo({
   variable: "--font-archivo",
   subsets: ["latin"],
@@ -57,10 +52,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="main">{children}</main>
         <Footer />
         <Unfold />
-        <SiteMotion />
-        <SmoothScroll />
-        <TargetCursor />
-        <Grain />
       </body>
     </html>
   );

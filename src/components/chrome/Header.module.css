@@ -228,3 +228,18 @@
     }
   }
 }
+@media (max-width: 400px) {
+  .links {
+    padding: 2px;
+    gap: 0;
+  }
+  .link {
+    padding: 0 8px;
+    font-size: 13px;
+  }
+}
+:global(html:not(.js)) .header {
+  position: absolute;
+  background: var(--night);
+  color: var(--night-ink);
+}

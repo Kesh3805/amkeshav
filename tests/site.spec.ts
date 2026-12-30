@@ -16,18 +16,16 @@ const routes = [
   ...slugs("work"),
   "/research/",
   "/about/",
+  "/resume/",
   "/prototype/unwritten/",
   "/prototype/unwritten/frontier/",
 ];
 
 /** The chamber streams 12 MB and keeps rendering, so it never goes network-idle: wait for load there. */
-const settled = (route: string) =>
-  route.startsWith("/prototype/unwritten/") ? "load" : "networkidle";
+const settled = (route: string) => (route.startsWith("/prototype/unwritten/") ? "load" : "networkidle");
 
 for (const route of routes) {
-  test(`${route} renders one h1, no console errors, no axe violations`, async ({
-    page,
-  }) => {
+  test(`${route} renders one h1, no console errors, no axe violations`, async ({ page }) => {
     // The chamber streams 12 MB and its axe pass alone runs close to 40 s; give it the room the long pages get.
     if (route.startsWith("/prototype/unwritten/")) test.setTimeout(90_000);
     const errors: string[] = [];
@@ -36,37 +34,21 @@ for (const route of routes) {
     await page.goto(route, { waitUntil: settled(route) });
     await expect(page.locator("h1")).toHaveCount(1);
     expect(errors).toEqual([]);
-    const axe = await new AxeBuilder({ page })
-      .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
-      .analyze();
+    const axe = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
     expect(axe.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
   });
 }
 
-// One standard header and exit wall on every page, the homepage included.
-test("every page shares the header and the exit wall", async ({ page }) => {
-  for (const route of [
-    "/",
-    "/work/",
-    "/work/loams/",
-    "/research/",
-    "/about/",
-  ]) {
+// One standard header and footer on every page, the homepage included.
+test("every page shares the header and the footer", async ({ page }) => {
+  for (const route of ["/", "/work/", "/work/loams/", "/research/", "/about/"]) {
     await page.goto(route, { waitUntil: "networkidle" });
     await expect(page.locator("header[data-header]"), route).toBeVisible();
-    await expect(
-      page.locator('header[data-header] nav[aria-label="Primary"] a'),
-      route,
-    ).toHaveCount(3);
-    await expect(
-      page.locator("body > footer a[href^='mailto:']").first(),
-      route,
-    ).toBeVisible();
+    await expect(page.locator('header[data-header] nav[aria-label="Primary"] a'), route).toHaveCount(4);
+    await expect(page.locator("body > footer a[href^='mailto:']").first(), route).toBeVisible();
   }
   await page.goto("/research/", { waitUntil: "networkidle" });
-  await expect(
-    page.locator('header[data-header] a[aria-current="page"]'),
-  ).toHaveText("Research");
+  await expect(page.locator('header[data-header] a[aria-current="page"]')).toHaveText("Research");
 });
 
 test("no page scrolls sideways", async ({ page }) => {
@@ -74,9 +56,7 @@ test("no page scrolls sideways", async ({ page }) => {
   for (const route of routes) {
     await page.goto(route, { waitUntil: settled(route) });
     const overflow = await page.evaluate(
-      () =>
-        document.documentElement.scrollWidth -
-        document.documentElement.clientWidth,
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
     );
     expect(overflow, route).toBeLessThanOrEqual(0);
   }
@@ -98,9 +78,7 @@ for (const [width, height] of [
     for (const route of routes) {
       await page.goto(route, { waitUntil: settled(route) });
       const overflow = await page.evaluate(
-        () =>
-          document.documentElement.scrollWidth -
-          document.documentElement.clientWidth,
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
       );
       if (overflow > 0) wide.push(`${route} +${overflow}px`);
     }
@@ -120,72 +98,81 @@ test("unknown routes get the 404 page", async ({ page }) => {
   await expect(page.locator("h1")).toContainText("Not here");
 });
 
-const showTitle = /Has to be right\. Allowed to be\swrong\./;
+const showTitle = "Keshav.";
 
 test.describe("reduced motion", () => {
   test.use({ reducedMotion: "reduce" });
-
-  test("homepage is complete with motion off", async ({ page }) => {
-    await page.goto("/", { waitUntil: "networkidle" });
-    await expect(
-      page.getByRole("heading", { name: showTitle, level: 1 }),
-    ).toBeVisible();
-    // No pin, no sideways track: the six works stand as a plain column.
-    await expect(page.locator("#work [data-track]")).not.toHaveAttribute(
-      "data-track",
-      "on",
-    );
-    await expect(page.locator("#work [data-panel]")).toHaveCount(6);
-    await page.locator("#work [data-panel]").last().scrollIntoViewIfNeeded();
-    await expect(page.locator("#work [data-panel]").last()).toBeVisible();
-    await expect(page.locator("a[href^='mailto:']").first()).toBeVisible();
+  test("homepage uses a regular vertical flow", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator("#top h1")).toHaveText(showTitle);
+    await expect(page.locator("[data-track],.pin-spacer")).toHaveCount(0);
+    await expect(page.getByRole("heading", { name: "Experience" })).toBeVisible();
+    await expect(page.locator("#work output")).toHaveText("$1,482,000");
   });
 });
 
-// The first screen is the title on the field, and a way to write.
 for (const [width, height] of [
   [1440, 900],
   [390, 844],
+  [320, 720],
 ]) {
-  test(`the first screen holds the title and the ask at ${width}×${height}`, async ({
-    page,
-  }) => {
+  test(`the first screen identifies Keshav and links to the résumé at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.goto("/", { waitUntil: "networkidle" });
-    const hero = page.locator("section#top");
-    await expect(
-      hero.getByRole("heading", { name: showTitle, level: 1 }),
-    ).toBeVisible();
-    await expect(hero).not.toContainText(/\d\s?ms\b/);
-    const mail = page.locator("a[href^='mailto:']").first();
-    const bottom = await mail.evaluate((a) => a.getBoundingClientRect().bottom);
-    expect(bottom).toBeLessThanOrEqual(height);
+    const hero = page.locator("#top");
+    await expect(hero.locator("h1")).toHaveText(showTitle);
+    await expect(hero).toContainText("backend systems");
+    for (const link of [hero.getByRole("link", { name: "Résumé" }), page.locator("header a[href^='mailto:']")]) {
+      await expect(link).toBeVisible();
+      const box = await link.boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.x).toBeGreaterThanOrEqual(0);
+      expect(box!.y).toBeGreaterThanOrEqual(0);
+      expect(box!.y + box!.height).toBeLessThanOrEqual(height);
+      expect(box!.x + box!.width).toBeLessThanOrEqual(width);
+    }
   });
 }
 
-test("every project is linked from the homepage", async ({ page }) => {
+test("project links and evidence are accessible from the keyboard", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });
-  for (const route of slugs("work")) {
-    await expect(
-      page.locator(`main a[href$="${route}"]`).first(),
-      route,
-    ).toBeAttached();
+  for (const slug of [
+    "parergon",
+    "gst-platform",
+    "questqr",
+    "agora",
+    "loams",
+    "cognitive-substrate",
+    "frontier",
+    "temporal-compute",
+  ]) {
+    const link = page.locator(`main a[href='/work/${slug}/']`);
+    await link.focus();
+    await expect(link).toBeInViewport();
   }
+  await expect(page.locator('main a[href="/work/"]')).toBeVisible();
+  await page.getByRole("button", { name: "Before" }).click();
+  await expect(page.locator("#top figcaption")).toContainText("3,000+ ms");
+  await page.getByRole("button", { name: "After" }).click();
+  await expect(page.locator("#top figcaption")).toContainText("<15 ms");
+  const june = page.getByRole("checkbox", { name: /June/ });
+  await june.focus();
+  await page.keyboard.press("Space");
+  await expect(page.locator("#work output")).toHaveText("$960,000");
+  await june.check();
+  await expect(page.locator("#work output")).toHaveText("$1,482,000");
+  await page.getByRole("button", { name: "Run race" }).click();
+  await expect(page.locator('[data-result="win"]')).toHaveCount(1);
+  await expect(page.locator('[data-result="out"]')).toHaveCount(19);
+  await page.getByRole("button", { name: "Apply new evidence" }).click();
+  await expect(page.getByText("Hold", { exact: true })).toBeVisible();
+  await page.getByRole("slider", { name: "Buy quantity" }).press("End");
+  await expect(page.getByText("0 left", { exact: false })).toHaveCount(3);
+  await page.getByRole("button", { name: "Show Linux run" }).click();
+  await expect(page.locator("#research")).toContainText("33.6%");
 });
 
-test("a tab into a work panel off to the side brings it on screen", async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/", { waitUntil: "networkidle" });
-  const last = page.locator("#work [data-panel]").last();
-  await last.locator("a").first().focus();
-  await expect(last.locator("a").first()).toBeInViewport();
-});
-
-test("the writing section is gone: no page, and nothing links to it", async ({
-  page,
-}) => {
+test("the writing section is gone: no page, and nothing links to it", async ({ page }) => {
   const res = await page.goto("/writing/");
   expect(res?.status()).toBe(404);
   await page.goto("/", { waitUntil: "networkidle" });
@@ -197,37 +184,27 @@ test("the header reads the surface under it", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });
   const header = page.locator("header[data-header]");
   await expect(header).toHaveAttribute("data-tone", "night");
-  // Park each section just under the header, through Lenis when it runs.
-  const park = (sel: string) =>
-    page.evaluate((sel) => {
-      const y = document.querySelector(sel)!.getBoundingClientRect().top + window.scrollY - 8;
-      if (window.__lenis) window.__lenis.scrollTo(y, { immediate: true, force: true });
-      else window.scrollTo(0, y);
-    }, sel);
-  await park("#index");
+  await page
+    .locator("#index")
+    .evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY));
   await expect(header).toHaveAttribute("data-tone", "paper");
-  await park("#contact");
-  await expect(header).toHaveAttribute("data-tone", "hot");
+  await page
+    .locator("#research")
+    .evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY));
+  await expect(header).toHaveAttribute("data-tone", "night");
 });
 
 test("the exp-009 instrument works from the keyboard", async ({ page }) => {
   await page.goto("/work/frontier/", { waitUntil: "networkidle" });
-  const slider = page
-    .getByRole("slider", { name: /Cases run before the first failure/ })
-    .first();
+  const slider = page.getByRole("slider", { name: /Cases run before the first failure/ }).first();
   await slider.focus();
   await page.keyboard.press("Home");
   await expect(slider).toHaveAttribute("aria-valuetext", /k = 1 of 199/);
   await page.keyboard.press("End");
-  await expect(slider).toHaveAttribute(
-    "aria-valuetext",
-    /k = 199 of 199: the model promised 0.0%/,
-  );
+  await expect(slider).toHaveAttribute("aria-valuetext", /k = 199 of 199: the model promised 0.0%/);
 });
 
-test("experiment anchors resolve on the research page, with the record open", async ({
-  page,
-}) => {
+test("experiment anchors resolve on the research page, with the record open", async ({ page }) => {
   await page.goto("/research/#frontier-exp-009", { waitUntil: "networkidle" });
   const record = page.locator("#frontier-exp-009");
   await expect(record).toContainText("Is the modelled saving real?");
@@ -238,36 +215,40 @@ test("experiment anchors resolve on the research page, with the record open", as
 test("the work index lists every project", async ({ page }) => {
   await page.goto("/work/", { waitUntil: "networkidle" });
   for (const route of slugs("work")) {
-    await expect(
-      page.locator(`a[href$="${route}"]`).first(),
-      route,
-    ).toBeAttached();
+    await expect(page.locator(`a[href$="${route}"]`).first(), route).toBeAttached();
   }
 });
 
-test("every registered experiment is on the homepage", async ({ page }) => {
-  await page.goto("/", { waitUntil: "networkidle" });
-  // The grid and the list both open each record; count the records, not the links.
-  const hrefs = await page
-    .locator("#research a[href^='/research/#']")
-    .evaluateAll((as) => new Set(as.map((a) => a.getAttribute("href"))).size);
-  expect(hrefs).toBe(30);
+test("research links to the complete experiment log", async ({ page }) => {
+  await page.goto("/");
+  await page.locator('#research a[href="/research/"]').click();
+  await expect(page.locator("li[data-verdict] details")).toHaveCount(30);
 });
 
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
-
-  test("the homepage is complete: the title, every work, the log, the ask", async ({
-    page,
-  }) => {
+  test("the main results, project links and contact remain readable", async ({ page }) => {
     await page.goto("/");
-    await expect(
-      page.getByRole("heading", { name: showTitle, level: 1 }),
-    ).toBeVisible();
-    await expect(page.locator("#work [data-panel] a[href^='/work/']")).toHaveCount(6);
-    await expect(page.locator("#work [data-panel]").last()).toBeVisible();
-    await expect(
-      page.locator("body > footer a[href^='mailto:']").first(),
-    ).toBeVisible();
+    await expect(page.locator("#top h1")).toHaveText(showTitle);
+    await expect(page.locator("#work output")).toHaveText("$1,482,000");
+    await expect(page.locator("#work input:visible")).toHaveCount(0);
+    await expect(page.locator('main a[href^="/work/"]')).toHaveCount(9);
+    await expect(page.locator("#research")).toContainText("6.4%");
+    await expect(page.locator("body > footer a[href^='mailto:']")).toBeVisible();
   });
+});
+
+test("case studies keep their demos on direct visits", async ({ page }) => {
+  await page.goto("/work/parergon/");
+  await page.getByRole("checkbox", { name: /June/ }).uncheck();
+  await expect(page.locator("output")).toHaveText("$960,000");
+  await page.goto("/work/questqr/");
+  await page.getByRole("button", { name: "Run race" }).click();
+  await expect(page.locator('[data-result="win"]')).toHaveCount(1);
+  await page.goto("/work/agora/");
+  const slider = page.getByRole("slider", { name: "Buy quantity" });
+  await slider.press("Home");
+  await slider.press("ArrowRight");
+  await expect(slider).toHaveValue("1");
+  await expect(page.getByText("$101", { exact: true }).locator("..")).toContainText("3 left");
 });

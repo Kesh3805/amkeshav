@@ -9,43 +9,41 @@ import { plainStack } from "@/lib/tools";
 import s from "./checklist.module.css";
 
 export const metadata: Metadata = {
-  title: "Work",
-  description: "Production systems, open source, research and independent projects: the exhibition checklist, with what Keshav did on each.",
+  title: "Projects",
+  description: "Explore Keshav’s production engineering, open source software and independent research.",
 };
 
-/* The exhibition checklist: every object, room by room, with the same number it has on the walls. */
 export default function WorkPage() {
   const work = getWork();
   const byRoom = roomsOf(work);
   return (
     <>
-      <PageHead title="Work" note={`${work.length} works in ${byRoom.length} rooms`}>
-        <p>Production systems at C1X Inc. (jpteam), open source with Ostrium Labs, two research programs, and projects of my own.</p>
-        <p>Every entry says what I did and what I did not. Where something is not finished, its page says how far it got.</p>
+      <PageHead title="Projects" note={`${work.length} projects`}>
+        <p>
+          Production systems at C1X Inc. (jpteam), open source with Ostrium Labs, two research programs, and
+          projects of my own.
+        </p>
+        <p>Each case study covers my role, the design decisions and the current status.</p>
       </PageHead>
       <div className="wrap">
         {byRoom.map((room) => (
           <section key={room.id} className={s.room} aria-labelledby={`list-${room.id}`}>
             <h2 id={`list-${room.id}`} className={s.roomName}>
-              <span className={s.roomNo}>{room.n}</span> {room.name}
+              {room.name}
             </h2>
             <table className={s.table}>
-              <caption className="sr-only">Room {room.n}, {room.name}</caption>
+              <caption className="sr-only">{room.name} projects</caption>
               <thead>
                 <tr>
-                  <th scope="col">No.</th>
-                  <th scope="col">Work</th>
-                  <th scope="col">Lender and date</th>
-                  <th scope="col">Medium</th>
-                  <th scope="col">State</th>
+                  <th scope="col">Project</th>
+                  <th scope="col">Organization and date</th>
+                  <th scope="col">Stack</th>
+                  <th scope="col">Status</th>
                 </tr>
               </thead>
               <tbody>
-                {room.works.map((w, j) => (
+                {room.works.map((w) => (
                   <tr key={w.slug}>
-                    <td className={s.no}>
-                      {room.n}.{j + 1}
-                    </td>
                     <th scope="row" className={s.work}>
                       <Link href={`/work/${w.slug}/`} className={s.title}>
                         {w.short}
