@@ -1,473 +1,219 @@
+import { ExternalArrow } from "@/components/chrome/ExternalArrow";
 import Link from "next/link";
-import type { ReactNode } from "react";
-import { ClickSpark } from "@/components/bits/ClickSpark";
-import { ScrollReveal } from "@/components/bits/ScrollReveal";
-import { SplitReveal } from "@/components/bits/SplitReveal";
-import { stateOf, tallyOf } from "@/components/exhibition/Specimens";
-import { AnimatedNumber } from "@/components/kit/AnimatedNumber";
-import { Card } from "@/components/kit/Card";
-import { CopyButton } from "@/components/kit/CopyButton";
-import { HoverList } from "@/components/kit/HoverList";
-import { Magnetic } from "@/components/kit/Magnetic";
-import { Scramble } from "@/components/kit/Scramble";
-import { Tabs } from "@/components/kit/Tabs";
-import { Graph3D } from "@/components/webgl/Graph3D";
-import { experimentAnchor, getPrograms, getWork, type WorkEntry } from "@/lib/content";
-import { roomsOf } from "@/lib/rooms";
-import { site } from "@/lib/site";
-import { Bars, ExperimentGrid, GraphFigure, GstFigure, TemporalFigure } from "./Figures";
-import { Hero } from "./Hero";
-import { WorkTrack } from "./WorkTrack";
+import { experience, site } from "@/lib/site";
+import { getWork, getWorkBySlug } from "@/lib/content";
+import { ReadPath } from "./ReadPath";
+import { Revenue } from "./Revenue";
+import { Comparison, OrderBook, Redemption, Replay } from "./Simulations";
 import s from "./Home.module.css";
 
-/*
-  The homepage, ascended (15 Dec 2026). Six chapters on one scroll:
-
-  1. The opening: a WebGL wall of blades, one per experiment, a hot strip between "has to be right" and "allowed to be wrong".
-  2. The habit: one paragraph that lights word by word, and the four numbers that carry it.
-  3. Selected work: six panels walked sideways, each with the figure that decided it; ReviewGraph's fixture in 3D.
-  4. The research log, as a night panel: every registered experiment as a cell.
-  5. The index: every work, by room.
-  6. The ask, on the one hot wall.
-
-  Smooth scroll (Lenis), scroll chapters (GSAP ScrollTrigger), text effects written after React Bits, and three.js
-  for the field and the graph. Every piece renders finished first and holds with scripts off or reduced motion on.
-*/
-
-function Status({ w, tone = "light" }: { w: WorkEntry; tone?: "light" | "night" | "hot" }) {
+function Links({ slug }: { slug: string }) {
+  const project = getWorkBySlug(slug)!;
+  const github = project.links.find((l) => l.href.startsWith("https://github.com/"));
   return (
-    <span className={s.status} data-tone={w.status.tone} data-card={tone}>
-      <span aria-hidden="true" className={s.statusDot} />
-      {w.status.label}
-    </span>
-  );
-}
-
-function CaseLink({ w, children }: { w: WorkEntry; children?: ReactNode }) {
-  return (
-    <Link href={`/work/${w.slug}/`} className={s.caseLink} data-cursor="Read">
-      {children ?? `Read the ${w.short} case`}
-      <span aria-hidden="true" className={s.caseArrow}>
-        →
-      </span>
-    </Link>
-  );
-}
-
-/**
- * One plate of the work gallery. A ruled strip across the top carries its number, room and state, like the line
- * under a museum plate; below it the headline and text sit beside the figure that decided the work.
- */
-function Panel({
-  n,
-  of,
-  w,
-  room,
-  tone = "light",
-  id,
-  title,
-  text,
-  figure,
-  wide = false,
-}: {
-  n: number;
-  of: number;
-  w: WorkEntry;
-  room: string;
-  tone?: "light" | "night" | "hot";
-  id: string;
-  title: ReactNode;
-  text?: ReactNode;
-  figure: ReactNode;
-  wide?: boolean;
-}) {
-  return (
-    <li className={s.panel} data-panel data-wide={wide ? "1" : undefined}>
-      <div className={s.panelBody} data-panel-body>
-        <Card tone={tone} className={s.panelCard} labelledBy={id} tilt={0}>
-          <div className={s.panelGrid}>
-            <div className={s.panelTop}>
-              <p className={s.panelNo}>
-                <span className="sr-only">Work </span>
-                {String(n).padStart(2, "0")}
-                <span className={s.panelOf}>
-                  <span className="sr-only"> of </span>
-                  <span aria-hidden="true">/</span>
-                  {String(of).padStart(2, "0")}
-                </span>
-              </p>
-              <p className={s.eyebrow}>
-                {room}
-                {w.org ? ` · ${w.org}` : ""}
-              </p>
-              <Status w={w} tone={tone} />
-            </div>
-            <div className={s.panelText}>
-              <h3 id={id} className={s.cardTitle}>
-                {title}
-              </h3>
-              {text && <div className={s.cardText}>{text}</div>}
-              <CaseLink w={w} />
-            </div>
-            <div className={s.panelFigure}>{figure}</div>
-          </div>
-        </Card>
-      </div>
-    </li>
+    <div className={s.links}>
+      <Link href={`/work/${slug}/`}>Read case study →</Link>
+      {github && (
+        <a href={github.href}>
+          GitHub <ExternalArrow />
+        </a>
+      )}
+    </div>
   );
 }
 
 export function Home() {
-  const work = getWork();
-  const programs = getPrograms();
-  const tally = tallyOf(programs);
-  const byRoom = roomsOf(work);
-  const by = (slug: string) => work.find((w) => w.slug === slug)!;
-  const roomOf = (w: WorkEntry) => byRoom.find((r) => r.kind === w.kind)!.name;
-  const gst = by("gst-platform");
-  const tc = by("temporal-compute");
-  const fr = by("frontier");
-  const rg = by("reviewgraph");
-  const loams = by("loams");
-  const ferite = by("ferite");
-  let n = 0;
-  const experiments = programs.flatMap((p) =>
-    p.experiments.map((e) => ({
-      href: `/research/#${experimentAnchor(p.slug, e.id)}`,
-      n: String(++n).padStart(2, "0"),
-      id: e.id,
-      title: e.title,
-      program: p.title,
-      state: stateOf(e.verdict),
-    })),
-  );
-  const SIX = 6;
-
   return (
     <>
-      <Hero states={experiments.map((e) => e.state)} />
-
-      {/* ------------------------------------------------------------ the habit */}
-      <section className={s.habit} aria-labelledby="habit-title" data-surface="paper">
-        <div className={`wrap ${s.habitInner}`}>
-          <p className={s.kicker} id="habit-title">
-            <Scramble on="view">One habit</Scramble>
-          </p>
-          <ScrollReveal
-            className={s.habitText}
-            text="By day, backend systems that have to be right, in production at C1X. On my own time, experiments that are allowed to be wrong, and I keep the ones that failed. It is one habit: write down what should happen, then check."
-          />
-          <dl className={s.stats}>
-            <div className={s.stat}>
-              <dt className={s.statLabel}>GST returns-status read at peak, down from over 3,000 ms</dt>
-              <dd className={`${s.statValue} ${s.statHot}`}>
-                <AnimatedNumber value={15} from={3000} prefix="<" suffix=" ms" />
-              </dd>
-            </div>
-            <div className={s.stat}>
-              <dt className={s.statLabel}>works, each saying how far it got</dt>
-              <dd className={s.statValue}>
-                <AnimatedNumber value={work.length} />
-              </dd>
-            </div>
-            <div className={s.stat}>
-              <dt className={s.statLabel}>experiments registered before they ran</dt>
-              <dd className={s.statValue}>
-                <AnimatedNumber value={tally.total} />
-              </dd>
-            </div>
-            <div className={s.stat}>
-              <dt className={s.statLabel}>of them failed, and are kept on the record</dt>
-              <dd className={s.statValue}>
-                <AnimatedNumber value={tally.failed} />
-              </dd>
-            </div>
-          </dl>
-        </div>
-      </section>
-
-      {/* ------------------------------------------------------------ selected work */}
-      <WorkTrack
-        count={SIX}
-        head={
-          <header className={s.sectionHead}>
-            <p className={s.kicker}>
-              <Scramble on="view">Selected work</Scramble>
+      <section id="top" className={s.hero} data-surface="night">
+        <div className={`wrap ${s.split}`}>
+          <div>
+            <div className={s.kicker}>Software engineer &nbsp; / &nbsp; India</div>
+            <h1 data-hero-name>
+              Keshav<span>.</span>
+            </h1>
+            <p className={s.lead}>I build backend systems and infrastructure for AI.</p>
+            <p className={s.bio}>
+              At C1X, I work on GST filing for accounting firms. I also build open-source tools for inspecting what
+              AI agents remember and how they answer.
             </p>
-            <SplitReveal as="h2" id="work-title" className={s.sectionTitle} onScroll>
-              Six works, each with the number that decided it.
-            </SplitReveal>
-          </header>
-        }
-      >
-        <Panel
-          n={1}
-          of={SIX}
-          w={gst}
-          room={roomOf(gst)}
-          tone="night"
-          id="c-gst"
-          wide
-          title={
-            <>
-              One read went from 3,000 ms to <span className={s.hot}>under 15.</span>
-            </>
-          }
-          text={
-            <p>
-              Return status was derived from GSTR-1 and GSTR-3B on every read. Now each writer emits an event and a
-              projection keeps one row current, so the dashboard is one indexed SELECT at filing-deadline peak.
-            </p>
-          }
-          figure={<GstFigure />}
-        />
-        <Panel
-          n={2}
-          of={SIX}
-          w={tc}
-          room={roomOf(tc)}
-          id="c-tc"
-          title={
-            <>
-              My scheduler lost <span className={s.hotText}>170 of 200.</span>
-            </>
-          }
-          text={<p>Registered against EDF with five gates before it ran. It passed none, and that is the headline.</p>}
-          figure={<TemporalFigure />}
-        />
-        <Panel
-          n={3}
-          of={SIX}
-          w={fr}
-          room={roomOf(fr)}
-          tone="hot"
-          id="c-fr"
-          title="The model said 92.9%. The clock said 6.4%."
-          text={<p>That was on Windows; a Linux repeat measured 33.6%. On both, most of a verification is fixed overhead that no ordering can save.</p>}
-          figure={
-            <Bars
-              rows={[
-                { label: "Saving the model predicted", value: 92.9, decimals: 1 },
-                { label: "Saving measured on the wall clock", value: 6.4, decimals: 1 },
-              ]}
-            />
-          }
-        />
-        <Panel
-          n={4}
-          of={SIX}
-          w={rg}
-          room={roomOf(rg)}
-          tone="night"
-          id="c-rg"
-          wide
-          title={
-            <>
-              A reviewer that may not say <span className={s.hot}>anything it can’t point at.</span>
-            </>
-          }
-          text={
-            <p>
-              It reads the repository as a graph before the diff. In the auth-bypass fixture it must find the route
-              with no guards three hops up, and must not flag the two decoys that share a name.
-            </p>
-          }
-          figure={
-            <Graph3D>
-              <GraphFigure />
-            </Graph3D>
-          }
-        />
-        <Panel
-          n={5}
-          of={SIX}
-          w={loams}
-          room={roomOf(loams)}
-          id="c-loams"
-          title="Search over your own storage, for the clients you already use."
-          figure={
-            <div className={s.facts}>
-              <p>
-                <AnimatedNumber value={60} prefix="~" className={s.factNum} />
-                <span>crates in the Rust workspace</span>
-              </p>
-              <p>
-                <AnimatedNumber value={2} className={s.factNum} />
-                <span>compatible APIs, Qdrant and Elasticsearch, plus Arrow Flight SQL</span>
-              </p>
-              <p>
-                <AnimatedNumber value={0} className={s.factNum} />
-                <span>paid editions. Apache-2.0, no open core</span>
-              </p>
-            </div>
-          }
-        />
-        <Panel
-          n={6}
-          of={SIX}
-          w={ferite}
-          room={roomOf(ferite)}
-          id="c-ferite"
-          title="A sha256 design, against the die it has to fit."
-          text={<p>Ferite publishes the result that goes against it: its hash and cipher designs need seven to eleven times the die’s cell budget.</p>}
-          figure={
-            <Bars
-              unit=""
-              max={268470}
-              rows={[
-                { label: "Generic gates for the sha256 design (Yosys)", value: 268470, hot: true },
-                { label: "Cell budget of the target die", value: 24000, prefix: "~" },
-              ]}
-            />
-          }
-        />
-      </WorkTrack>
-
-      {/* ------------------------------------------------------------ research log */}
-      <section id="research" className={s.log} aria-labelledby="log-title" data-surface="night">
-        <div className={`wrap ${s.logInner}`}>
-          <div className={s.logIntro}>
-            <p className={s.kicker}>
-              <Scramble on="view">Research log</Scramble>
-            </p>
-            <SplitReveal as="h2" id="log-title" className={s.sectionTitle} onScroll>
-              {`${tally.total} experiments, each registered before it ran.`}
-            </SplitReveal>
-            <dl className={s.tally}>
-              <div data-k="held">
-                <dt>Held</dt>
-                <dd>
-                  <AnimatedNumber value={tally.held} />
-                </dd>
-              </div>
-              <div data-k="failed">
-                <dt>Failed</dt>
-                <dd>
-                  <AnimatedNumber value={tally.failed} />
-                </dd>
-              </div>
-              <div data-k="open">
-                <dt>Open</dt>
-                <dd>
-                  <AnimatedNumber value={tally.open} />
-                </dd>
-              </div>
-            </dl>
-            <p className={s.logText}>
-              Filled cells held, hot cells failed, outlined cells are still open. Each opens its record: the hypothesis,
-              what would count as failure, and what happened.
-            </p>
-            <ExperimentGrid items={experiments} />
-          </div>
-
-          <div className={s.logLists}>
-            {programs.map((p) => (
-              <div key={p.slug} className={s.logGroup}>
-                <p className={s.logGroupTitle}>
-                  <Link href={`/work/${p.slug}/`}>{p.title}</Link>
-                  <span>{p.experiments.length}</span>
-                </p>
-                <HoverList
-                  ordered
-                  label={`${p.title} experiments`}
-                  className={s.logList}
-                  items={p.experiments.map((e) => {
-                    const st = stateOf(e.verdict);
-                    return {
-                      key: e.id,
-                      node: (
-                        <Link href={`/research/#${experimentAnchor(p.slug, e.id)}`} className={s.logRow} data-scramble-host>
-                          <Scramble className={s.logId} chars="A-Z0-9">
-                            {e.id}
-                          </Scramble>
-                          <span className={s.logTitle}>{e.title}</span>
-                          <span className={s.logState} data-state={st}>
-                            {st === "held" ? "Held" : st === "failed" ? "Failed" : "Open"}
-                          </span>
-                        </Link>
-                      ),
-                    };
-                  })}
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ------------------------------------------------------------ index */}
-      <section id="index" className={s.index} aria-labelledby="index-title" data-surface="paper">
-        <div className="wrap">
-          <header className={s.sectionHead}>
-            <p className={s.kicker}>
-              <Scramble on="view">Index</Scramble>
-            </p>
-            <SplitReveal as="h2" id="index-title" className={s.sectionTitle} onScroll>
-              {`All ${work.length}, and how far each one got.`}
-            </SplitReveal>
-          </header>
-          <Tabs
-            label="Works by room"
-            tabs={byRoom.map((r) => ({
-              id: r.id,
-              label: r.name,
-              count: r.works.length,
-              panel: (
-                <div className={s.room}>
-                  <p className={s.roomText}>{r.text}</p>
-                  <HoverList
-                    label={r.name}
-                    className={s.rows}
-                    items={r.works.map((w) => ({
-                      key: w.slug,
-                      node: (
-                        <Link href={`/work/${w.slug}/`} className={s.row} data-scramble-host>
-                          <span className={s.rowName}>{w.short}</span>
-                          <span className={s.rowText}>{w.summary}</span>
-                          <Status w={w} />
-                          <span aria-hidden="true" className={s.rowArrow}>
-                            →
-                          </span>
-                        </Link>
-                      ),
-                    }))}
-                  />
-                </div>
-              ),
-            }))}
-          />
-        </div>
-      </section>
-
-      {/* ------------------------------------------------------------ contact */}
-      <section id="contact" className={s.contact} aria-labelledby="contact-title" data-surface="hot">
-        <div className={`wrap ${s.contactInner}`}>
-          <p className={s.contactKicker}>Write to me</p>
-          <SplitReveal as="h2" id="contact-title" className={s.contactTitle} onScroll>
-            Something that has to be right, or worth being wrong about?
-          </SplitReveal>
-          <div className={s.contactRow}>
-            <Magnetic strength={0.25}>
-              <a href={`mailto:${site.email}`} className={s.mail} data-cursor="Email">
-                {site.email}
+            <div className={s.links}>
+              <a className={s.cta} href="#work">
+                Projects ↓
               </a>
-            </Magnetic>
-            <ClickSpark>
-              <CopyButton value={site.email} label="Copy address" className={s.copy} />
-            </ClickSpark>
+              <Link href="/resume/">Résumé</Link>
+              <a href={site.github}>
+                GitHub <ExternalArrow />
+              </a>
+            </div>
           </div>
-          <ul className={s.elsewhere}>
-            <li>
-              <a href={site.github}>GitHub</a>
-            </li>
-            <li>
-              <a href={site.linkedin}>LinkedIn</a>
-            </li>
-            <li>
-              <a href={site.ostrium}>Ostrium Labs</a>
-            </li>
-          </ul>
+          <ReadPath />
         </div>
+      </section>
+      <div className={s.paper} data-surface="paper">
+        <section id="work" className={`wrap ${s.split} ${s.feature}`}>
+          <div>
+            <p className={s.kicker}>Featured project &nbsp; / &nbsp; Public alpha</p>
+            <h2>Parergon</h2>
+            <p className={s.subtitle}>What if you could edit an AI answer without asking again?</p>
+            <p>
+              I built a React and Angular SDK that turns tool results into interactive charts, tables and forms.
+              With June excluded, the total drops to $960,000. The app recalculates it locally without another model
+              call.
+            </p>
+            <Links slug="parergon" />
+          </div>
+          <Revenue />
+        </section>
+        <div className="wrap">
+          <section id="index" className={s.section}>
+            <div className={s.titleRow}>
+              <h2>Production systems</h2>
+              <span>C1X Inc.</span>
+            </div>
+            <div className={s.pair}>
+              <article>
+                <div className={s.kicker}>GST platform · PostgreSQL</div>
+                <h3>From 3,000+ ms to under 15 ms at filing time</h3>
+                <p>
+                  Every dashboard read used to recompute filing status from two returns. I moved the calculation to
+                  the write path. A periodic check repairs missed updates.
+                </p>
+                <Links slug="gst-platform" />
+                <div className={s.lab}>
+                  <div className={s.titleRow}>
+                    Production query <span>Peak load</span>
+                  </div>
+                  <div className={s.compare}>
+                    Before
+                    <span className={s.bar}>
+                      <i style={{ width: "100%" }} />
+                    </span>
+                    3,000+ ms
+                  </div>
+                  <div className={s.compare}>
+                    After
+                    <span className={s.bar}>
+                      <i style={{ width: "0.5%" }} />
+                    </span>
+                    &lt;15 ms
+                  </div>
+                  <p>One indexed lookup per client and period.</p>
+                </div>
+              </article>
+              <article>
+                <div className={s.kicker}>QR campaigns · MySQL</div>
+                <h3>Who gets the last item when everyone scans at once?</h3>
+                <p>
+                  I built a redemption path that checks inventory and applies an atomic decrement under a lock. Try
+                  a simulated race for the last item.
+                </p>
+                <Links slug="questqr" />
+                <Redemption />
+              </article>
+            </div>
+          </section>
+          <section className={s.section}>
+            <div className={s.titleRow}>
+              <h2>Systems projects</h2>
+              <Link href="/work/">All {getWork().length} projects →</Link>
+            </div>
+            <div className={s.trio}>
+              <article>
+                <div className={s.kicker}>Rust · Experimental</div>
+                <h3>Cognitive Substrate</h3>
+                <p>
+                  An agent memory store that can replay a decision with the evidence it had at the time. See what
+                  changes after a deployment freeze.
+                </p>
+                <Links slug="cognitive-substrate" />
+                <Replay />
+              </article>
+              <article>
+                <div className={s.kicker}>C++20 · Simulation</div>
+                <h3>AGORA</h3>
+                <p>
+                  A matching engine lab. I check three fast order books against a simple reference. Drag the slider
+                  to fill the cheapest orders first.
+                </p>
+                <Links slug="agora" />
+                <OrderBook />
+              </article>
+              <article>
+                <div className={s.kicker}>Rust · Released</div>
+                <h3>Loams</h3>
+                <p>
+                  I co-maintain a search engine at Ostrium Labs. It reads local or object storage and works with
+                  existing Qdrant and Elasticsearch clients.
+                </p>
+                <Links slug="loams" />
+                <div className={s.lab}>
+                  <div className={s.titleRow}>Query paths</div>
+                  <div className={s.paths}>
+                    <span>Qdrant</span>
+                    <span>Elasticsearch</span>
+                    <strong>Loams</strong>
+                    <span>Local files</span>
+                    <span>Object storage</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+        </div>
+      </div>
+      <section className={s.research} id="research" data-surface="night">
+        <div className="wrap">
+          <div className={s.titleRow}>
+            <h2>Research</h2>
+            <Link href="/research/">Experiment log →</Link>
+          </div>
+          <div className={s.pair}>
+            <article>
+              <div className={s.kicker}>FRONTIER</div>
+              <h3>Where did the predicted speedup go?</h3>
+              <p>
+                Stopping at the first failure saved less time than predicted. Most of the cost came from setting up
+                verification before any test could fail.
+              </p>
+              <Links slug="frontier" />
+              <Comparison />
+            </article>
+            <article>
+              <div className={s.kicker}>Temporal Compute · Closed</div>
+              <h3>Can a smarter scheduler beat a simple deadline rule?</h3>
+              <p>
+                My scheduler lost to earliest deadline first in 170 of 200 scenarios. I closed the project after six
+                studies found no reliable advantage over strong baselines.
+              </p>
+              <Links slug="temporal-compute" />
+              <div className={s.lab}>
+                <div className={s.titleRow}>
+                  Scheduling results <span>200 scenarios</span>
+                </div>
+                <div className={s.dots} aria-hidden="true">
+                  {Array.from({ length: 200 }, (_, i) => (
+                    <i key={i} />
+                  ))}
+                </div>
+                <p>15 wins · 15 ties · 170 losses</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section className={`wrap ${s.history}`} data-surface="paper">
+        <div className={s.titleRow}>
+          <h2>Experience</h2>
+          <Link href="/about/">About me →</Link>
+        </div>
+        {experience.map((x) => (
+          <div className={s.job} key={x.role}>
+            <span>{x.when}</span>
+            <b>{x.role}</b>
+            {x.org}
+          </div>
+        ))}
       </section>
     </>
   );

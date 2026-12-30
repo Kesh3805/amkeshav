@@ -6,6 +6,8 @@ import { Maturity } from "@/components/mdx/Maturity";
 import { Mdx } from "@/components/mdx/Mdx";
 import { CostModel } from "@/components/figures/CostModel";
 import { BeliefTrace, Exp009Figure, GstReadFigure, ReadPathDiagram } from "@/components/figures/Evidence";
+import { Revenue } from "@/components/home/Revenue";
+import { OrderBook, Redemption } from "@/components/home/Simulations";
 import { lenderOf } from "@/components/exhibition/Exhibit";
 import { ToneMark } from "@/components/figures/Status";
 import { plates } from "@/components/plates/Plates";
@@ -29,35 +31,41 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
   const { slug } = await params;
   const w = getWorkBySlug(slug);
   if (!w) notFound();
-  // Next object in walking order, so the case pages read as a walk through the rooms.
   const walk = walkingOrder(getWork());
   const i = walk.findIndex((x) => x.w.slug === slug);
-  const here = walk[i];
+
   const after = walk[(i + 1) % walk.length];
   const next = after.w;
   const Plate = w.plate ? plates[w.plate] : null;
   const exp009 = getExp009Nomogram();
-  // The three featured stories get the homepage's evidence figures; every other project keeps its drawing.
   const evidence = {
+    parergon: [<Revenue key="sales" />],
+    questqr: [<Redemption key="race" />],
+    agora: [<OrderBook key="book" />],
     "gst-platform": [<GstReadFigure key="a" />, <ReadPathDiagram key="b" />],
     "cognitive-substrate": [<BeliefTrace key="a" />],
     frontier: [
-      <Exp009Figure key="a" modelled={exp009.savingModelled} measured={exp009.savingMeasured} ci={exp009.savingMeasuredCi} />,
+      <Exp009Figure
+        key="a"
+        modelled={exp009.savingModelled}
+        measured={exp009.savingMeasured}
+        ci={exp009.savingMeasuredCi}
+      />,
       <CostModel key="b" fit={exp009.fit} measured={exp009.savingMeasured} />,
     ],
   }[slug];
 
   return (
     <article>
-      <PageHead title={w.short} note={`No. ${here.no}, ${here.room.name} room. ${lenderOf(w)}${w.period ? `, ${w.period}` : ""}`}>
+      <PageHead title={w.short} note={`${lenderOf(w)}${w.period ? `, ${w.period}` : ""}`}>
         <p>{w.summary}</p>
         <dl className={s.meta}>
           <div>
-            <dt className="label">My part</dt>
+            <dt className="label">My role</dt>
             <dd>{w.role}</dd>
           </div>
           <div>
-            <dt className="label">State</dt>
+            <dt className="label">Status</dt>
             <dd>
               <ToneMark tone={w.status.tone} label={w.status.label} />
             </dd>
@@ -146,16 +154,12 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
 
       <nav className={`wrap ${s.next}`} aria-label="Next case study">
         <Link href={`/work/${next.slug}/`} className={s.nextLink}>
-          <span className={s.nextTitle}>
-            {next.short}
-          </span>
-          <span className="label">
-            Next in the walk: No. {after.no}, {after.room.name.toLowerCase()} room
-          </span>
+          <span className={s.nextTitle}>{next.short}</span>
+          <span className="label">Next project · {after.room.name}</span>
           <span className={s.nextSummary}>{next.summary}</span>
         </Link>
         <Link href="/work/" className="link">
-          All work
+          All projects
         </Link>
       </nav>
     </article>

@@ -6,7 +6,7 @@ kind: professional
 org: jpteam / C1X Inc.
 role: Primary contributor — core domain service and document extraction worker
 period: May 2026 — present
-summary: A SaaS platform that lets accounting firms file Indian GST returns, reconcile against the government portal and pull invoice data out of PDFs. I've been on it since its first week.
+summary: Accounting firms use this platform to file GST returns, reconcile invoices and extract data from PDFs. I redesigned a status query that took over three seconds at peak load. It now takes under 15 ms.
 status:
   label: In production
   tone: built
@@ -57,9 +57,9 @@ Tax software is unforgiving in a specific way: almost every failure is silent. A
 
 **Tenancy.** Attribute-based access control at the foundation. Tenant isolation went from 19 scattered ad-hoc filters to one client-scope service, with a custom lint in CI that blocks unscoped repository queries from merging, and an IDOR test matrix across mutation routes.
 
-## The decision I'd point to
+## Moving status calculations off the read path
 
-Return status isn't stored anywhere — it summarises GSTR-1 and GSTR-3B, each with its own lifecycle. The read path derived it on every request and took **3,000ms+ at peak**, which is exactly when filing deadlines put the most people on the dashboard.
+The original dashboard derived each return status from GSTR-1 and GSTR-3B, each with its own lifecycle. Doing this on every request took **3,000ms+ at peak**, which is exactly when filing deadlines put the most people on the dashboard.
 
 A TTL cache and a scheduled materialised view were both rejected: each stays stale right after a filing, which is the moment a CA checks. Instead the work was inverted. Writers emit a *source-changed* event naming the account, GSTIN and period; a projection updater re-reads both sources and upserts one row. The event carries a key, not a delta, so duplicates and reordering converge on the same row. The read is now one indexed SELECT: **under 15ms at peak**.
 

@@ -257,3 +257,8 @@
     margin-top: 88px;
   }
 }
+
+.evidence[data-count="1"] > div {
+  max-width: 680px;
+  width: 100%;
+}

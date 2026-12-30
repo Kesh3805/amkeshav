@@ -369,21 +369,17 @@ html {
   caret-color: var(--accent);
 }
 
-/* ---------------------------------------------------------------- ascend
-
-  Split lines get a little room so the mask doesn't clip descenders or the italic's overhang. Lenis owns the scroll
-  when it runs, so the browser's own smooth scroll stays off then. */
-
-.split-line {
-  padding: 0 0.1em 0.16em;
-  margin: 0 -0.1em -0.16em;
-}
-
-html[data-lenis] {
-  scroll-behavior: auto;
-}
-
 ::selection {
   background: var(--hot);
   color: var(--hot-ink);
+}
+
+[data-surface="night"], [data-tone="night"] {
+  --signal: var(--hot);
+  --signal-ink: var(--night);
+}
+@media print {
+  body > header, body > footer, .skip { display:none !important; }
+  body,html { background:white; }
+  main {padding:0 !important}
 }

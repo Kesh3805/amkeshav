@@ -15,14 +15,6 @@
   letter-spacing: -0.015em;
 }
 
-.roomNo {
-  font-family: var(--mono);
-  font-size: 0.42em;
-  font-weight: 700;
-  letter-spacing: 0;
-  color: var(--hot-text);
-  translate: 0 -0.5em;
-}
 
 .table {
   width: 100%;
@@ -53,38 +45,7 @@
   position: relative;
 }
 
-/* A hot rule grows down the left of the row the pointer is on, and the row's text steps right to make room. */
-.table tbody tr > :first-child {
-  position: relative;
-  transition: padding-left 320ms var(--ease-out);
-}
-.table tbody tr > :first-child::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: -1px;
-  width: 3px;
-  background: var(--hot);
-  transform: scaleY(0);
-  transform-origin: 50% 0;
-  transition: transform 320ms var(--ease-out);
-}
-@media (hover: hover) {
-  .table tbody tr:hover > :first-child {
-    padding-left: 18px;
-  }
-  .table tbody tr:hover > :first-child::before {
-    transform: scaleY(1);
-  }
-}
-
-.no {
-  width: 4.5em;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  color: var(--muted);
-}
+.table tbody tr:hover {background:var(--surface-2)}
 
 .work {
   width: 42%;
@@ -147,9 +108,6 @@
   .table tbody th {
     padding: 2px 0;
     border: 0;
-  }
-  .no {
-    margin-bottom: 6px;
   }
   .work {
     margin-bottom: 10px;

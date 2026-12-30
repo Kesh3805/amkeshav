@@ -4,7 +4,7 @@ short: Temporal Compute
 slug: temporal-compute
 kind: research
 role: Author — Rust simulator, Python rendering and sampling harnesses, preregistration
-summary: What computation is still worth doing when its value depends on when it finishes? Six registered studies later, none beat a strong baseline, and the programme is closed.
+summary: I tested whether scheduling jobs by the value of finishing on time could beat simpler scheduling rules. The first comparison exposed a weakness against earliest deadline first.
 status:
   label: Closed · six studies, none beat a strong baseline
   tone: negative
@@ -55,7 +55,7 @@ Where returns are smooth and concave (render error, deadline order), the best al
 - `tc-sim`: deterministic, single-CPU, non-preemptive discrete events with JSONL traces.
 - A Python rendering harness with contracts and evidence under `research/`, run as deterministic paired jobs on GitHub Actions; images were bit-identical across repeats.
 
-## Tradeoffs and honesty
+## Tradeoffs and limitations
 
 - No simulation parameter in TC-S1 is a measured mission quantity. The negative result is real, but it's a result about the simulator.
 - TC-IA1 and TC-IA2 were exploratory and did not use TC-R1's scenes; their registered parts are marked as such in the log.

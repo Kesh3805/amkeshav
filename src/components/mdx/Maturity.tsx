@@ -11,7 +11,7 @@ export function Maturity({ stages }: { stages: Work["maturity"] }) {
     <section className={s.wrap} aria-labelledby="maturity">
       <div className={s.head}>
         <h2 id="maturity" className={s.title}>
-          What exists, honestly
+          Implementation status
         </h2>
         <p className={s.sum}>
           {(["built", "partial", "design", "planned"] as const)

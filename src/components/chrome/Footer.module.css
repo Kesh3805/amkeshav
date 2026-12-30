@@ -18,7 +18,7 @@
 }
 
 .inner {
-  padding-top: clamp(56px, 8vw, 104px);
+  padding-top: clamp(38px, 5vw, 70px);
   padding-bottom: 28px;
 }
 
@@ -87,12 +87,6 @@
 .link:hover span,
 .link:focus-visible span {
   translate: 4px -4px;
-}
-
-.word {
-  margin: clamp(40px, 6vw, 80px) 0 0;
-  font-size: clamp(64px, 18.4vw, 300px);
-  color: var(--night-ink);
 }
 
 .bottom {
