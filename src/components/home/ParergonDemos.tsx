@@ -1,31 +1,22 @@
 "use client";
 
-import { ParergonMessage, type JsonValue } from "@parergon/react";
+import { ParergonMessage } from "@parergon/react";
 import { readResult } from "@parergon/react/describe";
 import { useDeferredValue, useId, useMemo, useState } from "react";
-import { message } from "./answers";
 import { Drawn } from "./Drawn";
 import s from "./ParergonDemos.module.css";
 
 /* ---------------------------------------------------------------- your own JSON */
 
 const samples = {
-  "Energy bill": {
-    currency: "GBP",
-    total_cost: 412.6,
-    months: [
-      { month: "2026-01", cost: 96.4 },
-      { month: "2026-02", cost: 84.1 },
-      { month: "2026-03", cost: 71.2 },
-      { month: "2026-04", cost: 58.9 },
-      { month: "2026-05", cost: 52.3 },
-      { month: "2026-06", cost: 49.7 },
-    ],
-    rooms: [
-      { room: "Kitchen", used_kwh: 640 },
-      { room: "Living room", used_kwh: 418 },
-      { room: "Bathroom", used_kwh: 371 },
-      { room: "Bedroom", used_kwh: 265 },
+  "Sign-ups": {
+    signups: [
+      { month: "2026-01", count: 12 },
+      { month: "2026-02", count: 19 },
+      { month: "2026-03", count: 17 },
+      { month: "2026-04", count: 31 },
+      { month: "2026-05", count: 44 },
+      { month: "2026-06", count: 58 },
     ],
   },
   "API health": [212, 208, 231, 344, 226, 205, 198].map((latency_ms, i) => ({
@@ -86,7 +77,7 @@ export function YourJson() {
             </button>
           ))}
         </div>
-        <label htmlFor={id}>Your app’s JSON. Change anything.</label>
+        <label htmlFor={id}>JSON</label>
         <textarea
           id={id}
           value={text}
@@ -114,109 +105,6 @@ export function YourJson() {
           </Drawn>
         )}
       </div>
-    </div>
-  );
-}
-
-/* ---------------------------------------------------------------- a total you can open */
-
-const quarter = {
-  months: [
-    { month: "April", revenue: 471000 },
-    { month: "May", revenue: 489000 },
-    { month: "June", revenue: 522000 },
-  ],
-};
-const total = message("total", "Here is revenue for the second quarter.", {
-  root: { type: "Card", props: {}, children: ["total", "chart"] },
-  chart: {
-    type: "LineChart",
-    props: {
-      title: "Revenue by month",
-      unit: "USD",
-      x: "month",
-      xLabel: "Month",
-      y: ["revenue"],
-      labels: ["Revenue"],
-      data: { path: "/months" },
-    },
-  },
-  total: {
-    type: "Total",
-    props: {
-      label: "Revenue",
-      unit: "USD",
-      partWord: "month",
-      name: "month",
-      value: "revenue",
-      parts: { path: "/months" },
-    },
-  },
-});
-
-export function OpenTotal() {
-  return (
-    <div className={s.panel} data-total>
-      <Drawn>
-        <ParergonMessage message={total} data={quarter} mode="planned" />
-      </Drawn>
-    </div>
-  );
-}
-
-/* ---------------------------------------------------------------- a number the model made up */
-
-const forecast = { forecast: 1520000 };
-const plan = (id: string, value: unknown) =>
-  message(id, "Next quarter should come in a little higher.", {
-    root: {
-      type: "Kpi",
-      props: { label: "Revenue next quarter", unit: "USD", value },
-    },
-  });
-const pointed = plan("pointed", { path: "/forecast" });
-
-export function MakeItLie() {
-  const [typed, setTyped] = useState("9000000");
-  const number = Number(typed) || 0;
-  const forged = useMemo(() => plan("forged", number), [number]);
-  return (
-    <div className={s.lie}>
-      <section data-forged>
-        <h4>The model types a number</h4>
-        <label className={s.code}>
-          <span>&quot;value&quot;:</span>
-          <input
-            aria-label="A made-up number"
-            inputMode="numeric"
-            value={typed}
-            maxLength={12}
-            onChange={(e) => setTyped(e.target.value.replace(/\D/g, ""))}
-          />
-        </label>
-        <div className={s.panel}>
-          <Drawn>
-            <ParergonMessage
-              message={forged}
-              data={forecast as JsonValue}
-              mode="planned"
-            />
-          </Drawn>
-        </div>
-      </section>
-      <section>
-        <h4>The model points at your data</h4>
-        <p className={s.code}>&quot;value&quot;: {`{ "path": "/forecast" }`}</p>
-        <div className={s.panel}>
-          <Drawn>
-            <ParergonMessage
-              message={pointed}
-              data={forecast as JsonValue}
-              mode="planned"
-            />
-          </Drawn>
-        </div>
-      </section>
     </div>
   );
 }

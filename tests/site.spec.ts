@@ -121,7 +121,7 @@ test("unknown routes get the 404 page", async ({ page }) => {
   await expect(page.locator("h1")).toContainText("Not here");
 });
 
-const showTitle = "Keshav";
+const showTitle = "I’m Keshav, a backend engineer in India.";
 
 test.describe("reduced motion", () => {
   test.use({ reducedMotion: "reduce" });
@@ -132,8 +132,6 @@ test.describe("reduced motion", () => {
     await expect(
       page.getByRole("heading", { name: "Experience" }),
     ).toBeVisible();
-    await page.getByRole("button", { name: "What did you get wrong?" }).click();
-    await expect(page.locator("[data-asked]")).toContainText("Scenarios lost");
   });
 });
 
@@ -149,9 +147,9 @@ for (const [width, height] of [
     await page.goto("/", { waitUntil: "networkidle" });
     const hero = page.locator("#top");
     await expect(hero.locator("h1")).toHaveText(showTitle);
-    await expect(hero).toContainText("backend systems");
+    await expect(hero).toContainText("Parergon");
     for (const link of [
-      hero.getByRole("link", { name: "Résumé" }),
+      page.locator("header").getByRole("link", { name: "Résumé" }),
       page.locator("header a[href^='mailto:']"),
     ]) {
       await expect(link).toBeVisible();
@@ -186,31 +184,13 @@ test("project links and evidence are accessible from the keyboard", async ({
   await expect(page.locator('main a[href="/work/"]')).toBeVisible();
 });
 
-test("each question streams an answer drawn from its own data", async ({
-  page,
-}) => {
-  await page.goto("/", { waitUntil: "networkidle" });
-  const sheet = page.locator("[data-asked]");
-  await expect(sheet).toContainText("3,000 ms");
-  for (const [question, figure] of [
-    ["What did you get wrong?", "170"],
-    ["Which result surprised you?", "92.9"],
-    ["What was Parergon’s worst bug?", "24,828"],
-  ]) {
-    await page.getByRole("button", { name: question }).click();
-    await expect(sheet.locator(".prg-message")).toHaveAttribute(
-      "data-status",
-      "complete",
-    );
-    await expect(sheet.locator(".prg-kpi-value")).toContainText(figure);
-  }
-});
-
 test("Parergon draws pasted JSON and says when it cannot", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });
-  const box = page.getByRole("textbox", { name: /Your app’s JSON/ });
+  const box = page.getByRole("textbox", { name: "JSON" });
   const result = page.locator("[data-result]");
-  await expect(result).toContainText("£412.60");
+  await expect(result).toContainText("58");
+  await box.fill((await box.inputValue()).replace("58", "91"));
+  await expect(result).toContainText("91");
   await box.fill(
     '{"city":"Pune","signups":[{"day":"2026-01-01","count":12},{"day":"2026-01-02","count":31}]}',
   );
@@ -221,24 +201,6 @@ test("Parergon draws pasted JSON and says when it cannot", async ({ page }) => {
   await expect(result).toContainText("Paste some JSON");
 });
 
-test("a typed figure is refused and a bound one is drawn", async ({ page }) => {
-  await page.goto("/", { waitUntil: "networkidle" });
-  const forged = page.locator("[data-forged]");
-  await expect(forged).toContainText("could not be shown");
-  await page.getByRole("textbox", { name: "A made-up number" }).fill("77");
-  await expect(forged).toContainText("could not be shown");
-  await expect(forged.locator(".prg-kpi-value")).toHaveCount(0);
-  await expect(page.locator("#work")).toContainText("$1,520,000");
-});
-
-test("a month can be taken out of the total", async ({ page }) => {
-  await page.goto("/", { waitUntil: "networkidle" });
-  const total = page.locator("[data-total]");
-  await total.getByRole("button", { name: /3 months/ }).click();
-  await total.getByRole("button", { name: /June/ }).click();
-  await expect(total).toContainText("$960,000");
-});
-
 test("the writing section is gone: no page, and nothing links to it", async ({
   page,
 }) => {
@@ -246,21 +208,6 @@ test("the writing section is gone: no page, and nothing links to it", async ({
   expect(res?.status()).toBe(404);
   await page.goto("/", { waitUntil: "networkidle" });
   await expect(page.locator("a[href^='/writing']")).toHaveCount(0);
-});
-
-test("the header reads the surface under it", async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/", { waitUntil: "networkidle" });
-  const header = page.locator("header[data-header]");
-  await expect(header).toHaveAttribute("data-tone", "night");
-  await page
-    .locator("#index")
-    .evaluate((el) =>
-      window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY),
-    );
-  await expect(header).toHaveAttribute("data-tone", "paper");
-  await page.evaluate(() => window.scrollTo(0, 0));
-  await expect(header).toHaveAttribute("data-tone", "night");
 });
 
 test("the exp-009 instrument works from the keyboard", async ({ page }) => {
@@ -300,7 +247,7 @@ test("the work index lists every project", async ({ page }) => {
 
 test("research links to the complete experiment log", async ({ page }) => {
   await page.goto("/");
-  await page.locator('#systems a[href="/research/"]').click();
+  await page.locator('#index a[href="/research/"]').click();
   await expect(page.locator("li[data-verdict] details")).toHaveCount(30);
 });
 
@@ -311,8 +258,8 @@ test.describe("without JavaScript", () => {
   }) => {
     await page.goto("/");
     await expect(page.locator("#top h1")).toHaveText(showTitle);
-    await expect(page.locator("#top")).toContainText("3,000 ms");
-    await expect(page.locator("#work")).toContainText("$1,482,000");
+    await expect(page.locator("#work")).toContainText("Jun 2026");
+    await expect(page.locator("#index")).toContainText("GST platform");
     await expect(page.locator("#work textarea:visible")).toHaveCount(0);
     await expect(
       page.locator("body > footer a[href^='mailto:']"),
@@ -321,7 +268,7 @@ test.describe("without JavaScript", () => {
 });
 
 test("only the check-then-write race oversells", async ({ page }) => {
-  for (const route of ["/", "/work/questqr/"]) {
+  for (const route of ["/work/questqr/"]) {
     await page.goto(route, { waitUntil: "networkidle" });
     await page.getByRole("button", { name: "Scan all 20 at once" }).click();
     await expect(page.locator('[data-state="done"]')).toBeVisible();

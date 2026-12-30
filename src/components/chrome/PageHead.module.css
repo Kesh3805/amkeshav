@@ -8,12 +8,9 @@
   --accent: var(--hot);
   --signal: var(--hot);
   --signal-ink: var(--hot-ink);
-  --status-pos: #a9ecbd;
-  --status-neg: #ffd0c9;
-  --status-open: var(--night-muted);
   position: relative;
   isolation: isolate;
-  background: var(--night) var(--stitch) 0 100% / 26px 26px repeat-x;
+  background: var(--night);
   color: var(--night-ink);
   overflow: hidden;
   margin-bottom: clamp(40px, 6vw, 80px);
@@ -49,12 +46,12 @@
   margin: 0;
   max-width: 14em;
   font-family: var(--display);
-  font-size: clamp(30px, 9.6vw, 94px);
+  font-size: clamp(30px, 4vw, 48px);
   overflow-wrap: break-word;
-  font-weight: 800;
+  font-weight: 600;
   font-variation-settings: var(--semi);
-  line-height: 0.92;
-  letter-spacing: -0.035em;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 

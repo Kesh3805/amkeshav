@@ -1,15 +1,16 @@
 .json {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  border-radius: 6px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
   overflow: hidden;
   background: #fff;
 }
 .editor {
   display: flex;
   flex-direction: column;
-  background: var(--indigo);
-  color: #fff;
+  background: var(--surface-2);
+  color: var(--ink);
   padding: clamp(16px, 2vw, 28px);
 }
 .samples {
@@ -19,40 +20,43 @@
 }
 .samples button {
   min-height: 44px;
-  font-weight: 600;
+  font-weight: 500;
+  font-size: 16px;
   cursor: pointer;
   text-underline-offset: 0.35em;
-  color: #cdd6f0;
+  color: var(--muted);
 }
 .samples button:hover,
 .samples button[aria-pressed="true"] {
-  color: #fff;
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
+  color: var(--ink);
 }
 .editor label {
-  margin: 10px 0 8px;
-  font-size: 15px;
-  color: #cdd6f0;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 .editor textarea {
   flex: 1;
-  min-height: 420px;
+  min-height: 340px;
+  margin-top: 14px;
   resize: none;
   border: 0;
   padding: 0;
   background: transparent;
-  color: #fff;
-  caret-color: #fff;
+  color: var(--ink);
   font: 14px/1.6 var(--mono);
+  white-space: pre;
+  overflow: auto;
 }
 .editor textarea:focus-visible,
 .editor button:focus-visible {
-  outline-color: #fff;
+  outline-color: var(--ink);
 }
 .result {
   padding: clamp(16px, 2.4vw, 34px);
-  height: 640px;
+  height: 480px;
   overflow: auto;
 }
 .result > p {
@@ -60,40 +64,6 @@
   max-width: 34ch;
   font-size: 19px;
   overflow-wrap: anywhere;
-}
-.panel {
-  padding: clamp(16px, 2vw, 28px);
-  background: #fff;
-  border-radius: 6px;
-}
-.lie {
-  display: grid;
-  gap: 24px;
-}
-.lie h4 {
-  margin: 0;
-  font-size: 17px;
-  font-weight: 650;
-}
-.code {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 6px 0 10px;
-  min-height: 44px;
-  font: 14px/1.5 var(--mono);
-}
-.code input {
-  width: 13em;
-  max-width: 100%;
-  min-height: 44px;
-  padding: 0 12px;
-  font: inherit;
-  font-size: 16px;
-  color: var(--hot-text);
-  background: #fff;
-  border: 1px solid #8d7a7e;
-  border-radius: 4px;
 }
 :global(html:not(.js)) .editor {
   display: none;
@@ -106,10 +76,11 @@
     grid-template-columns: minmax(0, 1fr);
   }
   .editor textarea {
-    min-height: 240px;
+    min-height: 260px;
+    font-size: 12px;
   }
   .result {
     height: auto;
-    max-height: 640px;
+    max-height: 480px;
   }
 }

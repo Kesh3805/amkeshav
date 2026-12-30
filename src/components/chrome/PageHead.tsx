@@ -14,7 +14,11 @@ export function PageHead({
   tall?: boolean;
 }) {
   return (
-    <div className={s.band} data-surface="night" data-tall={tall ? "1" : undefined}>
+    <div
+      className={s.band}
+      data-surface="night"
+      data-tall={tall ? "1" : undefined}
+    >
       <header className={`wrap ${s.head}`}>
         <h1 className={s.title}>{title}</h1>
         {note && <p className={s.note}>{note}</p>}

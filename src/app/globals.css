@@ -1,44 +1,33 @@
 @import "tailwindcss";
 
 /*
-  Red cloth and white thread, from the covers of Indian account books: the site's first subject is tax ledgers. The
-  cloth (--night) carries the opening, page heads and footer. Everything else is plain, cool paper.
-
-    --surface / --surface-2   the page, and a recessed panel
-    --card                     a raised white sheet
-    --ink / --ink-2 / --muted  text: primary, secondary, metadata
-    --hot / --hot-ink          actions and the one figure that matters: madder on paper, pale thread on cloth
-    --night*                   the cloth, its rules, lettering and metadata
-    --indigo / --blush         the code editor, and the ground Parergon stands on
-    --status-*, --plot-*       verdicts and series colours inside figures
+  White page, near-black type, one family. The --night names are kept because page heads and the footer read them, but
+  they are the same white. Colour appears only inside figures, where it means something.
 */
 
 :root {
-  --surface: #eff1ee;
-  --surface-2: #e4e7e3;
-  --plinth: #dde1dc;
+  --surface: #ffffff;
+  --surface-2: #f6f6f6;
+  --plinth: #efefef;
   --card: #ffffff;
-  --ink: #210a10;
-  --ink-rgb: 33, 10, 16;
-  --accent-rgb: 140, 15, 41;
-  --ink-2: #45292f;
-  --muted: #67545a;
-  --rule: #cfd3ce;
-  --accent: #8c0f29;
+  --ink: #141414;
+  --ink-rgb: 20, 20, 20;
+  --accent-rgb: 20, 20, 20;
+  --ink-2: #333333;
+  --muted: #6b6b6b;
+  --rule: #e6e6e6;
+  --accent: #141414;
   --accent-ink: #ffffff;
-  --hot: #a3122f;
+  --hot: #141414;
   --hot-ink: #ffffff;
-  --hot-text: #a3122f;
+  --hot-text: #141414;
   --brass: var(--hot);
   --brass-ink: var(--hot-ink);
-  --night: #8c0f29;
-  --night-2: #760b21;
-  --night-rule: #ad4257;
-  --night-ink: #fff5f5;
-  --night-muted: #f0bdc4;
-  --indigo: #21356b;
-  --blush: #f3d9da;
-  --stitch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Cpath d='M2 13h13' stroke='%23fff' stroke-width='2' stroke-linecap='round' opacity='.4'/%3E%3C/svg%3E");
+  --night: #ffffff;
+  --night-2: #f6f6f6;
+  --night-rule: #e6e6e6;
+  --night-ink: #141414;
+  --night-muted: #6b6b6b;
   --on-accent-2: var(--accent-ink);
   --status-pos: #1f6b37;
   --status-neg: #b3261e;
@@ -59,18 +48,17 @@
   --plate-ink: var(--ink);
   --plate-dim: var(--muted);
 
-  --display: var(--font-anek), "Anek Latin", system-ui, sans-serif;
-  --sans: var(--font-anek), "Anek Latin", system-ui, sans-serif;
+  --display: var(--font-sans-face), "Hanken Grotesk", system-ui, sans-serif;
+  --sans: var(--font-sans-face), "Hanken Grotesk", system-ui, sans-serif;
   --mono: var(--font-jetbrains), ui-monospace, monospace;
   --serif: var(--display);
   /* Labels and figure annotation: the wall-label voice, not a monospace costume. */
   --note: var(--sans);
-  /* Display lettering is set narrow, so it can be set large. */
-  --narrow: "wdth" 78;
+  --narrow: normal;
   --wide: var(--narrow);
   --semi: var(--narrow);
 
-  --max: 1360px;
+  --max: 1080px;
   --margin: 48px;
   --gap: 24px;
   --gutter: var(--margin);
@@ -84,7 +72,7 @@
   --unfold-step: 110ms;
 
   --t-hero: 76px;
-  --t-section: 56px;
+  --t-section: 36px;
   --t-title: 28px;
   --t-lead: 21px;
   --t-body: 17px;
@@ -107,7 +95,7 @@
     --margin: 32px;
     --gap: 20px;
     --t-hero: 60px;
-    --t-section: 44px;
+    --t-section: 32px;
   }
 }
 
@@ -370,14 +358,22 @@ html {
   color: var(--hot-ink);
 }
 
-[data-surface="night"], [data-tone="night"] {
-  --hot: #ffc9cf;
-  --hot-ink: #4a0716;
+[data-surface="night"],
+[data-tone="night"] {
   --signal: var(--hot);
   --signal-ink: var(--night);
 }
 @media print {
-  body > header, body > footer, .skip { display:none !important; }
-  body,html { background:white; }
-  main {padding:0 !important}
+  body > header,
+  body > footer,
+  .skip {
+    display: none !important;
+  }
+  body,
+  html {
+    background: white;
+  }
+  main {
+    padding: 0 !important;
+  }
 }

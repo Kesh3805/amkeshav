@@ -24,20 +24,27 @@ export function HeaderState() {
       const h = header.offsetHeight;
       const probe = h / 2;
       let tone = "paper";
-      for (const sec of document.querySelectorAll<HTMLElement>("[data-surface]")) {
+      for (const sec of document.querySelectorAll<HTMLElement>(
+        "[data-surface]",
+      )) {
         const r = sec.getBoundingClientRect();
-        if (r.top <= probe && r.bottom > probe) tone = sec.dataset.surface || "paper";
+        if (r.top <= probe && r.bottom > probe)
+          tone = sec.dataset.surface || "paper";
       }
       header.dataset.tone = tone;
       // On the homepage the opening carries the name as its masthead; the header leaves its own name out until
       // that one has gone by, so the name is never set twice on one screen.
       const masthead = document.querySelector<HTMLElement>("[data-hero-name]");
       const mr = masthead?.getBoundingClientRect();
-      header.dataset.name = masthead && mr && masthead.dataset.gone !== "1" && mr.bottom > h * 0.75 ? "hero" : "";
+      header.dataset.name =
+        masthead && mr && masthead.dataset.gone !== "1" && mr.bottom > h * 0.75
+          ? "hero"
+          : "";
       header.dataset.filled = y > 8 ? "1" : "";
       const down = y > lastY + 4;
       const up = y < lastY - 4;
-      if (y < h * 2 || up || header.contains(document.activeElement)) header.dataset.hidden = "";
+      if (y < h * 2 || up || header.contains(document.activeElement))
+        header.dataset.hidden = "";
       else if (down) header.dataset.hidden = "1";
       lastY = y;
     };
