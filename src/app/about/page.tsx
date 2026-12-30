@@ -54,11 +54,11 @@ export default function AboutPage() {
             <Link href="/work/agora" className="link">
               lab for exchange matching engines
             </Link>{" "}
-            where the fast order books must match a simple one event for event, an{" "}
+            where the fast order books must match a simple one event for event, and{" "}
             <Link href="/work/parergon" className="link">
-              SDK that turns streamed AI answers into interface
-            </Link>{" "}
-            without letting the model invent a figure, and co-maintaining{" "}
+              Parergon
+            </Link>
+            , a React and Angular SDK that turns AI tool results into interactive charts and tables. I also co-maintain{" "}
             <Link href="/work/loams" className="link">
               Loams
             </Link>{" "}
@@ -100,8 +100,8 @@ export default function AboutPage() {
               Next is the market-data feed.
             </li>
             <li>
-              <strong>Parergon</strong> — the SDK and its live demo work. Next is a first release, and people from outside
-              the project to try it.
+              <strong>Parergon</strong> is on npm in public alpha. I want to see how much work it saves when a team
+              adds a new tool to an existing chat app.
             </li>
             <li>
               <strong>FRONTIER</strong> — exp-013 found the moderate-budget loss in the pessimistic tail of the hint prior.
@@ -111,7 +111,7 @@ export default function AboutPage() {
               <strong>Temporal Compute</strong> — closed. Six studies, and none beat a strong baseline.
             </li>
           </ul>
-          <p className="label">As of 15 December 2026</p>
+          <p className="label">December 2026</p>
         </section>
 
         <section className={s.block} aria-labelledby="a-time">

@@ -3,63 +3,69 @@ title: Parergon
 short: Parergon
 slug: parergon
 kind: independent
-role: Author — product, design and verification; built with AI coding agents
+role: Product design, implementation with AI coding agents, and verification
 period: Dec 2026
-summary: A TypeScript SDK that turns streamed AI answers into native, accessible UI. The model names components and points at data the host trusts; it never gets to send a figure of its own.
+summary: Parergon is an open-source TypeScript SDK for generative UI in React and Angular. It turns tool results into charts, tables, cards and forms that readers can explore inside a conversation.
 status:
-  label: Working SDK and live demo · not on npm yet
+  label: Public alpha on npm
   tone: partial
 order: 9
-stack: [TypeScript, React, Vite, Vitest, fast-check, Playwright, axe-core, Standard Schema, GitHub Pages]
+stack: [TypeScript, React, Angular, Vite, Vitest, fast-check, Playwright, axe-core, Standard Schema, GitHub Actions]
 facts:
-  - value: '38.5 KB'
-    label: core + React, gzipped, against a 45 KB budget
-  - value: '6.9 ms'
-    label: React commit p95 while an answer streams
-  - value: '30'
-    label: built-in components, each passing axe in light and dark
+  - value: '115'
+    label: components in the first alpha, 39 built in and 76 optional
+  - value: '72'
+    label: model answers checked for missing text
+  - value: '0'
+    label: extra model calls to lay out a tool result automatically
 links:
-  - label: The showcase, live
-    href: https://kesh3805.github.io/parergon/
-  - label: Studio — devtools and the component catalog
-    href: https://kesh3805.github.io/parergon/studio/
-  - label: Source on GitHub
+  - label: Try the demo
+    href: https://parergon.ostriumlabs.org/showcase/#c=analysis
+  - label: Docs
+    href: https://parergon.ostriumlabs.org/docs/
+  - label: Studio
+    href: https://parergon.ostriumlabs.org/studio/
+  - label: npm
+    href: https://www.npmjs.com/package/@parergon/react
+  - label: GitHub
     href: https://github.com/Kesh3805/parergon
 maturity:
-  - name: Core engine — protocol, JSON Pointer bindings, patch subset, streaming reducer and store, replay
+  - name: React and Angular
     status: built
-    evidence: zero runtime dependencies; unit and property tests
-  - name: React renderer — 30 components, per-node error boundaries, sanitized Markdown, SVG charts with table fallbacks
+    evidence: The first alpha supports React 18.3 and 19, plus Angular 22.x from 22.2 onward.
+  - name: Tool results and streaming
     status: built
-    evidence: axe reports no violations on all 30 catalog examples
-  - name: Studio and showcase
-    status: built
-    evidence: deployed to GitHub Pages only when CI passes
-  - name: npm release
-    status: planned
-    evidence: package names are placeholders until the first release
-  - name: Adapters for other agent-UI protocols, other frameworks
-    status: planned
-    evidence: deferred in the decision log
+    evidence: The core orders incoming events, ignores duplicates and resolves data bindings without runtime dependencies.
+  - name: Agent integrations
+    status: partial
+    evidence: Adapters read Vercel AI SDK messages and documented subsets of A2UI 1.0 and AG-UI 1.0.
+  - name: Accessibility
+    status: partial
+    evidence: Charts have table alternatives. Automated axe checks cover examples. Manual screen reader testing is still open.
 ---
 
-## What it does
+## Take June out of the quarter
 
-Chat products increasingly want an agent's answer to arrive as real interface — cards, figures, charts, tables, forms — instead of a wall of Markdown. The risk is obvious: a model that can draw a chart can also draw a chart of numbers it made up.
+In the [demo](https://parergon.ostriumlabs.org/showcase/#c=analysis), the assistant reports **$1,482,000** for the second quarter. Open the total to see April, May and June. Remove June and the total falls to **$960,000**. The app already has the rows, so it can recompute the answer without asking the model again.
 
-Parergon lets the model choose *how* to present an answer, and not *what the numbers are*. It names components from a catalog the host registers, and binds their values to data the host already trusts. A component can require a binding, so a model cannot fill a figure in by itself. Anything that fails validation is refused, and the reader sees "Part of this answer could not be shown." rather than something wrong.
+A reader who wants to check a number should be able to open it and change an assumption right there in the conversation.
 
-## How it's built
+## Who gets to set the number?
 
-- **`@parergon/core`** has no runtime dependencies. It carries its own JSON Pointer bindings and a subset of JSON Patch, a pure reducer behind a thin store, and sequence numbers so events that arrive out of order wait for the gap and duplicates are ignored.
-- **Values have states**, not just values: present, null, missing, loading, suppressed or invalid. A sum over no numbers is null, never zero.
-- **`@parergon/react`** renders 30 components with an error boundary per node, sanitized lazy Markdown with maths as MathML, and first-party SVG charts that fall back to tables. Arrival motion never counts a number up, because an animated figure is briefly a wrong one.
-- Host actions need confirmation, and themes are checked for contrast.
+The SDK ships as `@parergon/react` and `@parergon/angular`. In React, a developer can pass a finished tool result to `ToolAnswer` and keep the existing view as a fallback. Parergon chooses a layout from the data. Teams with a design system can [use their own components](https://parergon.ostriumlabs.org/docs/your-design-system/).
 
-## Evidence
+When a model chooses the layout, the app decides which components it can use. For a metric that requires a binding, the model supplies a JSON Pointer such as `/sales/total`. If it writes a literal number there, the validator rejects the plan and keeps the text.
 
-Seven of the nine product metrics are met and recorded in the repository's traceability matrix: 38.50 KB for core and React against a 45 KB budget; a reducer p95 of 0.7 ms and a React commit p95 of 6.9 ms on a 300-event stream (42 ms with the CPU slowed four times); every invalid fixture refused; no axe violations on the chat, the devtools and all 30 catalog examples, though no person has checked it with a screen reader. The other two are recorded as not measured, because they need people — human-labelled presentation cases and outside developers.
+That check has a limit. A model can still choose gross sales when the reader asked for net sales. It can also write an incorrect sentence. The binding establishes where the figure came from. The choice of metric still needs checking.
 
-## Where it stands
+## What the renderer lost
 
-The SDK works and both apps are live; they replay recorded answers, so no model is called. It isn't published to npm, nobody outside the project has reviewed it, and there's no manual screen-reader check or visual-regression suite yet.
+The first release silently dropped text after line breaks in table cells. It also lost footnotes and the titles of some collapsible sections.
+
+I tested 72 answers from three models. With the corrected checker, the first npm alpha dropped 259 of 24,828 words across six answers. The revised renderer kept all of them on the same set. I corrected the checker after the first run, so this is a regression test. The fix also added 3.5 KB of compressed Markdown code, half a kilobyte over budget.
+
+[Read the test results and both scoring passes](https://github.com/Kesh3805/parergon/blob/main/docs/decisions/072-nothing-lost.md).
+
+## What I still want to learn
+
+Can a team add its next tool without building another view? And can readers check an answer faster without overlooking a detail? Those are the questions I want to test with developers and readers outside the project.
