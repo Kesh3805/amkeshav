@@ -17,20 +17,10 @@
 .intro p {
   color: var(--muted);
 }
-.intro a {
-  color: var(--ink);
-  text-decoration: underline 1px;
-  text-underline-offset: 0.16em;
-}
-.parergon,
-.list {
-  margin-top: clamp(72px, 9vw, 136px);
-}
-.head {
+.lists {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  gap: 8px 32px;
-  margin-bottom: 28px;
+  gap: clamp(48px, 5vw, 76px);
+  margin-top: clamp(72px, 9vw, 136px);
 }
 .page h2 {
   margin: 0;
@@ -38,12 +28,6 @@
   font-weight: 600;
   line-height: 1.5;
   letter-spacing: -0.01em;
-}
-.head p {
-  margin: 0;
-  max-width: 34rem;
-  font-size: 18px;
-  line-height: 1.5;
 }
 .links {
   display: flex;
@@ -105,7 +89,6 @@
   padding: 10px 0 14px;
 }
 @media (max-width: 760px) {
-  .head,
   .list {
     grid-template-columns: minmax(0, 1fr);
   }

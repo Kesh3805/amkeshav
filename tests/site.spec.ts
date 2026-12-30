@@ -147,7 +147,7 @@ for (const [width, height] of [
     await page.goto("/", { waitUntil: "networkidle" });
     const hero = page.locator("#top");
     await expect(hero.locator("h1")).toHaveText(showTitle);
-    await expect(hero).toContainText("Parergon");
+    await expect(hero).toContainText("have to be right");
     for (const link of [
       page.locator("header").getByRole("link", { name: "Résumé" }),
       page.locator("header a[href^='mailto:']"),
@@ -181,11 +181,10 @@ test("project links and evidence are accessible from the keyboard", async ({
     await link.focus();
     await expect(link).toBeInViewport();
   }
-  await expect(page.locator('main a[href="/work/"]')).toBeVisible();
 });
 
 test("Parergon draws pasted JSON and says when it cannot", async ({ page }) => {
-  await page.goto("/", { waitUntil: "networkidle" });
+  await page.goto("/work/parergon/", { waitUntil: "networkidle" });
   const box = page.getByRole("textbox", { name: "JSON" });
   const result = page.locator("[data-result]");
   await expect(result).toContainText("58");
@@ -247,7 +246,7 @@ test("the work index lists every project", async ({ page }) => {
 
 test("research links to the complete experiment log", async ({ page }) => {
   await page.goto("/");
-  await page.locator('#index a[href="/research/"]').click();
+  await page.locator('header a[href="/research/"]').click();
   await expect(page.locator("li[data-verdict] details")).toHaveCount(30);
 });
 
@@ -258,9 +257,7 @@ test.describe("without JavaScript", () => {
   }) => {
     await page.goto("/");
     await expect(page.locator("#top h1")).toHaveText(showTitle);
-    await expect(page.locator("#work")).toContainText("Jun 2026");
-    await expect(page.locator("#index")).toContainText("GST platform");
-    await expect(page.locator("#work textarea:visible")).toHaveCount(0);
+    await expect(page.locator("#work")).toContainText("GST platform");
     await expect(
       page.locator("body > footer a[href^='mailto:']"),
     ).toBeVisible();
