@@ -1,0 +1,57 @@
+.race {
+  display: grid;
+  gap: 26px;
+}
+.race p {
+  margin: 0;
+  font-weight: 600;
+}
+.phones {
+  display: grid;
+  grid-template-columns: repeat(20, minmax(0, 1fr));
+  gap: clamp(3px, 0.5vw, 7px);
+  margin: 10px 0 8px;
+}
+.phones i {
+  aspect-ratio: 9 / 17;
+  border-radius: 3px;
+  border: 1.5px solid #a9979b;
+}
+.phones i[data-won="false"] {
+  background: #d3d5d0;
+  border-color: #d3d5d0;
+}
+.phones i[data-won="true"] {
+  background: var(--hot);
+  border-color: var(--hot);
+}
+.race .sold {
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.race button {
+  justify-self: start;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 6px;
+  background: var(--hot);
+  color: var(--hot-ink);
+  font-weight: 600;
+  cursor: pointer;
+}
+.race button:hover {
+  background: var(--night);
+}
+.race button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+:global(html:not(.js)) .race button {
+  display: none;
+}
+@media (max-width: 520px) {
+  .phones {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    max-width: 260px;
+  }
+}

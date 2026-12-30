@@ -1,49 +1,44 @@
 @import "tailwindcss";
 
 /*
-  The studio (the rebuild of 14 Dec 2026). Warm white paper, near-black ink, one hot colour for actions and the figure
-  that matters, and night panels for the dark cards and the research log. Motion is a layer on top: every
-  component renders its finished state first, so the page reads with scripts off or reduced motion on.
-  One type family, Archivo, with its width axis; monospace for code and ids.
+  Red cloth and white thread, from the covers of Indian account books: the site's first subject is tax ledgers. The
+  cloth (--night) carries the opening, page heads and footer. Everything else is plain, cool paper.
 
-  Semantic tokens. Components reach for these; the older names are aliases kept so nothing breaks.
     --surface / --surface-2   the page, and a recessed panel
-    --card                     a raised white card
-    --plinth                   the grey block a figure stands on
-    --ink / --ink-2 / --muted text: primary, secondary, metadata
-    --rule                     hairlines
-    --accent / --accent-ink    the dark walls (near-black) and the lettering set on them
-    --hot / --hot-ink          actions and the one figure per view that matters
-    --night*                   dark panels, their rules, lettering and metadata
-    --status-pos / -neg / -open  verdicts: held, failed, open (every state also has a word)
-    --plot-*                   series colours inside figures
+    --card                     a raised white sheet
+    --ink / --ink-2 / --muted  text: primary, secondary, metadata
+    --hot / --hot-ink          actions and the one figure that matters: madder on paper, pale thread on cloth
+    --night*                   the cloth, its rules, lettering and metadata
+    --indigo / --blush         the code editor, and the ground Parergon stands on
+    --status-*, --plot-*       verdicts and series colours inside figures
 */
 
 :root {
-  --surface: #f5f4f0;
-  --surface-2: #ecebe6;
-  --plinth: #e3e1da;
+  --surface: #eff1ee;
+  --surface-2: #e4e7e3;
+  --plinth: #dde1dc;
   --card: #ffffff;
-  --ink: #0b0b0c;
-  --ink-rgb: 11, 11, 12;
-  --accent-rgb: 11, 11, 12;
-  --ink-2: #2b2b2e;
-  --muted: #626268;
-  --rule: #dcdad3;
-  --accent: #0b0b0c;
-  --accent-ink: #f5f4f0;
-  /* Hot: the one colour, for actions and the figure that matters. Always carries black lettering. */
-  --hot: #ff5b1f;
-  --hot-ink: #0b0b0c;
-  --hot-text: #c63f0c; /* the hot, darkened to pass AA as small text on paper and white */
+  --ink: #210a10;
+  --ink-rgb: 33, 10, 16;
+  --accent-rgb: 140, 15, 41;
+  --ink-2: #45292f;
+  --muted: #67545a;
+  --rule: #cfd3ce;
+  --accent: #8c0f29;
+  --accent-ink: #ffffff;
+  --hot: #a3122f;
+  --hot-ink: #ffffff;
+  --hot-text: #a3122f;
   --brass: var(--hot);
   --brass-ink: var(--hot-ink);
-  /* The night panels: the dark cards and the research log. */
-  --night: #0b0b0c;
-  --night-2: #17171a;
-  --night-rule: #2a2a2f;
-  --night-ink: #f2f1ed;
-  --night-muted: #a09fa6;
+  --night: #8c0f29;
+  --night-2: #760b21;
+  --night-rule: #ad4257;
+  --night-ink: #fff5f5;
+  --night-muted: #f0bdc4;
+  --indigo: #21356b;
+  --blush: #f3d9da;
+  --stitch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Cpath d='M2 13h13' stroke='%23fff' stroke-width='2' stroke-linecap='round' opacity='.4'/%3E%3C/svg%3E");
   --on-accent-2: var(--accent-ink);
   --status-pos: #1f6b37;
   --status-neg: #b3261e;
@@ -64,15 +59,16 @@
   --plate-ink: var(--ink);
   --plate-dim: var(--muted);
 
-  --display: var(--font-archivo), "Archivo", system-ui, sans-serif;
-  --sans: var(--font-archivo), "Archivo", system-ui, sans-serif;
+  --display: var(--font-anek), "Anek Latin", system-ui, sans-serif;
+  --sans: var(--font-anek), "Anek Latin", system-ui, sans-serif;
   --mono: var(--font-jetbrains), ui-monospace, monospace;
   --serif: var(--display);
   /* Labels and figure annotation: the wall-label voice, not a monospace costume. */
   --note: var(--sans);
-  /* The vinyl: Archivo at its widest. */
-  --wide: "wdth" 125;
-  --semi: "wdth" 112;
+  /* Display lettering is set narrow, so it can be set large. */
+  --narrow: "wdth" 78;
+  --wide: var(--narrow);
+  --semi: var(--narrow);
 
   --max: 1360px;
   --margin: 48px;
@@ -375,6 +371,8 @@ html {
 }
 
 [data-surface="night"], [data-tone="night"] {
+  --hot: #ffc9cf;
+  --hot-ink: #4a0716;
   --signal: var(--hot);
   --signal-ink: var(--night);
 }

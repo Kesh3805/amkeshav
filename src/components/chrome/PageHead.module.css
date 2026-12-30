@@ -8,11 +8,12 @@
   --accent: var(--hot);
   --signal: var(--hot);
   --signal-ink: var(--hot-ink);
-  --status-pos: #6fcf8f;
-  --status-neg: #ff7a6b;
+  --status-pos: #a9ecbd;
+  --status-neg: #ffd0c9;
+  --status-open: var(--night-muted);
   position: relative;
   isolation: isolate;
-  background: var(--night);
+  background: var(--night) var(--stitch) 0 100% / 26px 26px repeat-x;
   color: var(--night-ink);
   overflow: hidden;
   margin-bottom: clamp(40px, 6vw, 80px);

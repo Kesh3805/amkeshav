@@ -6,11 +6,11 @@ try {
   await page.goto(process.argv[2] || "http://localhost:4310/", { waitUntil: "networkidle" });
   await page.addStyleTag({
     content: `
- body>header,#top figcaption,#top p+p,#top p+div {display:none}
- #top>.wrap {height:630px;padding:0 64px;gap:3%}
- #top h1 {font-size:130px;margin-bottom:40px}
- #top p {font-size:40px}
- #top h1 + p::after {content:"amkeshav.me";display:block;margin-top:54px;letter-spacing:0;font:500 19px var(--mono);color:var(--hot)}
+ body>header,#top h1~div:has(button),#top h1~p,#top a {display:none!important}
+ #top>.wrap {height:630px;padding:64px;display:flex;flex-direction:column;justify-content:space-between}
+ #top h1 {font-size:330px}
+ #top h1+div {align-self:auto;padding:0}
+ #top h1+div p {font-size:36px;max-width:26em}
  `,
   });
   await page.evaluate(() => document.fonts.ready);

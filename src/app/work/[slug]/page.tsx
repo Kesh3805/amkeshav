@@ -5,9 +5,14 @@ import { PageHead } from "@/components/chrome/PageHead";
 import { Maturity } from "@/components/mdx/Maturity";
 import { Mdx } from "@/components/mdx/Mdx";
 import { CostModel } from "@/components/figures/CostModel";
-import { BeliefTrace, Exp009Figure, GstReadFigure, ReadPathDiagram } from "@/components/figures/Evidence";
-import { Revenue } from "@/components/home/Revenue";
-import { OrderBook, Redemption } from "@/components/home/Simulations";
+import {
+  BeliefTrace,
+  Exp009Figure,
+  GstReadFigure,
+  ReadPathDiagram,
+} from "@/components/figures/Evidence";
+import { YourJson } from "@/components/home/ParergonDemos";
+import { Race } from "@/components/home/Race";
 import { lenderOf } from "@/components/exhibition/Exhibit";
 import { ToneMark } from "@/components/figures/Status";
 import { plates } from "@/components/plates/Plates";
@@ -22,7 +27,9 @@ export function generateStaticParams() {
   return getWork().map((w) => ({ slug: w.slug }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps<"/work/[slug]">): Promise<Metadata> {
   const w = getWorkBySlug((await params).slug);
   return w ? { title: w.title, description: w.summary } : {};
 }
@@ -39,9 +46,8 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
   const Plate = w.plate ? plates[w.plate] : null;
   const exp009 = getExp009Nomogram();
   const evidence = {
-    parergon: [<Revenue key="sales" />],
-    questqr: [<Redemption key="race" />],
-    agora: [<OrderBook key="book" />],
+    parergon: [<YourJson key="json" />],
+    questqr: [<Race key="race" />],
     "gst-platform": [<GstReadFigure key="a" />, <ReadPathDiagram key="b" />],
     "cognitive-substrate": [<BeliefTrace key="a" />],
     frontier: [
@@ -57,7 +63,10 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
 
   return (
     <article>
-      <PageHead title={w.short} note={`${lenderOf(w)}${w.period ? `, ${w.period}` : ""}`}>
+      <PageHead
+        title={w.short}
+        note={`${lenderOf(w)}${w.period ? `, ${w.period}` : ""}`}
+      >
         <p>{w.summary}</p>
         <dl className={s.meta}>
           <div>
@@ -109,7 +118,9 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
               <div className={s.plate}>
                 <Plate />
               </div>
-              <figcaption className={s.plateCap}>Drawn from the figures this project publishes.</figcaption>
+              <figcaption className={s.plateCap}>
+                Drawn from the figures this project publishes.
+              </figcaption>
             </figure>
           </div>
         )

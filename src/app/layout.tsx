@@ -1,16 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, JetBrains_Mono } from "next/font/google";
+import { Anek_Latin, JetBrains_Mono } from "next/font/google";
 import { Footer } from "@/components/chrome/Footer";
 import { Header } from "@/components/chrome/Header";
 import { Unfold } from "@/components/figures/Unfold";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const archivo = Archivo({
-  variable: "--font-archivo",
+// By Ek Type, a Mumbai foundry. One family for the whole site, narrow for display.
+const anek = Anek_Latin({
+  variable: "--font-anek",
   subsets: ["latin"],
   axes: ["wdth"],
-  style: ["normal", "italic"],
   display: "swap",
 });
 
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b0b0c",
+  themeColor: "#8c0f29",
 };
 
 // Marks that scripts run, so motion that needs them can wait for them; without JS everything shows at once.
@@ -40,7 +40,7 @@ const jsScript = `document.documentElement.classList.add('js')`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${archivo.variable} ${jetbrains.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${anek.variable} ${jetbrains.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: jsScript }} />
       </head>

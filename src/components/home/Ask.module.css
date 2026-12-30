@@ -1,0 +1,122 @@
+.ask {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(24px, 5vw, 88px);
+}
+.questions {
+  display: grid;
+  justify-items: start;
+  grid-template-rows: repeat(4, auto) 1fr;
+}
+/* Rows of white running stitch, as on the cloth covers of Indian account books. */
+.questions::after {
+  content: "";
+  align-self: stretch;
+  justify-self: stretch;
+  margin-top: 28px;
+  background: var(--stitch);
+}
+.questions button {
+  position: relative;
+  padding: 12px 0;
+  min-height: 48px;
+  text-align: left;
+  font-family: var(--display);
+  font-size: clamp(25px, 2.9vw, 44px);
+  font-weight: 600;
+  font-variation-settings: var(--narrow);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: var(--night-muted);
+  cursor: pointer;
+  transition: color 160ms ease;
+}
+.questions button:hover {
+  color: var(--night-ink);
+}
+/* The question being answered is sewn to its answer. */
+.questions button[aria-pressed="true"] {
+  color: var(--night-ink);
+}
+.questions button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6px;
+  height: 3px;
+  background: repeating-linear-gradient(
+    90deg,
+    currentColor 0 14px,
+    transparent 14px 22px
+  );
+}
+.sheet {
+  background: #fff;
+  color: var(--ink);
+  border-radius: 6px;
+  padding: clamp(18px, 2.4vw, 34px);
+  min-height: 610px;
+  display: flex;
+  flex-direction: column;
+}
+.sheet h2 {
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.answer {
+  flex: 1;
+}
+.more {
+  align-self: flex-start;
+  margin-top: 18px;
+  padding-block: 8px;
+  font-weight: 600;
+  text-underline-offset: 0.25em;
+  text-decoration: underline 2px var(--night);
+}
+.data {
+  margin-top: 4px;
+  font-size: 15px;
+}
+.data summary {
+  cursor: pointer;
+  padding-block: 8px;
+  color: var(--ink-2);
+}
+.data pre {
+  margin: 8px 0 0;
+  padding: 14px;
+  max-height: 220px;
+  overflow: auto;
+  font-size: 13px;
+  line-height: 1.5;
+  background: var(--surface);
+  border-radius: 4px;
+}
+:global(html:not(.js)) .questions {
+  display: none;
+}
+:global(html:not(.js)) .ask {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (max-width: 860px) {
+  .questions::after {
+    display: none;
+  }
+  .ask {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .questions button {
+    padding: 8px 0 10px;
+  }
+  .questions button[aria-pressed="true"]::after {
+    bottom: 3px;
+  }
+  .sheet {
+    min-height: 560px;
+  }
+}

@@ -15,7 +15,8 @@ pnpm dev
 ## Content
 
 - Edit project summaries, roles, links and evidence in `content/work/*.mdx`. The project index and detail pages read the same entries.
-- The homepage uses `@parergon/react/headless` with three sample revenue rows. The host component handles selection and totals. The QR and order book simulations and the memory example run locally. They do not call the original backends.
+- Parergon draws the homepage answers in `src/components/home/answers.ts` and the three demos in `ParergonDemos.tsx`. The words are written in advance and no model is called.
+- The QR race runs real concurrent requests against one counter in the browser. It does not call the original backend.
 - The GST read comparison and research figures show recorded values. Keep them consistent with the case studies and `content/research/*.json`.
 - The homepage and About page share the timeline in `src/lib/site.ts` with the printable résumé at `/resume/`.
 - The research log retains stable experiment links, including closed and inconclusive studies.

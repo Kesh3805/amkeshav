@@ -1,20 +1,8 @@
 .footer {
   position: relative;
-  background: var(--night);
+  background: var(--night) var(--stitch) 0 0 / 26px 26px repeat-x;
   color: var(--night-ink);
   overflow: hidden;
-}
-
-/* A hot hairline at the top edge, the field's seam carried to the end of every page. */
-.footer::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--hot) 20%, var(--hot) 80%, transparent);
-  opacity: 0.8;
 }
 
 .inner {

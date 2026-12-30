@@ -262,3 +262,10 @@
   max-width: 680px;
   width: 100%;
 }
+
+/* The live JSON demo is an editor beside its result, so it takes the full width. */
+.evidence[data-count="1"]:has(textarea) > :only-child {
+  grid-column: 1 / -1;
+  width: 100%;
+  max-width: none;
+}

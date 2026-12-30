@@ -42,8 +42,8 @@ export function Footer() {
           </ul>
         </div>
         <div className={s.bottom}>
-          <p>Keshav · India</p>
-          <Link href="/resume/">Résumé →</Link>
+          <p>Keshav, India</p>
+          <Link href="/resume/">Résumé</Link>
         </div>
       </div>
     </footer>
